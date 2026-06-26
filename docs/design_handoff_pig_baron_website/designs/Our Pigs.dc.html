@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: #181210; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #CB5A2E; color: #F2E7D5; }
+</style>
+</helmet>
+
+<div style="font-family: 'Hanken Grotesk', sans-serif; background: #181210; color: #F2E7D5; overflow-x: hidden;">
+
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(24,18,16,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(242,231,213,0.10);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="The Pig Baron.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <span style="width: 38px; height: 38px; border-radius: 50%; background: #CB5A2E; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; color: #181210; font-size: 22px; line-height: 1;">P</span>
+        <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.02em; font-size: 20px; color: #F2E7D5;">The Pig Baron</span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 28px;">
+        <a href="Our Pigs.dc.html" style="color: #F2E7D5; text-decoration: none; font-size: 14px; font-weight: 700; border-bottom: 2px solid #CB5A2E; padding-bottom: 2px;">Our pigs</a>
+        <a href="Feasts.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Feasts</a>
+        <a href="Menu.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Menu</a>
+        <a href="FAQ.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">FAQ</a>
+        <a href="Blog.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Blog</a>
+        <a href="Contact.dc.html" style="background: #CB5A2E; color: #181210; text-decoration: none; font-size: 14px; font-weight: 700; padding: 11px 20px; border-radius: 999px;">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section data-screen-label="Our pigs hero" style="position: relative; background: #181210;">
+    <div style="position: absolute; inset: 0; overflow: hidden;">
+      <img src="https://images.weserv.nl/?url=thepigbaron.com.au/wp-content/uploads/melandaparkpig-300x234.jpg" alt="Free-range pigs at the farm" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.40;">
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,18,16,0.6) 0%, rgba(24,18,16,0.92) 100%);"></div>
+      <div style="position: absolute; inset: 0; background: radial-gradient(110% 80% at 85% 0%, rgba(203,90,46,0.28) 0%, transparent 55%);"></div>
+    </div>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 84px 32px 76px;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #E2A33C; text-transform: uppercase;">Our pigs</div>
+      <h1 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.035em; line-height: 0.94; font-size: clamp(44px, 7vw, 96px); margin: 14px 0 0; max-width: 16ch;">Free-range just <span style="color: #CB5A2E; font-style: italic;">tastes better.</span></h1>
+      <p style="font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: #D8C9B2; max-width: 56ch; margin: 26px 0 0;">At The Pig Baron we only ever use free-range whole pigs. It's the single biggest reason our pork tastes the way it does — and the reason guests keep raving about the crackling.</p>
+    </div>
+  </section>
+
+  <!-- STAT STRIP -->
+  <div style="background: #CB5A2E; color: #181210; border-top: 2px solid #181210; border-bottom: 2px solid #181210;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 30px 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; align-items: baseline; gap: 14px;">
+          <div style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: clamp(32px, 4vw, 48px); line-height: 0.9;">{{ s.num }}</div>
+          <div style="font-size: 14px; line-height: 1.4; color: #3A1C12; font-weight: 600;">{{ s.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section data-screen-label="Free range story" style="background: #181210; padding: 90px 32px;">
+    <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+      <div style="position: relative; border-radius: 20px; overflow: hidden; min-height: 440px; border: 1px solid rgba(242,231,213,0.10);">
+        <img src="https://images.weserv.nl/?url=thepigbaron.com.au/wp-content/uploads/carousel/pbroast2.jpg" alt="Whole pig on the spit" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(24,18,16,0.55) 100%);"></div>
+        <div style="position: absolute; left: 22px; bottom: 22px; background: #E2A33C; color: #181210; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 999px;">Born, raised &amp; living outdoors</div>
+      </div>
+      <div>
+        <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #E2A33C; text-transform: uppercase;">Why our meat tastes better</div>
+        <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 1.0; font-size: clamp(30px, 4vw, 50px); margin: 14px 0 0;">A natural life, a fuller flavour.</h2>
+        <p style="font-size: 16px; line-height: 1.7; color: #D8C9B2; margin: 22px 0 0;">We source our whole pigs only from sustainably managed, certified free-range farms. They're born, raised and live their entire lives outdoors — rooting, wallowing and expressing the full range of natural, instinctive pig behaviour.</p>
+        <p style="font-size: 16px; line-height: 1.7; color: #D8C9B2; margin: 16px 0 0;">Fed a natural diet of pasture, grains and vegetables — <span style="color: #F2E7D5; font-weight: 600;">no antibiotics and no added hormones</span> — they grow at a natural pace. That's what gives the meat its full, rich flavour and keeps it moist on the spit.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px;">
+          <sc-for list="{{ badges }}" as="b" hint-placeholder-count="4">
+            <span style="font-family: 'Space Mono', monospace; font-size: 12px; border: 1px solid rgba(242,231,213,0.25); border-radius: 999px; padding: 8px 14px; color: #DCC8AE;">{{ b }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE RITUAL -->
+  <section data-screen-label="The ritual" style="background: #5E1B14; color: #F2E7D5; padding: 90px 32px; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -120px; right: -120px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(226,163,60,0.20), transparent 70%);"></div>
+    <div style="max-width: 1240px; margin: 0 auto; position: relative;">
+      <div style="max-width: 60ch;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #E2A33C; text-transform: uppercase;">Why the spit</div>
+        <p style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-style: italic; letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(26px, 3.4vw, 42px); margin: 18px 0 0;">"Spit roasting is one of the earliest forms of cooking. The rotation cooks the meat evenly in its own juices — a continuous self-baste that leaves it tender and juicy."</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px;">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div style="background: rgba(242,231,213,0.06); border: 1px solid rgba(242,231,213,0.12); border-radius: 14px; padding: 24px 22px;">
+            <div style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 30px; color: #E2A33C; line-height: 1;">{{ s.num }}</div>
+            <h4 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 18px; margin: 12px 0 6px;">{{ s.title }}</h4>
+            <p style="font-size: 14px; line-height: 1.55; color: #DCC8AE;">{{ s.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSTAINABILITY / SBS -->
+  <section data-screen-label="Sustainability" style="background: #F2E7D5; color: #181210; padding: 84px 32px;">
+    <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center;">
+      <div>
+        <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #CB5A2E; text-transform: uppercase;">Doing it right</div>
+        <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 1.0; font-size: clamp(28px, 3.8vw, 46px); margin: 12px 0 0;">A proud participant in sustainable local initiatives.</h2>
+        <p style="font-size: 16px; line-height: 1.7; color: #4A4038; margin: 20px 0 0; max-width: 54ch;">Choosing certified free-range is part of a bigger commitment — to animal welfare, to local suppliers, and to food that's worth gathering around. It's the reason we were proud to be featured on SBS.</p>
+      </div>
+      <div style="background: #181210; border-radius: 20px; padding: 44px 36px; text-align: center;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #E2A33C;">As featured on</div>
+        <div style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 64px; letter-spacing: 0.04em; color: #F2E7D5; border: 3px solid rgba(242,231,213,0.35); border-radius: 12px; padding: 12px 22px; display: inline-block; margin-top: 18px;">SBS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section data-screen-label="Our pigs CTA" style="background: #CB5A2E; color: #181210; padding: 72px 32px;">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+      <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; font-size: clamp(30px, 4vw, 48px); max-width: 18ch;">Taste the difference for yourself.</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href="Contact.dc.html" style="background: #181210; color: #F2E7D5; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 999px;">Get a quote →</a>
+        <a href="Feasts.dc.html" style="background: transparent; color: #181210; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 999px; border: 1px solid rgba(24,18,16,0.4);">See the feasts</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #181210; color: #F2E7D5; padding: 64px 32px 40px;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(242,231,213,0.12);">
+        <div style="max-width: 30ch;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="width: 34px; height: 34px; border-radius: 50%; background: #CB5A2E; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; color: #181210; font-size: 19px;">P</span>
+            <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 19px;">The Pig Baron</span>
+          </div>
+          <p style="font-size: 14px; color: #9C8E78; line-height: 1.6; margin-top: 14px;">Whole pig or lamb on a spit is our specialty. Slow-roasted, free-range, cooked on-site across Sydney.</p>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">Explore</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <a href="About.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">About us</a>
+            <a href="Our Pigs.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Our pigs</a>
+            <a href="Feasts.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Feasts</a>
+            <a href="Menu.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Menu</a>
+            <a href="Gallery.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Gallery</a>
+            <a href="Blog.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Blog</a>
+            <a href="Testimonials.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Testimonials</a>
+            <a href="FAQ.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">FAQ</a>
+            <a href="Contact.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">Get in touch</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <a href="mailto:hello@thepigbaron.com.au" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">hello@thepigbaron.com.au</a>
+            <a href="https://www.facebook.com/thepigbaron" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Facebook</a>
+            <a href="https://instagram.com/thepigbaron/" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Instagram</a>
+            <a href="https://twitter.com/thepigbaron" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Twitter / X</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">As featured on</div>
+          <div style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 30px; letter-spacing: 0.04em; color: #F2E7D5; border: 2px solid rgba(242,231,213,0.3); border-radius: 8px; padding: 6px 14px; display: inline-block;">SBS</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; font-size: 13px; color: #7C6F5C; font-family: 'Space Mono', monospace;">
+        <div>© {{ year }} The Pig Baron — Spit Roast Catering</div>
+        <div>100% certified free-range pork.</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      year: new Date().getFullYear(),
+      stats: [
+        { num: "100%", label: "free-range whole pigs, always" },
+        { num: "5%", label: "of Aussie pig farms are free-range" },
+        { num: "0", label: "added hormones or antibiotics" }
+      ],
+      badges: ["Certified free-range", "BFA certified", "No added hormones", "Natural diet"],
+      steps: [
+        { num: "1", title: "Stuff & season", body: "Garlic, onion and herbs for the pigs; oregano, seasoning and lemon for the lambs." },
+        { num: "2", title: "Turn low & slow", body: "Mounted on a custom stainless-steel spit, rotated gently over enclosed gas heat." },
+        { num: "3", title: "Self-baste", body: "The rotation bastes the meat in its own juices — tender flesh, golden crackling." },
+        { num: "4", title: "Carve on-site", body: "Our chef carves and serves in front of your guests. That's the theatre part." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: #181210; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #CB5A2E; color: #F2E7D5; }
+</style>
+</helmet>
+
+<div style="font-family: 'Hanken Grotesk', sans-serif; background: #181210; color: #F2E7D5; overflow-x: hidden;">
+
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(24,18,16,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(242,231,213,0.10);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="The Pig Baron.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <span style="width: 38px; height: 38px; border-radius: 50%; background: #CB5A2E; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; color: #181210; font-size: 22px; line-height: 1;">P</span>
+        <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.02em; font-size: 20px; color: #F2E7D5;">The Pig Baron</span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 28px;">
+        <a href="Our Pigs.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Our pigs</a>
+        <a href="Feasts.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Feasts</a>
+        <a href="Menu.dc.html" style="color: #F2E7D5; text-decoration: none; font-size: 14px; font-weight: 700; border-bottom: 2px solid #CB5A2E; padding-bottom: 2px;">Menu</a>
+        <a href="FAQ.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">FAQ</a>
+        <a href="Blog.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Blog</a>
+        <a href="Contact.dc.html" style="background: #CB5A2E; color: #181210; text-decoration: none; font-size: 14px; font-weight: 700; padding: 11px 20px; border-radius: 999px;">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <section data-screen-label="Menu banner" style="position: relative; background: #181210; border-bottom: 1px solid rgba(242,231,213,0.08);">
+    <div style="position: absolute; inset: 0; overflow: hidden;">
+      <img src="https://images.weserv.nl/?url=thepigbaron.com.au/wp-content/uploads/carousel/lerishes.jpg" alt="Spread of homemade salads and relishes" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.30;">
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,18,16,0.7) 0%, rgba(24,18,16,0.95) 100%);"></div>
+    </div>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 64px 32px 56px;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #E2A33C; text-transform: uppercase;">The menu</div>
+      <h1 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.96; font-size: clamp(40px, 6vw, 76px); margin: 14px 0 0;">On the spit &amp; on the table.</h1>
+      <p style="font-size: 17px; line-height: 1.6; color: #D8C9B2; max-width: 60ch; margin: 22px 0 0;">Pig and lamb on a spit is our specialty — stuffed with garlic, herbs and seasonings, slow-roasted until the pork is tender and the crackling golden. Salads made fresh with <span style="color: #F2E7D5; font-weight: 600;">real</span> ingredients; sauces, relishes and chutneys all homemade. Tailor your own spread from the selection below.</p>
+    </div>
+  </section>
+
+  <section data-screen-label="Roasts and sauces" style="background: #181210; padding: 72px 32px 0;">
+    <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px;">
+
+      <div style="background: #221A16; border: 1px solid rgba(242,231,213,0.10); border-radius: 18px; padding: 30px 28px;">
+        <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; padding-bottom: 14px; border-bottom: 2px solid #CB5A2E; margin-bottom: 18px;">Off the spit</h2>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <sc-for list="{{ roasts }}" as="r" hint-placeholder-count="6">
+            <div style="font-size: 16.5px; font-weight: 600; color: #F2E7D5; display: flex; align-items: center; gap: 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #E2A33C; flex: none;"></span>{{ r }}</div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="background: #221A16; border: 1px solid rgba(242,231,213,0.10); border-radius: 18px; padding: 30px 28px;">
+        <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; padding-bottom: 14px; border-bottom: 2px solid #E2A33C; margin-bottom: 18px;">Homemade sauces</h2>
+        <div style="display: flex; flex-direction: column; gap: 13px;">
+          <sc-for list="{{ sauces }}" as="s" hint-placeholder-count="8">
+            <div style="font-size: 15.5px; color: #F2E7D5; line-height: 1.35;">{{ s.name }} <span style="color: #9C8E78; font-size: 12.5px; font-style: italic;">{{ s.note }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+        <div style="background: #221A16; border: 1px solid rgba(242,231,213,0.10); border-radius: 18px; padding: 28px;">
+          <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid #CB5A2E; margin-bottom: 14px;">Potatoes</h2>
+          <p style="font-size: 11.5px; color: #9C8E78; font-family: 'Space Mono', monospace; line-height: 1.5; margin-bottom: 12px;">Per platter — each serves approx. 20 guests</p>
+          <div style="display: flex; flex-direction: column; gap: 11px;">
+            <sc-for list="{{ potatoes }}" as="p" hint-placeholder-count="2">
+              <div style="display: flex; justify-content: space-between; font-size: 15.5px; color: #F2E7D5;"><span>{{ p.name }}</span><span style="color: #E2A33C; font-weight: 700;">{{ p.price }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background: #221A16; border: 1px solid rgba(242,231,213,0.10); border-radius: 18px; padding: 28px;">
+          <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid #CB5A2E; margin-bottom: 14px;">Bread</h2>
+          <div style="display: flex; flex-direction: column; gap: 11px;">
+            <sc-for list="{{ bread }}" as="b" hint-placeholder-count="3">
+              <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #F2E7D5;"><span>{{ b.name }} <span style="color: #9C8E78; font-size: 12px; font-style: italic;">{{ b.note }}</span></span><span style="color: #E2A33C; font-weight: 700; flex: none;">{{ b.price }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section data-screen-label="Salads" style="background: #F2E7D5; color: #181210; padding: 84px 32px; margin-top: 72px;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #CB5A2E; text-transform: uppercase;">Signature salads</div>
+          <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; font-size: clamp(32px, 4.4vw, 52px); margin: 12px 0 0;">Classic &amp; exquisite.</h2>
+        </div>
+        <p style="font-family: 'Space Mono', monospace; font-size: 12px; color: #6A5D4F;">Priced per platter · serves approx. 20 · GST applies</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 44px;">
+        <sc-for list="{{ salads }}" as="s" hint-placeholder-count="16">
+          <div style="display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(24,18,16,0.10);">
+            <div style="flex: 1;">
+              <span style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: #2A231E;">{{ s.name }}</span>
+              <p style="font-size: 13.5px; line-height: 1.5; color: #6A5D4F; margin-top: 3px;">{{ s.desc }}</p>
+            </div>
+            <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 18px; color: #CB5A2E; flex: none;">{{ s.price }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Canapes" style="background: #5E1B14; color: #F2E7D5; padding: 84px 32px;">
+    <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start;">
+      <div>
+        <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #E2A33C; text-transform: uppercase;">Canapés &amp; starters</div>
+        <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; font-size: clamp(30px, 4vw, 48px); margin: 12px 0 6px;">Tartlets, by the dozen.</h2>
+        <p style="font-size: 14px; color: #E8D6BD; font-family: 'Space Mono', monospace; margin-bottom: 26px;">$48 per dozen · minimum order 3 dozen per tartlet</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <sc-for list="{{ tartlets }}" as="t" hint-placeholder-count="6">
+            <div style="background: rgba(242,231,213,0.06); border: 1px solid rgba(242,231,213,0.12); border-radius: 12px; padding: 16px 18px; font-size: 14.5px; line-height: 1.45; color: #EBDAC2;">{{ t }}</div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="background: rgba(242,231,213,0.06); border: 1px solid rgba(242,231,213,0.12); border-radius: 18px; padding: 30px 28px;">
+        <h3 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 22px; letter-spacing: -0.01em; margin-bottom: 6px;">Finger food</h3>
+        <p style="font-size: 16px; line-height: 1.55; color: #EBDAC2; margin-top: 14px;">Arancini balls with garlic aioli</p>
+        <p style="font-family: 'Space Mono', monospace; font-size: 13px; color: #E2A33C; margin-top: 8px;">$42 per dozen · min 3 dozen</p>
+        <div style="height: 1px; background: rgba(242,231,213,0.14); margin: 24px 0;"></div>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #DCC8AE;">Vegetarian friends? Our tartlets, finger food, breads, potatoes and salads keep them more than satisfied — and we'll happily design dedicated veg options for your event.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Menu CTA" style="background: #CB5A2E; color: #181210; padding: 72px 32px;">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+      <div>
+        <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; font-size: clamp(30px, 4vw, 46px); max-width: 18ch;">Build a menu that's entirely yours.</h2>
+        <p style="font-size: 16px; line-height: 1.55; color: #2A140C; margin-top: 14px; max-width: 48ch;">Mix and match roasts, salads, sides, sauces and canapés — or start from one of our worldly feasts. We'll guide you on quantities so no one leaves hungry.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <a href="Contact.dc.html" style="background: #181210; color: #F2E7D5; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 999px; text-align: center;">Request a quote →</a>
+        <a href="Feasts.dc.html" style="background: transparent; color: #181210; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 999px; border: 1px solid rgba(24,18,16,0.4); text-align: center;">See the feasts</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #181210; color: #F2E7D5; padding: 64px 32px 40px;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(242,231,213,0.12);">
+        <div style="max-width: 30ch;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="width: 34px; height: 34px; border-radius: 50%; background: #CB5A2E; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; color: #181210; font-size: 19px;">P</span>
+            <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 19px;">The Pig Baron</span>
+          </div>
+          <p style="font-size: 14px; color: #9C8E78; line-height: 1.6; margin-top: 14px;">Whole pig or lamb on a spit is our specialty. Slow-roasted, free-range, cooked on-site across Sydney.</p>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">Explore</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <a href="About.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">About us</a>
+            <a href="Our Pigs.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Our pigs</a>
+            <a href="Feasts.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Feasts</a>
+            <a href="Menu.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Menu</a>
+            <a href="Gallery.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Gallery</a>
+            <a href="Blog.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Blog</a>
+            <a href="Testimonials.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Testimonials</a>
+            <a href="FAQ.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">FAQ</a>
+            <a href="Contact.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">Get in touch</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <a href="mailto:hello@thepigbaron.com.au" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">hello@thepigbaron.com.au</a>
+            <a href="https://www.facebook.com/thepigbaron" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Facebook</a>
+            <a href="https://instagram.com/thepigbaron/" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Instagram</a>
+            <a href="https://twitter.com/thepigbaron" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Twitter / X</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">As featured on</div>
+          <div style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 30px; letter-spacing: 0.04em; color: #F2E7D5; border: 2px solid rgba(242,231,213,0.3); border-radius: 8px; padding: 6px 14px; display: inline-block;">SBS</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; font-size: 13px; color: #7C6F5C; font-family: 'Space Mono', monospace;">
+        <div>© {{ year }} The Pig Baron — Spit Roast Catering</div>
+        <div>All prices subject to GST.</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      year: new Date().getFullYear(),
+      roasts: ["Whole pig", "Whole lamb", "Smokey beef brisket", "Rolled pork roast", "Pulled pork", "Pair of whole lamb legs"],
+      sauces: [
+        { name: "Apple & pear chutney", note: "" },
+        { name: "Spiced apple sauce", note: "complimentary with pork" },
+        { name: "Tomato relish", note: "" },
+        { name: "Gravy", note: "complimentary with lamb / pork" },
+        { name: "Mint sauce / mint jelly", note: "complimentary with lamb" },
+        { name: "Horseradish", note: "complimentary with beef" },
+        { name: "Pig Baron BBQ sauce", note: "" },
+        { name: "Tzatziki", note: "" }
+      ],
+      potatoes: [
+        { name: "Rosemary potato", price: "$85" },
+        { name: "Lemon potato", price: "$95" }
+      ],
+      bread: [
+        { name: "Dinner roll", note: "complimentary with whole lamb or pig", price: "—" },
+        { name: "Focaccia", note: "", price: "$20/slab" },
+        { name: "White flat bread", note: "6 pcs", price: "$5" }
+      ],
+      salads: [
+        { name: "Caesar", desc: "Crispy bacon, parmesan, hardboiled egg and croutons layered through cos lettuce and Caesar dressing.", price: "$135" },
+        { name: "Greek", desc: "Tomato, cucumber, capsicum, red onion, feta and black olives, olive oil, lemon and oregano.", price: "$135" },
+        { name: "Waldorf", desc: "Diced apple, celery, grapes and walnut in mayonnaise, between lettuce leaves.", price: "$135" },
+        { name: "Classic Coleslaw", desc: "Shredded red and green cabbage with grated carrot, dressed in mayonnaise.", price: "$98" },
+        { name: "Green Slaw", desc: "Shredded green cabbage, fennel, green apple and jalapeño mayonnaise.", price: "$120" },
+        { name: "Caprese", desc: "Diced tomato, mozzarella and fresh basil, extra virgin olive oil.", price: "$142" },
+        { name: "Pumpkin Feta", desc: "Roasted butternut, feta, rocket, cranberries and olive oil.", price: "$130" },
+        { name: "Wombok", desc: "Chinese cabbage, bok choy, bean sprouts, crispy noodles, cashews, soy dressing.", price: "$123" },
+        { name: "Watermelon", desc: "Watermelon, baby spinach, feta, currants, mint and olive oil.", price: "$123" },
+        { name: "Penne Pomodoro", desc: "Penne with oven-dried tomato, basil, olive oil and pepper, through ricotta.", price: "$125" },
+        { name: "Burrito Rice", desc: "Brown rice, black beans, sweet corn, carrot, avocado and chimichurri.", price: "$128" },
+        { name: "Orechiette Pesto", desc: "Orechiette with basil pesto, broccolini, peas, olive oil, through ricotta.", price: "$128" },
+        { name: "Sultan's Chickpea", desc: "Spiced chickpea, dried tomato, cucumber, radish, mint, coriander and sumac.", price: "$135" },
+        { name: "Red Kidney", desc: "Red kidney beans, capsicum, sweet corn, cherry tomato, chipotle vinaigrette.", price: "$128" },
+        { name: "Chorizoni", desc: "Chorizo, peas and risoni, olive oil, parsley and lemon zest, through ricotta.", price: "$138" },
+        { name: "Moroccan Cauliflower", desc: "Cauliflower couscous, Moroccan spice, chickpeas, red quinoa, almonds, sultanas.", price: "$128" }
+      ],
+      tartlets: [
+        "Smoked chicken & goats cheese mousse",
+        "Smoked salmon, capers, dill & cucumber",
+        "Avocado, Tabasco & sweet corn salsa",
+        "Blue cheese mousse with quince paste",
+        "Chicken liver pâté, green peppercorn & cornichon",
+        "Honey roasted pumpkin, sage & feta"
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: #181210; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #CB5A2E; color: #F2E7D5; }
+</style>
+</helmet>
+
+<div style="font-family: 'Hanken Grotesk', sans-serif; background: #181210; color: #F2E7D5; overflow-x: hidden;">
+
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(24,18,16,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(242,231,213,0.10);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="The Pig Baron.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <span style="width: 38px; height: 38px; border-radius: 50%; background: #CB5A2E; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; color: #181210; font-size: 22px; line-height: 1;">P</span>
+        <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.02em; font-size: 20px; color: #F2E7D5;">The Pig Baron</span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 26px;">
+        <a href="Our Pigs.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Our pigs</a>
+        <a href="Feasts.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Feasts</a>
+        <a href="Menu.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Menu</a>
+        <a href="FAQ.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">FAQ</a>
+        <a href="Blog.dc.html" style="color: #F2E7D5; text-decoration: none; font-size: 14px; font-weight: 700; border-bottom: 2px solid #CB5A2E; padding-bottom: 2px;">Blog</a>
+        <a href="Contact.dc.html" style="background: #CB5A2E; color: #181210; text-decoration: none; font-size: 14px; font-weight: 700; padding: 11px 20px; border-radius: 999px;">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ARTICLE HERO -->
+  <article>
+  <section data-screen-label="Article header" style="position: relative; background: #181210; border-bottom: 1px solid rgba(242,231,213,0.08);">
+    <div style="position: absolute; inset: 0; overflow: hidden;">
+      <div style="{{ heroStyle }}"></div>
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,18,16,0.66) 0%, rgba(24,18,16,0.95) 100%);"></div>
+    </div>
+    <div style="position: relative; max-width: 820px; margin: 0 auto; padding: 28px 32px 52px;">
+      <a href="Blog.dc.html" style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #B9A98F; text-decoration: none;">← All posts</a>
+      <div style="margin-top: 26px; display: flex; align-items: center; gap: 12px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #181210; background: #E2A33C; padding: 5px 11px; border-radius: 999px;">{{ cat }}</span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #9C8E78;">{{ date }}</span>
+      </div>
+      <h1 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 1.0; font-size: clamp(32px, 5vw, 60px); margin: 16px 0 0;">{{ title }}</h1>
+    </div>
+  </section>
+
+  <!-- ARTICLE BODY -->
+  <section data-screen-label="Article body" style="background: #181210; padding: 52px 32px 76px;">
+    <div style="max-width: 720px; margin: 0 auto;">
+      <p style="font-family: 'Hanken Grotesk'; font-size: clamp(19px, 2vw, 23px); line-height: 1.5; color: #F2E7D5; font-weight: 500;">{{ lede }}</p>
+
+      <sc-for list="{{ intro }}" as="p" hint-placeholder-count="2">
+        <p style="font-size: 17px; line-height: 1.72; color: #D8C9B2; margin-top: 22px;">{{ p }}</p>
+      </sc-for>
+
+      <sc-if value="{{ hasPoints }}">
+      <div style="margin-top: 38px; display: flex; flex-direction: column; gap: 20px;">
+        <sc-for list="{{ points }}" as="pt" hint-placeholder-count="5">
+          <div style="display: flex; gap: 20px; align-items: flex-start;">
+            <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 22px; color: #CB5A2E; line-height: 1.1; min-width: 38px; border-right: 2px solid rgba(203,90,46,0.4); padding-right: 14px;">{{ pt.n }}</span>
+            <div>
+              <h3 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 21px; letter-spacing: -0.015em; color: #F2E7D5; margin-bottom: 6px;">{{ pt.h }}</h3>
+              <p style="font-size: 16px; line-height: 1.65; color: #C8BAA2;">{{ pt.text }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-for list="{{ outro }}" as="p" hint-placeholder-count="1">
+        <p style="font-size: 17px; line-height: 1.72; color: #D8C9B2; margin-top: 24px;">{{ p }}</p>
+      </sc-for>
+
+      <!-- byline / share -->
+      <div style="display: flex; align-items: center; gap: 14px; margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(242,231,213,0.12);">
+        <span style="width: 42px; height: 42px; border-radius: 50%; background: #CB5A2E; color: #181210; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 19px;">P</span>
+        <div>
+          <div style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 15px; color: #F2E7D5;">The Pig Baron</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #9C8E78;">Spit-roast catering · Sydney</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </article>
+
+  <!-- MORE FROM THE BLOG -->
+  <section data-screen-label="Related posts" style="background: #F2E7D5; color: #181210; padding: 72px 32px;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #CB5A2E; text-transform: uppercase;">Keep reading</div>
+      <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; font-size: clamp(28px, 3.6vw, 44px); margin: 12px 0 32px;">More from the Baron.</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
+        <sc-for list="{{ others }}" as="o" hint-placeholder-count="3">
+          <a href="{{ o.href }}" style="text-decoration: none; color: inherit; background: #FBF4E7; border: 1px solid rgba(24,18,16,0.10); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+            <div style="height: 150px; overflow: hidden;"><img src="{{ o.img }}" alt="{{ o.title }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            <div style="padding: 20px 22px 24px;">
+              <div style="font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #CB5A2E;">{{ o.cat }}</div>
+              <h3 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 18px; letter-spacing: -0.015em; line-height: 1.12; margin-top: 8px;">{{ o.title }}</h3>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section data-screen-label="Article CTA" style="background: #CB5A2E; color: #181210; padding: 72px 32px;">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+      <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; font-size: clamp(28px, 3.8vw, 46px); max-width: 18ch;">Reading about feasts is hungry work.</h2>
+      <a href="Contact.dc.html" style="background: #181210; color: #F2E7D5; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 999px; flex: none;">Get a quote →</a>
+    </div>
+  </section>
+
+  <footer style="background: #181210; color: #F2E7D5; padding: 64px 32px 40px;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(242,231,213,0.12);">
+        <div style="max-width: 30ch;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="width: 34px; height: 34px; border-radius: 50%; background: #CB5A2E; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; color: #181210; font-size: 19px;">P</span>
+            <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 19px;">The Pig Baron</span>
+          </div>
+          <p style="font-size: 14px; color: #9C8E78; line-height: 1.6; margin-top: 14px;">Whole pig or lamb on a spit is our specialty. Slow-roasted, free-range, cooked on-site across Sydney.</p>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">Explore</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <a href="About.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">About us</a>
+            <a href="Our Pigs.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Our pigs</a>
+            <a href="Feasts.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Feasts</a>
+            <a href="Menu.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Menu</a>
+            <a href="Gallery.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Gallery</a>
+            <a href="Blog.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Blog</a>
+            <a href="Testimonials.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Testimonials</a>
+            <a href="FAQ.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">FAQ</a>
+            <a href="Contact.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">Get in touch</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <a href="mailto:hello@thepigbaron.com.au" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">hello@thepigbaron.com.au</a>
+            <a href="https://www.facebook.com/thepigbaron" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Facebook</a>
+            <a href="https://instagram.com/thepigbaron/" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Instagram</a>
+            <a href="https://twitter.com/thepigbaron" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Twitter / X</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">As featured on</div>
+          <div style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 30px; letter-spacing: 0.04em; color: #F2E7D5; border: 2px solid rgba(242,231,213,0.3); border-radius: 8px; padding: 6px 14px; display: inline-block;">SBS</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; font-size: 13px; color: #7C6F5C; font-family: 'Space Mono', monospace;">
+        <div>© {{ year }} The Pig Baron — Spit Roast Catering</div>
+        <div>Slow-roasted thoughts.</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  img(name, w) { return "https://images.weserv.nl/?url=thepigbaron.com.au/wp-content/uploads/carousel/" + name + ".jpg&w=" + w; }
+  renderVals() {
+    const POSTS = {
+      "10-golden-rules": {
+        title: "10 golden rules when choosing your catering company", cat: "Event planning", date: "9 March", thumb: "pbroast3",
+        lede: "Good catering is part flavour, part trust. You're handing someone the centrepiece of your event — so before you book, run them past these ten golden rules.",
+        intro: ["A great caterer makes the day feel effortless. A poor one becomes the thing everyone remembers for the wrong reasons. Here's how to tell them apart."],
+        points: [
+          { h: "Taste it where you can", text: "Markets, tasting nights, a sample on request — get the food in your mouth before it's on your guests' plates." },
+          { h: "Insist on cooking on-site", text: "Food cooked and carved in front of your guests beats trays reheated in a back kitchen, every time. It's fresher, and it's theatre." },
+          { h: "Get 'what's included' in writing", text: "Rolls, plates, cutlery, napkins, sauces, leftover trays, staff — know exactly what's in the price so there are no surprises." },
+          { h: "Ask about dietaries early", text: "A good caterer will happily build vegetarian and allergy-aware options around your guest list. Raise it up front." },
+          { h: "Read real reviews", text: "Look for words from real events like yours — not just star ratings. Repeat customers are the strongest signal of all." },
+          { h: "Match quantities to your headcount", text: "Too little is embarrassing; too much is money down the drain. The right caterer guides you to the sweet spot." },
+          { h: "Understand deposits & cancellation", text: "Know the deposit, the balance, and the notice period before you commit. Clear terms are a sign of a clear operator." },
+          { h: "Know who's on the ground", text: "Find out how many staff and chefs actually attend, and who runs the show on the day." },
+          { h: "Check power, space & access", text: "Sort the practical stuff — electricity, room to set up, weather cover — well before the event, not on the morning of." },
+          { h: "Trust the people, not just the menu", text: "Menus look similar on paper. Book the team that answers quickly, listens, and clearly gives a damn." }
+        ],
+        outro: ["Tick most of these and you're in safe hands. Want to put us to the test? Come find a roll at the markets, or send us your event details for a quote."]
+      },
+      "7-mistakes-hosting": {
+        title: "7 mistakes to avoid when hosting at home", cat: "Tips", date: "9 September", thumb: "lerishes",
+        lede: "Hosting at home should be a joy, not a juggling act. Dodge these seven common slip-ups and you'll actually get to enjoy your own party.",
+        intro: [],
+        points: [
+          { h: "Under-catering", text: "Guests remember running out of food. Cater for hearty appetites and plan for the friend who brings a plus-one you didn't expect." },
+          { h: "Doing all the cooking yourself", text: "If you're chained to the kitchen, you're not hosting — you're catering. Outsource the centrepiece and be a guest at your own do." },
+          { h: "Forgetting dietary needs", text: "One or two thoughtful options means nobody's left picking at bread rolls. Ask when you invite, not on the day." },
+          { h: "No weather plan", text: "If any part of the day is outdoors, have a wet-weather option ready. Australian skies are not to be trusted." },
+          { h: "Skimping on flow", text: "Cluster food, drinks and seating so people move and mingle instead of bottlenecking in the kitchen." },
+          { h: "Starting the food too late", text: "Hungry guests get restless. Have something to graze on early, and time the mains so nobody's waiting on an empty stomach." },
+          { h: "Not planning the clean-up", text: "Leftover trays, a bin plan and a couple of helping hands turn a dreaded aftermath into a ten-minute job." }
+        ],
+        outro: ["The simplest fix for most of these? Let someone else turn the spit while you pour the drinks and take the credit."]
+      },
+      "top-5-snoop": {
+        title: "Top 5 places house guests snoop", cat: "Lifestyle", date: "15 September", thumb: "pbbrekky",
+        lede: "Be honest — when you visit someone's home, your eyes wander. So do your guests'. Here are the five spots that get a sneaky look (and how to keep them busy instead).",
+        intro: [],
+        points: [
+          { h: "The bathroom cabinet", text: "The classic. That little mirrored door is almost impossible to resist. Tuck the personal bits away before people arrive." },
+          { h: "The fridge", text: "\u201CJust grabbing a water\u201D is rarely just grabbing a water. A tidy fridge tells a flattering story." },
+          { h: "The bookshelf", text: "Guests read your shelves like a personality test. Lean in — a good cookbook or two never hurt anyone." },
+          { h: "Behind closed doors", text: "A shut bedroom door is catnip. If it's closed, assume someone will peek." },
+          { h: "The junk drawer", text: "Everyone has one, and everyone's curious about yours. No judgement here." }
+        ],
+        outro: ["The best distraction from a curious guest is a full plate and a good roll. Keep them grazing and they'll never make it to the bathroom cabinet."]
+      },
+      "loyalty-card": {
+        title: "3 reasons to get your Pig Baron loyalty card", cat: "News", date: "1 October", thumb: "brekky-roll",
+        lede: "Our market regulars are the heart of the stall. The Pig Baron loyalty card is our small way of saying thanks — here's why it's worth keeping in your wallet.",
+        intro: [],
+        points: [
+          { h: "Every roll counts", text: "Collect a stamp each visit and work your way towards one on the house. Breakfast tastes even better when it's free." },
+          { h: "First to know", text: "Card holders are first to hear about market dates, new menu items and the occasional special before anyone else." },
+          { h: "A thank-you for regulars", text: "It's our way of looking after the people who keep coming back, Sunday after Sunday." }
+        ],
+        outro: ["Ask for your card next time you're at the stall, and don't forget to get it stamped. See you at the markets."]
+      },
+      "pre-logies": {
+        title: "Pig Baron caters Australia's 2016 Pre-Logies!", cat: "News", date: "13 May", thumb: "pbclassic",
+        lede: "The Baron took the spit to the big smoke — we were thrilled to cater the celebrations in the lead-up to Australian television's night of nights, the 2016 Logie Awards.",
+        intro: [
+          "Whole-roast catering, golden crackling and a stall buzzing with guests — it was exactly the kind of event we love: a crowd, a celebration, and food cooked and carved right there in front of everyone.",
+          "From the first plate to the last, our chefs kept the spit turning and the rolls coming. There's nothing quite like watching a room full of people light up over slow-roasted pork — VIPs included."
+        ],
+        points: [],
+        outro: ["Planning something memorable of your own? Whether it's a red-carpet do or a backyard birthday, we'll bring the same spit, the same crackling and the same theatre. Get in touch for a quote."]
+      }
+    };
+    const order = ["10-golden-rules", "7-mistakes-hosting", "top-5-snoop", "loyalty-card", "pre-logies"];
+
+    let slug = "10-golden-rules";
+    try {
+      const q = new URLSearchParams(window.location.search).get("post");
+      if (q && POSTS[q]) slug = q;
+    } catch (e) {}
+    const p = POSTS[slug];
+
+    return {
+      year: new Date().getFullYear(),
+      title: p.title, cat: p.cat, date: p.date,
+      img: this.img(p.thumb, 1400),
+      heroStyle: "position: absolute; inset: 0; background-image: url(" + this.img(p.thumb, 1400) + "); background-size: cover; background-position: center; opacity: 0.30;",
+      lede: p.lede,
+      intro: p.intro || [],
+      points: (p.points || []).map((pt, i) => ({ n: String(i + 1).padStart(2, "0"), h: pt.h, text: pt.text })),
+      hasPoints: !!(p.points && p.points.length),
+      outro: p.outro || [],
+      others: order.filter(s => s !== slug).slice(0, 3).map(s => ({
+        title: POSTS[s].title, cat: POSTS[s].cat, img: this.img(POSTS[s].thumb, 700), href: "BlogPost.dc.html?post=" + s
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

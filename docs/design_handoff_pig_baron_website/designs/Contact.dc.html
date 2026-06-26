@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: #181210; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #CB5A2E; color: #F2E7D5; }
+  input::placeholder, textarea::placeholder { color: #7C6F5C; }
+  input:focus, textarea:focus { border-color: #CB5A2E !important; }
+</style>
+</helmet>
+
+<div style="font-family: 'Hanken Grotesk', sans-serif; background: #181210; color: #F2E7D5; overflow-x: hidden;">
+
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(24,18,16,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(242,231,213,0.10);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a href="The Pig Baron.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <span style="width: 38px; height: 38px; border-radius: 50%; background: #CB5A2E; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; color: #181210; font-size: 22px; line-height: 1;">P</span>
+        <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.02em; font-size: 20px; color: #F2E7D5;">The Pig Baron</span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 28px;">
+        <a href="Our Pigs.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Our pigs</a>
+        <a href="Feasts.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Feasts</a>
+        <a href="Menu.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Menu</a>
+        <a href="FAQ.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">FAQ</a>
+        <a href="Blog.dc.html" style="color: #CdBfA8; text-decoration: none; font-size: 14px; font-weight: 500;">Blog</a>
+        <a href="Contact.dc.html" style="background: #CB5A2E; color: #181210; text-decoration: none; font-size: 14px; font-weight: 700; padding: 11px 20px; border-radius: 999px;">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER + FORM -->
+  <section data-screen-label="Contact" style="background: #181210; padding: 64px 32px 90px; position: relative;">
+    <div style="position: absolute; inset: 0; overflow: hidden; height: 360px;">
+      <img src="https://images.weserv.nl/?url=thepigbaron.com.au/wp-content/uploads/carousel/pbbrekky.jpg" alt="The Pig Baron on-site" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.22;">
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,18,16,0.7) 0%, #181210 100%);"></div>
+    </div>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #E2A33C; text-transform: uppercase;">Get in touch</div>
+      <h1 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.94; font-size: clamp(42px, 6.4vw, 84px); margin: 14px 0 0; max-width: 16ch;">Hungry yet? Let's talk.</h1>
+      <p style="font-size: 17px; line-height: 1.6; color: #D8C9B2; max-width: 56ch; margin: 22px 0 0;">Tell us about your event and we'll send a tailored quote. It helps to know your date, location (suburb), type of event and rough guest numbers — but a quick hello is just fine too.</p>
+
+      <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; margin-top: 48px; align-items: start;">
+
+        <!-- FORM -->
+        <div style="background: #221A16; border: 1px solid rgba(242,231,213,0.10); border-radius: 22px; padding: 36px;">
+
+          <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ onSubmit }}" style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div>
+                <label style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C8E78; display: block; margin-bottom: 7px;">Your name</label>
+                <input ref="{{ nameRef }}" onInput="{{ clearErr }}" placeholder="Jane Smith" style="width: 100%; background: #181210; border: 1px solid rgba(242,231,213,0.16); border-radius: 10px; padding: 14px 16px; color: #F2E7D5; font-family: 'Hanken Grotesk'; font-size: 15px; outline: none;">
+                <sc-if value="{{ errName }}"><div style="font-size: 12.5px; color: #E8895B; margin-top: 6px; font-weight: 600;">{{ errName }}</div></sc-if>
+              </div>
+              <div>
+                <label style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C8E78; display: block; margin-bottom: 7px;">Email</label>
+                <input ref="{{ emailRef }}" onInput="{{ clearErr }}" type="email" placeholder="jane@email.com" style="width: 100%; background: #181210; border: 1px solid rgba(242,231,213,0.16); border-radius: 10px; padding: 14px 16px; color: #F2E7D5; font-family: 'Hanken Grotesk'; font-size: 15px; outline: none;">
+                <sc-if value="{{ errEmail }}"><div style="font-size: 12.5px; color: #E8895B; margin-top: 6px; font-weight: 600;">{{ errEmail }}</div></sc-if>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+              <div>
+                <label style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C8E78; display: block; margin-bottom: 7px;">Event date</label>
+                <input ref="{{ dateRef }}" placeholder="Sat 12 Jul" style="width: 100%; background: #181210; border: 1px solid rgba(242,231,213,0.16); border-radius: 10px; padding: 14px 16px; color: #F2E7D5; font-family: 'Hanken Grotesk'; font-size: 15px; outline: none;">
+              </div>
+              <div>
+                <label style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C8E78; display: block; margin-bottom: 7px;">Suburb</label>
+                <input ref="{{ suburbRef }}" placeholder="Kirribilli" style="width: 100%; background: #181210; border: 1px solid rgba(242,231,213,0.16); border-radius: 10px; padding: 14px 16px; color: #F2E7D5; font-family: 'Hanken Grotesk'; font-size: 15px; outline: none;">
+              </div>
+              <div>
+                <label style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C8E78; display: block; margin-bottom: 7px;">Guests</label>
+                <input ref="{{ guestsRef }}" placeholder="50" style="width: 100%; background: #181210; border: 1px solid rgba(242,231,213,0.16); border-radius: 10px; padding: 14px 16px; color: #F2E7D5; font-family: 'Hanken Grotesk'; font-size: 15px; outline: none;">
+              </div>
+            </div>
+            <div>
+              <label style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C8E78; display: block; margin-bottom: 7px;">What kind of service?</label>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <sc-for list="{{ serviceTypes }}" as="t" hint-placeholder-count="4">
+                  <span onClick="{{ t.select }}" style="{{ t.style }}">{{ t.label }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div>
+              <label style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C8E78; display: block; margin-bottom: 7px;">Tell us about your event</label>
+              <textarea ref="{{ messageRef }}" placeholder="A 50th birthday, relaxed backyard vibe, would love a whole pig and a few salads…" rows="4" style="width: 100%; background: #181210; border: 1px solid rgba(242,231,213,0.16); border-radius: 10px; padding: 14px 16px; color: #F2E7D5; font-family: 'Hanken Grotesk'; font-size: 15px; outline: none; resize: none;"></textarea>
+            </div>
+            <button type="button" onClick="{{ onSubmit }}" style="background: #CB5A2E; color: #181210; border: none; border-radius: 999px; padding: 16px; font-family: 'Hanken Grotesk'; font-weight: 700; font-size: 16px; cursor: pointer;">Request my quote →</button>
+            <p style="font-family: 'Space Mono', monospace; font-size: 11.5px; color: #6A5D4F; text-align: center;">A 25% deposit secures your booking · final numbers due 1 week prior</p>
+          </form>
+          </sc-if>
+
+          <sc-if value="{{ submitted }}">
+          <div style="text-align: center; padding: 26px 8px;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: #CB5A2E; display: grid; place-items: center; margin: 0 auto; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 34px; color: #181210;">✓</div>
+            <h3 style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 26px; letter-spacing: -0.02em; margin: 22px 0 0; color: #F2E7D5;">Request sent — the Baron's on it.</h3>
+            <p style="font-size: 15.5px; line-height: 1.6; color: #D8C9B2; max-width: 42ch; margin: 14px auto 0;">{{ successNote }}</p>
+            <div style="display: flex; gap: 12px; justify-content: center; margin-top: 26px;">
+              <a href="{{ mailtoHref }}" style="background: #CB5A2E; color: #181210; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 24px; border-radius: 999px;">Open email again</a>
+              <button onClick="{{ reset }}" style="background: transparent; color: #F2E7D5; border: 1px solid rgba(242,231,213,0.30); border-radius: 999px; padding: 13px 24px; font-family: 'Hanken Grotesk'; font-weight: 700; font-size: 15px; cursor: pointer;">Send another</button>
+            </div>
+          </div>
+          </sc-if>
+
+        </div>
+
+        <!-- DETAILS -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="background: #CB5A2E; color: #181210; border-radius: 22px; padding: 30px;">
+            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #3A1C12;">Email us directly</div>
+            <a href="mailto:hello@thepigbaron.com.au" style="display: block; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 22px; color: #181210; text-decoration: none; margin-top: 8px; letter-spacing: -0.01em;">hello@thepigbaron.com.au</a>
+            <div style="display: flex; gap: 10px; margin-top: 18px;">
+              <a href="https://www.facebook.com/thepigbaron" style="background: #181210; color: #F2E7D5; text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 999px;">Facebook</a>
+              <a href="https://instagram.com/thepigbaron/" style="background: #181210; color: #F2E7D5; text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 999px;">Instagram</a>
+            </div>
+          </div>
+
+          <div style="background: #221A16; border: 1px solid rgba(242,231,213,0.10); border-radius: 22px; padding: 30px;">
+            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C;">Find us at the markets</div>
+            <h3 style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 22px; letter-spacing: -0.01em; margin: 8px 0 14px;">Kirribilli Markets</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; gap: 12px; font-size: 14.5px; line-height: 1.45; color: #D8C9B2;"><span style="color: #CB5A2E; font-weight: 700; flex: none;">When</span><span>1st &amp; 2nd Sunday and 4th Saturday each month · 8am–3pm</span></div>
+              <div style="display: flex; gap: 12px; font-size: 14.5px; line-height: 1.45; color: #D8C9B2;"><span style="color: #CB5A2E; font-weight: 700; flex: none;">Where</span><span>Burton St, Kirribilli — next to Milsons Point station</span></div>
+              <div style="display: flex; gap: 12px; font-size: 14.5px; line-height: 1.45; color: #D8C9B2;"><span style="color: #CB5A2E; font-weight: 700; flex: none;">Tip</span><span>Arrive before 1pm — the brekky rolls regularly sell out.</span></div>
+            </div>
+          </div>
+
+          <div style="background: #221A16; border: 1px solid rgba(242,231,213,0.10); border-left: 4px solid #E2A33C; border-radius: 14px; padding: 22px 24px;">
+            <h4 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 17px; margin-bottom: 6px;">DIY spit hire area</h4>
+            <p style="font-size: 14px; line-height: 1.6; color: #B9A98F;">DIY spit hire is available within roughly a 20km radius of Drummoyne. Full catering travels further across Sydney — ask us about your suburb.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI FAQ LINK -->
+  <section data-screen-label="Contact FAQ link" style="background: #5E1B14; color: #F2E7D5; padding: 64px 32px;">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+      <div>
+        <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 1.0; font-size: clamp(26px, 3.4vw, 40px);">Got a question first?</h2>
+        <p style="font-size: 15.5px; color: #E8D6BD; margin-top: 10px; max-width: 50ch;">Guest numbers, payment, what we need on the day — it's probably answered already.</p>
+      </div>
+      <a href="FAQ.dc.html" style="background: #E2A33C; color: #181210; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 999px; flex: none;">Read the FAQ →</a>
+    </div>
+  </section>
+
+  <footer style="background: #181210; color: #F2E7D5; padding: 64px 32px 40px;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(242,231,213,0.12);">
+        <div style="max-width: 30ch;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="width: 34px; height: 34px; border-radius: 50%; background: #CB5A2E; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-weight: 800; color: #181210; font-size: 19px;">P</span>
+            <span style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 19px;">The Pig Baron</span>
+          </div>
+          <p style="font-size: 14px; color: #9C8E78; line-height: 1.6; margin-top: 14px;">Whole pig or lamb on a spit is our specialty. Slow-roasted, free-range, cooked on-site across Sydney.</p>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">Explore</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <a href="About.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">About us</a>
+            <a href="Our Pigs.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Our pigs</a>
+            <a href="Feasts.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Feasts</a>
+            <a href="Menu.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Menu</a>
+            <a href="Gallery.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Gallery</a>
+            <a href="Blog.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Blog</a>
+            <a href="Testimonials.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Testimonials</a>
+            <a href="FAQ.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">FAQ</a>
+            <a href="Contact.dc.html" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">Get in touch</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <a href="mailto:hello@thepigbaron.com.au" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">hello@thepigbaron.com.au</a>
+            <a href="https://www.facebook.com/thepigbaron" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Facebook</a>
+            <a href="https://instagram.com/thepigbaron/" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Instagram</a>
+            <a href="https://twitter.com/thepigbaron" style="color: #C8BAA2; text-decoration: none; font-size: 14px;">Twitter / X</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C; margin-bottom: 14px;">As featured on</div>
+          <div style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 30px; letter-spacing: 0.04em; color: #F2E7D5; border: 2px solid rgba(242,231,213,0.3); border-radius: 8px; padding: 6px 14px; display: inline-block;">SBS</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; font-size: 13px; color: #7C6F5C; font-family: 'Space Mono', monospace;">
+        <div>© {{ year }} The Pig Baron — Spit Roast Catering</div>
+        <div>Sydney · NSW · Australia</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  // ── To send straight to a backend instead of the user's email client,
+  //    paste a form endpoint (e.g. Formspree "https://formspree.io/f/xxxx").
+  //    Leave "" to use the mailto: handler, which works with no backend.
+  FORM_ENDPOINT = "";
+  RECIPIENT = "hello@thepigbaron.com.au";
+
+  constructor(props) {
+    super(props);
+    this.state = { service: "Full catering", errors: {}, submitted: false, mailtoHref: "" };
+    this.nameRef = React.createRef();
+    this.emailRef = React.createRef();
+    this.dateRef = React.createRef();
+    this.suburbRef = React.createRef();
+    this.guestsRef = React.createRef();
+    this.messageRef = React.createRef();
+  }
+
+  val(ref) { return (ref.current && ref.current.value || "").trim(); }
+
+  clearErr = () => {
+    if (Object.keys(this.state.errors).length) this.setState({ errors: {} });
+  };
+
+  onSubmit = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const name = this.val(this.nameRef);
+    const email = this.val(this.emailRef);
+    const errors = {};
+    if (!name) errors.name = "Please tell us your name.";
+    if (!email) errors.email = "We'll need an email to reply to.";
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) errors.email = "That email doesn't look right.";
+    if (Object.keys(errors).length) { this.setState({ errors }); return; }
+
+    const date = this.val(this.dateRef);
+    const suburb = this.val(this.suburbRef);
+    const guests = this.val(this.guestsRef);
+    const message = this.val(this.messageRef);
+    const service = this.state.service;
+
+    const lines = [
+      "New quote request — The Pig Baron", "",
+      "Name:    " + name,
+      "Email:   " + email,
+      "Service: " + service,
+      "Date:    " + (date || "—"),
+      "Suburb:  " + (suburb || "—"),
+      "Guests:  " + (guests || "—"), "",
+      "Details:", (message || "—")
+    ];
+    const subject = "Quote request — " + name + (date ? " (" + date + ")" : "");
+    const body = lines.join("\n");
+    const mailto = "mailto:" + this.RECIPIENT +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    if (this.FORM_ENDPOINT) {
+      fetch(this.FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ name, email, service, date, suburb, guests, message })
+      }).catch(() => {});
+    } else {
+      try { window.location.href = mailto; } catch (err) {}
+    }
+    this.setState({ submitted: true, errors: {}, mailtoHref: mailto });
+  };
+
+  reset = () => {
+    [this.nameRef, this.emailRef, this.dateRef, this.suburbRef, this.guestsRef, this.messageRef]
+      .forEach(r => { if (r.current) r.current.value = ""; });
+    this.setState({ submitted: false, errors: {}, service: "Full catering", mailtoHref: "" });
+  };
+
+  renderVals() {
+    const opts = ["Full catering", "DIY spit hire", "Markets / event", "Not sure yet"];
+    const sel = this.state.service;
+    const errors = this.state.errors;
+    return {
+      year: new Date().getFullYear(),
+      notSubmitted: !this.state.submitted,
+      submitted: this.state.submitted,
+      mailtoHref: this.state.mailtoHref,
+      successNote: this.FORM_ENDPOINT
+        ? "We've got your details and we'll be in touch within a day or two. Hungry already? Check the markets."
+        : "We've opened an email to " + this.RECIPIENT + " with your details — just hit send and we'll reply within a day or two.",
+      nameRef: this.nameRef,
+      emailRef: this.emailRef,
+      dateRef: this.dateRef,
+      suburbRef: this.suburbRef,
+      guestsRef: this.guestsRef,
+      messageRef: this.messageRef,
+      clearErr: this.clearErr,
+      onSubmit: this.onSubmit,
+      reset: this.reset,
+      errName: errors.name || "",
+      errEmail: errors.email || "",
+      serviceTypes: opts.map(o => ({
+        label: o,
+        select: () => this.setState({ service: o }),
+        style: `cursor: pointer; user-select: none; font-size: 13.5px; font-weight: 600; padding: 9px 15px; border-radius: 999px; transition: all 0.15s; ` +
+          (o === sel
+            ? "background: #CB5A2E; color: #181210; border: 1px solid #CB5A2E;"
+            : "background: transparent; color: #D8C9B2; border: 1px solid rgba(242,231,213,0.22);")
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
