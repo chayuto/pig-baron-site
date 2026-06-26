@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 /**
  * Deployment config for GitHub Pages.
@@ -23,4 +24,5 @@ export default defineConfig({
     // Emit <a href> without forcing trailing slashes; pairs with the link() helper.
     format: 'directory',
   },
+  integrations: [sitemap()],
 });
