@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { img } from '../lib/images';
+import { SITE } from '../data/site';
+import type { NavKey } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: NavKey | null;
+  footerTagline: string;
+  ogImageName?: string;
+  /** Extra JSON-LD blocks (e.g. FAQPage) merged with the sitewide LocalBusiness. */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  active = null,
+  footerTagline,
+  ogImageName = 'pbroast2',
+  jsonLd = [],
+} = Astro.props;
+
+// Absolute URLs for canonical + social (Astro.site comes from astro.config).
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImg = await getImage({ src: img(ogImageName), width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+const ogImageUrl = new URL(ogImg.src, Astro.site).href;
+
+// Sitewide LocalBusiness / Caterer structured data (from the SEO action plan).
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': ['Caterer', 'LocalBusiness'],
+  name: 'The Pig Baron',
+  url: Astro.site?.href ?? canonical,
+  description:
+    'Spit roast catering and DIY spit hire in Sydney. Free-range whole pig and lamb, slow-roasted on-site by our chefs.',
+  email: SITE.recipient,
+  image: ogImageUrl,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Kirribilli',
+    addressRegion: 'NSW',
+    addressCountry: 'AU',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Sydney' },
+    { '@type': 'AdministrativeArea', name: 'North Shore, Sydney' },
+    { '@type': 'AdministrativeArea', name: 'Greater Sydney' },
+  ],
+  sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.twitter],
+};
+const structured = [localBusiness, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#181210" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:site_name" content="The Pig Baron" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {structured.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <Header active={active} />
+    <main id="top">
+      <slot />
+    </main>
+    <Footer tagline={footerTagline} />
+  </body>
+</html>

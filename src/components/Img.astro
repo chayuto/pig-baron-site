@@ -1,0 +1,48 @@
+---
+/**
+ * Thin wrapper over astro:assets <Image> that resolves a local image by name
+ * and defaults to WebP output — so every photo on the site is optimised,
+ * width/height-stamped (no layout shift) and lazy by default.
+ */
+import { Image } from 'astro:assets';
+import { img } from '../lib/images';
+
+interface Props {
+  name: string;
+  alt: string;
+  class?: string;
+  style?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  widths?: number[];
+  sizes?: string;
+}
+
+const {
+  name,
+  alt,
+  class: className,
+  style,
+  loading = 'lazy',
+  fetchpriority,
+  widths,
+  sizes,
+} = Astro.props;
+
+const src = img(name);
+// Only pass widths/sizes together (Astro requires both); never upscale.
+const responsive = widths && sizes ? { widths: widths.filter((w) => w <= src.width), sizes } : {};
+---
+
+<Image
+  src={src}
+  alt={alt}
+  class={className}
+  style={style}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+  format="webp"
+  quality={72}
+  {...responsive}
+/>

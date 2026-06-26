@@ -1,0 +1,240 @@
+---
+import { getImage } from 'astro:assets';
+import Img from './Img.astro';
+import { GALLERY } from '../data/gallery';
+import { img } from '../lib/images';
+
+// Pre-render an optimised WebP URL per photo for the lightbox's full view.
+const items = await Promise.all(
+  GALLERY.map(async (g) => {
+    const meta = img(g.file);
+    const full = await getImage({ src: meta, format: 'webp', width: Math.min(meta.width, 1400) });
+    return { file: g.file, caption: g.caption, full: full.src };
+  }),
+);
+const total = items.length;
+---
+
+<div class="gallery" data-gallery>
+  {
+    items.map((it, i) => (
+      <button
+        class="gallery-cell"
+        data-gallery-item
+        data-index={i}
+        data-full={it.full}
+        data-caption={it.caption}
+        aria-label={it.caption || 'View photo'}
+      >
+        <Img
+          name={it.file}
+          alt={it.caption || 'The Pig Baron'}
+          class="gallery-img"
+          widths={[300, 600]}
+          sizes="(max-width: 680px) 50vw, 300px"
+        />
+        {it.caption && (
+          <>
+            <span class="gallery-cell__scrim" aria-hidden="true" />
+            <span class="gallery-cell__cap">{it.caption}</span>
+          </>
+        )}
+      </button>
+    ))
+  }
+</div>
+
+<div class="lightbox" data-lightbox hidden>
+  <div class="lightbox__stage" data-lightbox-stage>
+    <img class="lightbox__img" data-lb-img src="" alt="" />
+    <div class="lightbox__meta">
+      <span data-lb-caption></span>
+      <span class="lightbox__counter" data-lb-counter></span>
+    </div>
+  </div>
+  <button class="lightbox__ctrl lightbox__prev" data-lb-prev aria-label="Previous photo">‹</button>
+  <button class="lightbox__ctrl lightbox__next" data-lb-next aria-label="Next photo">›</button>
+  <button class="lightbox__ctrl lightbox__close" data-lb-close aria-label="Close">✕</button>
+</div>
+
+<style>
+  .gallery {
+    column-count: 4;
+    column-gap: 14px;
+  }
+  @media (max-width: 1024px) {
+    .gallery {
+      column-count: 3;
+    }
+  }
+  @media (max-width: 680px) {
+    .gallery {
+      column-count: 2;
+    }
+  }
+  @media (max-width: 420px) {
+    .gallery {
+      column-count: 1;
+    }
+  }
+  .gallery-cell {
+    display: block;
+    width: 100%;
+    break-inside: avoid;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: zoom-in;
+    position: relative;
+    border: 1px solid rgba(242, 231, 213, 0.08);
+    padding: 0;
+    background: var(--card-dark);
+  }
+  .gallery-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .gallery-cell:hover .gallery-img {
+    transform: scale(1.03);
+  }
+  .gallery-cell__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 58%, rgba(24, 18, 16, 0.72) 100%);
+  }
+  .gallery-cell__cap {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(12, 9, 8, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+  .lightbox[hidden] {
+    display: none;
+  }
+  .lightbox__stage {
+    position: relative;
+    max-width: 92vw;
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .lightbox__img {
+    max-width: 92vw;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+  .lightbox__meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted-1);
+  }
+  .lightbox__counter {
+    color: #8a7c68;
+  }
+  .lightbox__ctrl {
+    position: fixed;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(242, 231, 213, 0.1);
+    border: 1px solid rgba(242, 231, 213, 0.25);
+    color: var(--cream);
+    font-size: 22px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+  }
+  .lightbox__ctrl:hover {
+    background: rgba(242, 231, 213, 0.2);
+  }
+  .lightbox__prev {
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lightbox__next {
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lightbox__close {
+    top: 22px;
+    right: 22px;
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+  }
+</style>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]');
+  const lb = document.querySelector<HTMLElement>('[data-lightbox]');
+  if (gallery && lb) {
+    const cells = Array.from(gallery.querySelectorAll<HTMLElement>('[data-gallery-item]'));
+    const lbImg = lb.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const lbCap = lb.querySelector<HTMLElement>('[data-lb-caption]')!;
+    const lbCount = lb.querySelector<HTMLElement>('[data-lb-counter]')!;
+    const stage = lb.querySelector<HTMLElement>('[data-lightbox-stage]')!;
+    const total = cells.length;
+    let current = -1;
+
+    const show = (i: number) => {
+      current = (i + total) % total;
+      const cell = cells[current];
+      lbImg.src = cell.dataset.full || '';
+      const cap = cell.dataset.caption || '';
+      lbImg.alt = cap || 'The Pig Baron';
+      lbCap.textContent = cap || 'The Pig Baron';
+      lbCount.textContent = `${current + 1} / ${total}`;
+    };
+    const open = (i: number) => {
+      show(i);
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+    const close = () => {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+      current = -1;
+    };
+
+    cells.forEach((cell, i) => cell.addEventListener('click', () => open(i)));
+    lb.querySelector('[data-lb-prev]')?.addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
+    lb.querySelector('[data-lb-next]')?.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
+    lb.querySelector('[data-lb-close]')?.addEventListener('click', close);
+    lb.addEventListener('click', close);
+    stage.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('keydown', (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(current - 1);
+      else if (e.key === 'ArrowRight') show(current + 1);
+    });
+  }
+</script>

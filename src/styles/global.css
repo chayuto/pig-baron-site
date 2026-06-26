@@ -568,6 +568,335 @@ textarea.field {
   border-color: var(--terracotta);
 }
 
+/* ============================================================
+   Shared page primitives (used across most pages)
+   ============================================================ */
+.section {
+  padding: 96px var(--pad-x);
+}
+.bg-charcoal {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+.bg-cream {
+  background: var(--cream);
+  color: var(--charcoal);
+}
+.bg-deepred {
+  background: var(--deep-red);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.bg-terracotta {
+  background: var(--terracotta);
+  color: var(--charcoal);
+}
+
+.section-h2 {
+  font-size: clamp(34px, 5vw, 60px);
+  margin-top: 14px;
+}
+.section-h2--sm {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1;
+  margin-top: 14px;
+}
+
+/* eyebrow pill (hero / banners) */
+.pill-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+  text-transform: uppercase;
+  border: 1px solid rgba(226, 163, 60, 0.4);
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  display: inline-block;
+}
+
+/* page banner (dimmed photo + gradient) */
+.banner {
+  position: relative;
+  background: var(--charcoal);
+  color: var(--cream);
+  border-bottom: 1px solid rgba(242, 231, 213, 0.08);
+}
+.banner__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.banner__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+}
+.banner--hero .banner__img {
+  opacity: 0.4;
+}
+.banner__grad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 18, 16, 0.66) 0%, rgba(24, 18, 16, 0.95) 100%);
+}
+.banner__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(110% 80% at 84% 0%, rgba(203, 90, 46, 0.26) 0%, transparent 55%);
+}
+.banner__inner {
+  position: relative;
+  padding-top: 64px;
+  padding-bottom: 56px;
+}
+.banner--hero .banner__inner {
+  padding-top: 84px;
+  padding-bottom: 76px;
+}
+.banner__h1 {
+  font-size: clamp(40px, 6vw, 76px);
+  margin-top: 14px;
+  line-height: 0.96;
+}
+.banner--hero .banner__h1 {
+  font-size: clamp(44px, 7vw, 92px);
+  margin-top: 16px;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+.banner__lead {
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.55;
+  color: var(--muted-1);
+  max-width: 60ch;
+  margin-top: 22px;
+}
+
+/* two-column content + media split */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.split__media {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 420px;
+  border: 1px solid var(--hairline-dark);
+}
+.split__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.prose-dark {
+  font-size: 16px;
+  line-height: 1.66;
+  color: var(--muted-1);
+  margin-top: 18px;
+}
+.prose-dark strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+.prose-cream {
+  font-size: 16px;
+  line-height: 1.66;
+  color: var(--ink-2);
+  margin-top: 18px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* feast scrim card (image + gradient + label) */
+.feast-scrim {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid var(--hairline-dark);
+  text-decoration: none;
+  color: inherit;
+}
+.feast-scrim--sm {
+  min-height: 190px;
+  border-radius: 16px;
+}
+.feast-scrim__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.feast-scrim__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 18, 16, 0.1) 0%, rgba(24, 18, 16, 0.55) 55%, rgba(24, 18, 16, 0.93) 100%);
+}
+.feast-scrim__body {
+  position: relative;
+  padding: 24px;
+}
+.feast-scrim--sm .feast-scrim__body {
+  padding: 20px;
+}
+.feast-scrim__tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.feast-scrim__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 6px 0 8px;
+  color: var(--cream);
+}
+.feast-scrim--sm .feast-scrim__name {
+  font-size: 22px;
+  margin-bottom: 0;
+}
+.feast-scrim__text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #dcc8ae;
+}
+
+/* "why the spit" ritual band */
+.ritual__glow {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 163, 60, 0.2), transparent 70%);
+}
+.ritual__quote {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-size: clamp(26px, 3.4vw, 42px);
+  margin: 18px 0 0;
+}
+.ritual__body {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #e8d6bd;
+  margin: 26px 0 0;
+  max-width: 50ch;
+}
+.step-card {
+  background: rgba(242, 231, 213, 0.06);
+  border: 1px solid rgba(242, 231, 213, 0.12);
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+.step-card__num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 30px;
+  color: var(--amber);
+  line-height: 1;
+}
+.step-card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  margin: 12px 0 6px;
+}
+.step-card__text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #dcc8ae;
+}
+
+/* market info box */
+.market-box {
+  background: var(--card-cream);
+  border: 1px solid var(--hairline-cream);
+  border-left: 4px solid var(--terracotta);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-top: 26px;
+}
+.market-box__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+.market-box__text {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* CTA bands */
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.cta-band__h2 {
+  font-size: clamp(30px, 4vw, 50px);
+}
+.cta-center {
+  text-align: center;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.cta-center .cta-actions {
+  justify-content: center;
+  margin-top: 26px;
+}
+
+@media (max-width: 980px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .section {
+    padding: 72px var(--pad-x);
+  }
+}
+
 /* shared small helpers */
 .sr-only {
   position: absolute;

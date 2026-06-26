@@ -1,0 +1,19 @@
+---
+// Home-only scrolling marquee. The phrase strip is duplicated so the
+// translateX(-50%) keyframe loops seamlessly. Pauses under prefers-reduced-motion.
+const phrases = [
+  'FREE-RANGE WHOLE PIGS',
+  'GOLDEN CRACKLING',
+  'COOKED ON-SITE BY OUR CHEFS',
+  'SLOW-ROASTED, SERVED FAST',
+  'KIRRIBILLI MARKETS',
+  'NO HORMONES, NO ANTIBIOTICS',
+];
+const strip = phrases.map((p) => `${p}  ✦  `).join('');
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>{strip}{strip}</span><span>{strip}{strip}</span>
+  </div>
+</div>

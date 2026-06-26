@@ -1,0 +1,61 @@
+---
+import { NAV, SITE } from '../data/site';
+import type { NavKey } from '../data/site';
+import { link } from '../lib/url';
+
+interface Props {
+  active?: NavKey | null;
+}
+const { active = null } = Astro.props;
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a href={link('/')} class="brand" aria-label={`${SITE.name} — home`}>
+      <span class="brand__mark" aria-hidden="true">P</span>
+      <span class="brand__word">{SITE.name}</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      data-nav-toggle
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <nav class="site-nav" data-nav>
+      {
+        NAV.map((item) => (
+          <a href={link(item.href)} class={active === item.key ? 'is-active' : ''}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a href={link('/contact')} class="nav-cta">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Mobile nav toggle (progressive enhancement).
+  const header = document.querySelector('[data-header]');
+  const toggle = document.querySelector('[data-nav-toggle]');
+  toggle?.addEventListener('click', () => {
+    const open = header?.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // Close the menu after following an in-page nav link.
+  header?.querySelectorAll('[data-nav] a').forEach((a) =>
+    a.addEventListener('click', () => {
+      header.classList.remove('nav-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    }),
+  );
+</script>

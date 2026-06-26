@@ -1,0 +1,338 @@
+---
+/**
+ * Quote request form. variant="home" = short (name/email/date/guests/message),
+ * variant="contact" = full (adds suburb + service chips + labels + helper).
+ *
+ * No backend: on submit it builds a formatted summary and opens a prefilled
+ * mailto: to SITE.recipient. Set SITE.FORM_ENDPOINT to POST JSON instead.
+ */
+import { SITE } from '../data/site';
+
+interface Props {
+  variant?: 'home' | 'contact';
+}
+const { variant = 'home' } = Astro.props;
+const isContact = variant === 'contact';
+
+const services = ['Full catering', 'DIY spit hire', 'Markets / event', 'Not sure yet'];
+---
+
+<div class={`qf qf--${variant}`} data-quote-form data-variant={variant}>
+  <form class="qf-form" data-form novalidate>
+    {
+      isContact ? (
+        <>
+          <div class="qf-row qf-row--2">
+            <div>
+              <label class="field-label" for="qf-name">Your name</label>
+              <input class="field" id="qf-name" name="name" placeholder="Jane Smith" autocomplete="name" />
+              <div class="field-error" data-error="name" hidden></div>
+            </div>
+            <div>
+              <label class="field-label" for="qf-email">Email</label>
+              <input class="field" id="qf-email" name="email" type="email" placeholder="jane@email.com" autocomplete="email" />
+              <div class="field-error" data-error="email" hidden></div>
+            </div>
+          </div>
+          <div class="qf-row qf-row--3">
+            <div>
+              <label class="field-label" for="qf-date">Event date</label>
+              <input class="field" id="qf-date" name="date" placeholder="Sat 12 Jul" />
+            </div>
+            <div>
+              <label class="field-label" for="qf-suburb">Suburb</label>
+              <input class="field" id="qf-suburb" name="suburb" placeholder="Kirribilli" />
+            </div>
+            <div>
+              <label class="field-label" for="qf-guests">Guests</label>
+              <input class="field" id="qf-guests" name="guests" placeholder="50" inputmode="numeric" />
+            </div>
+          </div>
+          <div>
+            <span class="field-label">What kind of service?</span>
+            <div class="qf-chips">
+              {services.map((s) => (
+                <button type="button" class="service-chip" data-chip={s} aria-pressed={s === 'Full catering' ? 'true' : 'false'}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="qf-message">Tell us about your event</label>
+            <textarea class="field" id="qf-message" name="message" rows="4" placeholder="A 50th birthday, relaxed backyard vibe, would love a whole pig and a few salads…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary qf-submit">Request my quote →</button>
+          <p class="qf-fineprint">A 25% deposit secures your booking · final numbers due 1 week prior</p>
+        </>
+      ) : (
+        <>
+          <div>
+            <input class="field" name="name" placeholder="Your name" autocomplete="name" />
+            <div class="field-error" data-error="name" hidden></div>
+          </div>
+          <div>
+            <input class="field" name="email" type="email" placeholder="Email address" autocomplete="email" />
+            <div class="field-error" data-error="email" hidden></div>
+          </div>
+          <div class="qf-row qf-row--2">
+            <input class="field" name="date" placeholder="Event date" />
+            <input class="field" name="guests" placeholder="Guests" inputmode="numeric" />
+          </div>
+          <textarea class="field" name="message" rows="3" placeholder="Tell us about your event…"></textarea>
+          <button type="submit" class="btn btn--primary qf-submit">Request my quote →</button>
+        </>
+      )
+    }
+  </form>
+
+  <div class="qf-success" data-success hidden>
+    <div class="qf-check" aria-hidden="true">✓</div>
+    <h3 class="qf-success__title">{isContact ? "Request sent — the Baron's on it." : "Sent — the Baron's on it."}</h3>
+    <p class="qf-success__note" data-note></p>
+    <div class="qf-success__actions">
+      <a class="btn btn--primary btn--sm" data-open-again href="#">Open email again</a>
+      <button type="button" class="btn btn--ghost btn--sm" data-reset>Send another</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .qf-box-base {
+  }
+  /* Home form sits in a charcoal panel; fields stay #221A16 (default). */
+  .qf--home {
+    background: var(--charcoal);
+    border-radius: 20px;
+    padding: 32px;
+  }
+  /* Contact form sits in a #221A16 card; fields drop to charcoal for contrast. */
+  .qf--contact {
+    background: var(--card-dark);
+    border: 1px solid var(--hairline-dark);
+    border-radius: 22px;
+    padding: 36px;
+  }
+  .qf--contact .field {
+    background: var(--charcoal);
+  }
+
+  .qf-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .qf--contact .qf-form {
+    gap: 16px;
+  }
+  .qf-row {
+    display: grid;
+    gap: 14px;
+  }
+  .qf--contact .qf-row {
+    gap: 16px;
+  }
+  .qf-row--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .qf-row--3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .qf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .qf-submit {
+    width: 100%;
+    padding: 15px;
+  }
+  .qf--contact .qf-submit {
+    padding: 16px;
+  }
+  .qf-fineprint {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    text-align: center;
+    margin: 0;
+  }
+
+  .qf-success {
+    text-align: center;
+    padding: 24px 6px;
+  }
+  .qf-check {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    display: grid;
+    place-items: center;
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 33px;
+    color: var(--charcoal);
+  }
+  .qf-success__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    margin: 20px 0 0;
+    color: var(--cream);
+  }
+  .qf-success__note {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted-1);
+    max-width: 40ch;
+    margin: 12px auto 0;
+  }
+  .qf-success__actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .btn--sm {
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .qf-row--2,
+    .qf-row--3 {
+      grid-template-columns: 1fr;
+    }
+    .qf--home,
+    .qf--contact {
+      padding: 24px;
+    }
+  }
+</style>
+
+<script>
+  import { SITE } from '../data/site';
+
+  const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+  document.querySelectorAll<HTMLElement>('[data-quote-form]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-form]');
+    const success = root.querySelector<HTMLElement>('[data-success]');
+    if (!form || !success) return;
+    const variant = root.dataset.variant;
+    const field = (n: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${n}"]`);
+    const errorEl = (n: string) => form.querySelector<HTMLElement>(`[data-error="${n}"]`);
+    const val = (n: string) => (field(n)?.value || '').trim();
+
+    let service = 'Full catering';
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-chip]'));
+    const paintChips = () =>
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.chip === service)));
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        service = chip.dataset.chip || service;
+        paintChips();
+      }),
+    );
+
+    const clearErrors = () =>
+      form.querySelectorAll<HTMLElement>('[data-error]').forEach((e) => {
+        e.textContent = '';
+        e.hidden = true;
+      });
+    form.addEventListener('input', clearErrors);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = val('name');
+      const email = val('email');
+      const errors: Record<string, string> = {};
+      if (!name) errors.name = 'Please tell us your name.';
+      if (!email) errors.email = "We'll need an email to reply to.";
+      else if (!EMAIL_RE.test(email)) errors.email = "That email doesn't look right.";
+      if (Object.keys(errors).length) {
+        for (const [k, v] of Object.entries(errors)) {
+          const el = errorEl(k);
+          if (el) {
+            el.textContent = v;
+            el.hidden = false;
+          }
+        }
+        return;
+      }
+
+      const date = val('date');
+      const guests = val('guests');
+      const suburb = val('suburb');
+      const message = val('message');
+
+      const lines =
+        variant === 'contact'
+          ? [
+              'New quote request — The Pig Baron',
+              '',
+              'Name:    ' + name,
+              'Email:   ' + email,
+              'Service: ' + service,
+              'Date:    ' + (date || '—'),
+              'Suburb:  ' + (suburb || '—'),
+              'Guests:  ' + (guests || '—'),
+              '',
+              'Details:',
+              message || '—',
+            ]
+          : [
+              'New quote request — The Pig Baron',
+              '',
+              'Name:   ' + name,
+              'Email:  ' + email,
+              'Date:   ' + (date || '—'),
+              'Guests: ' + (guests || '—'),
+              '',
+              'Details:',
+              message || '—',
+            ];
+      const subject = 'Quote request — ' + name + (date ? ' (' + date + ')' : '');
+      const mailto =
+        'mailto:' +
+        SITE.recipient +
+        '?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(lines.join('\n'));
+
+      if (SITE.FORM_ENDPOINT) {
+        fetch(SITE.FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name, email, service: variant === 'contact' ? service : undefined, date, suburb, guests, message }),
+        }).catch(() => {});
+      } else {
+        try {
+          window.location.href = mailto;
+        } catch {}
+      }
+
+      const note = SITE.FORM_ENDPOINT
+        ? "We've got your details — we'll be in touch within a day or two."
+        : "We've opened an email to " + SITE.recipient + ' with your details — just hit send.';
+      success.querySelector('[data-note]')!.textContent = note;
+      success.querySelector('[data-open-again]')!.setAttribute('href', mailto);
+      form.hidden = true;
+      success.hidden = false;
+    });
+
+    success.querySelector('[data-reset]')?.addEventListener('click', () => {
+      form.reset();
+      clearErrors();
+      service = 'Full catering';
+      paintChips();
+      success.hidden = true;
+      form.hidden = false;
+    });
+  });
+</script>

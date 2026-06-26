@@ -1,0 +1,110 @@
+---
+import { FAQS } from '../data/faqs';
+---
+
+<div class="faq" data-faq-list>
+  {
+    FAQS.map((f, i) => (
+      <div class={`faq-item${i === 0 ? ' is-open' : ''}`} data-faq>
+        <button type="button" class="faq-q" aria-expanded={i === 0 ? 'true' : 'false'} data-faq-toggle>
+          <span class="faq-q__text">{f.q}</span>
+          <span class="faq-q__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <p>{f.a}</p>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: var(--card-dark);
+    border: 1px solid var(--hairline-dark);
+    border-radius: 16px;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .faq-item.is-open {
+    background: rgba(203, 90, 46, 0.1);
+    border-color: rgba(203, 90, 46, 0.45);
+  }
+  .faq-q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 26px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+  }
+  .faq-q__text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    flex: 1;
+    line-height: 1.3;
+  }
+  .faq-q__icon {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--amber);
+    flex: none;
+    transition: transform 0.22s ease;
+  }
+  .faq-item.is-open .faq-q__icon {
+    color: var(--terracotta);
+    transform: rotate(45deg);
+  }
+  .faq-a {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition:
+      max-height 0.3s ease,
+      opacity 0.25s ease;
+  }
+  .faq-item.is-open .faq-a {
+    max-height: 460px;
+    opacity: 1;
+  }
+  .faq-a p {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--muted-1);
+    padding: 0 26px 24px;
+  }
+</style>
+
+<script>
+  // One open at a time; clicking the open item closes it.
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-faq]'));
+  items.forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>('[data-faq-toggle]');
+    btn?.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('is-open');
+      items.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('[data-faq-toggle]')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>

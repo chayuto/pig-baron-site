@@ -1,0 +1,52 @@
+---
+import { SITE, EXPLORE } from '../data/site';
+import { link } from '../lib/url';
+
+interface Props {
+  /** The varying bottom-right line (each page in the design had its own). */
+  tagline: string;
+}
+const { tagline } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container" style="padding-left:0;padding-right:0;">
+    <div class="site-footer__top">
+      <div class="footer-brand">
+        <div class="footer-brand__row">
+          <span class="footer-brand__mark" aria-hidden="true">P</span>
+          <span class="footer-brand__word">{SITE.name}</span>
+        </div>
+        <p>{SITE.blurb}</p>
+      </div>
+
+      <div>
+        <div class="footer-col__head">Explore</div>
+        <div class="footer-col__links">
+          {EXPLORE.map((l) => <a href={link(l.href)}>{l.label}</a>)}
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col__head">Get in touch</div>
+        <div class="footer-col__links">
+          <a href={`mailto:${SITE.recipient}`}>{SITE.recipient}</a>
+          <a href={SITE.social.facebook} rel="noopener" target="_blank">Facebook</a>
+          <a href={SITE.social.instagram} rel="noopener" target="_blank">Instagram</a>
+          <a href={SITE.social.twitter} rel="noopener" target="_blank">Twitter / X</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col__head">As featured on</div>
+        <div class="sbs-badge">SBS</div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div>© {year} The Pig Baron — Spit Roast Catering</div>
+      <div>{tagline}</div>
+    </div>
+  </div>
+</footer>
