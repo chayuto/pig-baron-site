@@ -1,0 +1,21 @@
+{
+  "_comment": "Canonical routes to smoke-test — one example per page template. Pass --only to narrow, or add the other /feasts/<slug> and /blog/<slug> routes for full coverage.",
+  "viewports": {
+    "desktop": { "width": 1280, "height": 900 },
+    "mobile": { "width": 390, "height": 844 }
+  },
+  "routes": [
+    { "path": "/", "name": "home" },
+    { "path": "/about/", "name": "about" },
+    { "path": "/our-pigs/", "name": "our-pigs" },
+    { "path": "/feasts/", "name": "feasts" },
+    { "path": "/feasts/roman-feast/", "name": "feast-detail" },
+    { "path": "/menu/", "name": "menu" },
+    { "path": "/gallery/", "name": "gallery" },
+    { "path": "/blog/", "name": "blog" },
+    { "path": "/blog/10-golden-rules/", "name": "blog-post" },
+    { "path": "/testimonials/", "name": "testimonials" },
+    { "path": "/faq/", "name": "faq" },
+    { "path": "/contact/", "name": "contact" }
+  ]
+}

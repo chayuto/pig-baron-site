@@ -37,6 +37,10 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        env:
+          # playwright is a dev-only visual-check tool; the deploy build never
+          # runs it, so don't fetch its ~90MB browser in CI.
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
 
       - name: Build
         run: npm run build
