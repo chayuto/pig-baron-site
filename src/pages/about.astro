@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import { link } from '../lib/url';
+
+const services = [
+  { num: '01 — Catering', title: 'Functions & corporate', body: 'Whole pigs and lambs on the spit, cooked on-site by our chefs and carved at your table. Rolls, plates, cutlery, napkins, sauces and leftover trays all included.', img: 'pbclassic', href: '/feasts', cta: 'See the feasts' },
+  { num: '02 — DIY', title: 'Spit hire', body: 'Prefer to play pitmaster? We deliver the spit and the beast, set up and start the cook, then collect the next day. You take the credit.', img: 'pbroast2', href: '/feasts/diy', cta: 'DIY spit hire' },
+  { num: '03 — Markets', title: 'Markets & festivals', body: 'Slow-roasted food served fast. Our brekky rolls have a cult following — find us at Kirribilli Markets and festivals around Sydney.', img: 'pbmarketstall', href: '/contact', cta: 'Find us' },
+];
+const values = [
+  { title: 'Cooked on-site', body: 'A chef stays with the fire start to finish — no reheated trays, ever.' },
+  { title: 'Indoors or out', body: 'Fully enclosed gas spits work anywhere, in any weather.' },
+  { title: 'Everything included', body: 'Rolls, plates, cutlery, napkins, leftover trays and homemade sauces.' },
+];
+---
+
+<Base
+  title="About The Pig Baron | Spit Roast Catering Sydney"
+  description="We roast free-range whole pigs and lambs on custom stainless-steel spits, cooked on-site and carved at your table across Sydney. Meet the Baron."
+  active={null}
+  footerTagline="Cooked on-site, carved at your table."
+  ogImageName="pbroast3"
+>
+  <!-- HERO -->
+  <section class="banner banner--hero">
+    <div class="banner__bg" aria-hidden="true">
+      <Img name="pbroast3" alt="Whole pig on the spit" class="banner__img" loading="eager" fetchpriority="high" />
+      <div class="banner__grad"></div>
+      <div class="banner__glow"></div>
+    </div>
+    <div class="container banner__inner">
+      <div class="eyebrow">About us</div>
+      <h1 class="display display--hero banner__h1" style="max-width:16ch;">Pig &amp; lamb on a spit is our <span class="italic-accent">specialty.</span></h1>
+      <p class="banner__lead">We roast whole pigs and lambs in custom-made, stainless-steel spits. Pigs are stuffed with garlic, herbs and seasonings and slow-roasted until the flesh is tender and the crackling golden; lambs are rubbed with oregano, slow-roasted and finished with a squeeze of lemon. Cooked on-site, carved at your table — with a generous side of theatre.</p>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="section bg-cream">
+    <div class="container">
+      <div class="eyebrow eyebrow--cream">What we do</div>
+      <h2 class="display section-h2" style="max-width:18ch;font-size:clamp(32px,5vw,58px);">The Baron has his snout in a few troughs.</h2>
+      <div class="grid cols-3" style="margin-top:48px;">
+        {services.map((s) => (
+          <a href={link(s.href)} class="svc-card card--cream lift">
+            <div class="svc-card__img"><Img name={s.img} alt={s.title} widths={[400, 700]} sizes="(max-width:980px) 50vw, 380px" /></div>
+            <div class="svc-card__body">
+              <div class="svc-card__num">{s.num}</div>
+              <h3 class="svc-card__title">{s.title}</h3>
+              <p class="svc-card__text">{s.body}</p>
+              <span class="svc-card__cta">{s.cta} →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="section bg-deepred">
+    <div class="ritual__glow" aria-hidden="true"></div>
+    <div class="container philo">
+      <div>
+        <div class="eyebrow">Why the spit</div>
+        <p class="ritual__quote">"Spit roasting is one of the earliest forms of cooking. The rotation cooks the meat evenly in its own juices — a continuous self-baste that leaves it tender and juicy."</p>
+        <p class="ritual__body">A chef stays with the fire from start to finish — monitoring the cook, carving the meat and serving your guests. Our gas spits are fully enclosed, so they're at home indoors or out. Watching a whole animal turn has a way of hypnotising a room into reaching for their cameras.</p>
+      </div>
+      <div class="philo__values">
+        {values.map((v) => (
+          <div class="value-card">
+            <h4 class="value-card__title">{v.title}</h4>
+            <p class="value-card__text">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT: pigs / markets -->
+  <section class="section bg-charcoal">
+    <div class="container grid cols-2" style="--gap:22px;">
+      <a href={link('/our-pigs')} class="bigcard lift">
+        <Img name="melandaparkpig" alt="Free-range pigs" class="bigcard__img" widths={[400, 760]} sizes="(max-width:680px) 100vw, 600px" />
+        <div class="bigcard__grad"></div>
+        <div class="bigcard__body">
+          <div class="bigcard__eyebrow">Our pigs</div>
+          <h3 class="bigcard__title">100% free-range.</h3>
+          <p class="bigcard__text">Sourced only from certified free-range farms — no added hormones, no antibiotics. Free-range just tastes better.</p>
+          <span class="bigcard__cta">Meet our pigs →</span>
+        </div>
+      </a>
+      <a href={link('/contact')} class="bigcard lift">
+        <Img name="brekky-roll" alt="The famous brekky roll at the markets" class="bigcard__img" widths={[400, 760]} sizes="(max-width:680px) 100vw, 600px" />
+        <div class="bigcard__grad"></div>
+        <div class="bigcard__body">
+          <div class="bigcard__eyebrow">Markets &amp; festivals</div>
+          <h3 class="bigcard__title">Catch us at Kirribilli.</h3>
+          <p class="bigcard__text">Slow-roasted food, served fast. Find our legendary Brekky Roll at Kirribilli Markets and festivals around Sydney.</p>
+          <span class="bigcard__cta">Market details →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SBS BAND -->
+  <section class="section bg-cream" style="padding:64px var(--pad-x);">
+    <div class="container sbs-band">
+      <div>
+        <div class="eyebrow eyebrow--cream">As featured on</div>
+        <h2 class="display" style="font-size:clamp(26px,3.4vw,42px);margin-top:10px;max-width:22ch;line-height:1;">A proud participant in sustainable local initiatives.</h2>
+      </div>
+      <div class="sbs-band__badge">SBS</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-terracotta" style="padding:72px var(--pad-x);">
+    <div class="container cta-band">
+      <h2 class="display cta-band__h2" style="max-width:16ch;">Let's put on a feast.</h2>
+      <div class="cta-actions">
+        <a href={link('/contact')} class="btn btn--dark">Get a quote →</a>
+        <a href={link('/menu')} class="btn btn--ghost-cream">See the menu</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .svc-card { border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid var(--hairline-cream); }
+  .svc-card__img { height: 180px; overflow: hidden; }
+  .svc-card__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .svc-card__body { padding: 26px 24px 28px; display: flex; flex-direction: column; flex: 1; }
+  .svc-card__num { font-family: var(--font-mono); font-size: 12px; color: var(--terracotta); font-weight: 700; }
+  .svc-card__title { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; margin: 8px 0 10px; }
+  .svc-card__text { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); flex: 1; }
+  .svc-card__cta { margin-top: 16px; color: var(--terracotta); font-weight: 700; font-size: 13px; font-family: var(--font-mono); }
+
+  .philo { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+  .philo__values { display: grid; gap: 14px; }
+  .value-card { background: rgba(242,231,213,0.06); border: 1px solid rgba(242,231,213,0.12); border-radius: 14px; padding: 22px 24px; }
+  .value-card__title { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
+  .value-card__text { font-size: 14.5px; line-height: 1.55; color: #dcc8ae; margin-top: 6px; }
+
+  .bigcard { position: relative; border-radius: 20px; overflow: hidden; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid var(--hairline-dark); text-decoration: none; color: inherit; }
+  .bigcard__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bigcard__grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,18,16,0.15) 0%, rgba(24,18,16,0.9) 100%); }
+  .bigcard__body { position: relative; padding: 30px; }
+  .bigcard__eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+  .bigcard__title { font-family: var(--font-display); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; margin: 8px 0; }
+  .bigcard__text { font-size: 14.5px; line-height: 1.55; color: #dcc8ae; max-width: 38ch; }
+  .bigcard__cta { display: inline-block; margin-top: 14px; color: var(--amber); font-weight: 700; font-size: 13px; font-family: var(--font-mono); }
+
+  .sbs-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+  .sbs-band__badge { font-family: var(--font-display); font-weight: 800; font-size: 64px; letter-spacing: 0.04em; color: var(--charcoal); border: 3px solid rgba(24,18,16,0.3); border-radius: 12px; padding: 12px 24px; }
+
+  @media (max-width: 980px) {
+    .philo { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>

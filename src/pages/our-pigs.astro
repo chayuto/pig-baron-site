@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import { link } from '../lib/url';
+
+const stats = [
+  { num: '100%', label: 'free-range whole pigs, always' },
+  { num: '5%', label: 'of Aussie pig farms are free-range' },
+  { num: '0', label: 'added hormones or antibiotics' },
+];
+const badges = ['Certified free-range', 'BFA certified', 'No added hormones', 'Natural diet'];
+const steps = [
+  { num: '1', title: 'Stuff & season', body: 'Garlic, onion and herbs for the pigs; oregano, seasoning and lemon for the lambs.' },
+  { num: '2', title: 'Turn low & slow', body: 'Mounted on a custom stainless-steel spit, rotated gently over enclosed gas heat.' },
+  { num: '3', title: 'Self-baste', body: 'The rotation bastes the meat in its own juices — tender flesh, golden crackling.' },
+  { num: '4', title: 'Carve on-site', body: "Our chef carves and serves in front of your guests. That's the theatre part." },
+];
+---
+
+<Base
+  title="Free-Range Spit Roast: Why Our Meat Tastes Better | The Pig Baron"
+  description="We use free-range whole pigs and lambs, slow-roasted and self-basting on the spit for tender meat and golden crackling. Here is how we do it."
+  active="our-pigs"
+  footerTagline="100% certified free-range pork."
+  ogImageName="melandaparkpig"
+>
+  <!-- HERO -->
+  <section class="banner banner--hero">
+    <div class="banner__bg" aria-hidden="true">
+      <Img name="melandaparkpig" alt="Free-range pigs at the farm" class="banner__img" loading="eager" fetchpriority="high" />
+      <div class="banner__grad"></div>
+      <div class="banner__glow"></div>
+    </div>
+    <div class="container banner__inner">
+      <div class="eyebrow">Our pigs</div>
+      <h1 class="display display--hero banner__h1" style="max-width:16ch;font-size:clamp(44px,7vw,96px);">Free-range just <span class="italic-accent">tastes better.</span></h1>
+      <p class="banner__lead" style="max-width:56ch;">At The Pig Baron we only ever use free-range whole pigs. It's the single biggest reason our pork tastes the way it does — and the reason guests keep raving about the crackling.</p>
+    </div>
+  </section>
+
+  <!-- STAT STRIP -->
+  <div class="stat-strip">
+    <div class="container stat-strip__grid">
+      {stats.map((s) => (
+        <div class="stat-strip__item">
+          <div class="stat-strip__num">{s.num}</div>
+          <div class="stat-strip__label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section class="section bg-charcoal">
+    <div class="container split">
+      <div class="split__media">
+        <Img name="pbroast2" alt="Whole pig on the spit" class="split__img" widths={[400, 760]} sizes="(max-width:980px) 100vw, 600px" />
+        <div class="story__grad"></div>
+        <div class="story__pill">Born, raised &amp; living outdoors</div>
+      </div>
+      <div>
+        <div class="eyebrow">Why our meat tastes better</div>
+        <h2 class="display section-h2--sm" style="font-size:clamp(30px,4vw,50px);">A natural life, a fuller flavour.</h2>
+        <p class="prose-dark" style="margin-top:22px;line-height:1.7;">We source our whole pigs only from sustainably managed, certified free-range farms. They're born, raised and live their entire lives outdoors — rooting, wallowing and expressing the full range of natural, instinctive pig behaviour.</p>
+        <p class="prose-dark" style="line-height:1.7;">Fed a natural diet of pasture, grains and vegetables — <strong>no antibiotics and no added hormones</strong> — they grow at a natural pace. That's what gives the meat its full, rich flavour and keeps it moist on the spit.</p>
+        <div class="chips">
+          {badges.map((b) => <span class="chip">{b}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RITUAL -->
+  <section class="section bg-deepred">
+    <div class="ritual__glow" aria-hidden="true"></div>
+    <div class="container" style="position:relative;">
+      <div style="max-width:60ch;">
+        <div class="eyebrow">Why the spit</div>
+        <p class="ritual__quote" style="line-height:1.12;">"Spit roasting is one of the earliest forms of cooking. The rotation cooks the meat evenly in its own juices — a continuous self-baste that leaves it tender and juicy."</p>
+      </div>
+      <div class="grid cols-4" style="--gap:14px;margin-top:44px;">
+        {steps.map((s) => (
+          <div class="step-card">
+            <div class="step-card__num">{s.num}</div>
+            <h4 class="step-card__title">{s.title}</h4>
+            <p class="step-card__text">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSTAINABILITY / SBS -->
+  <section class="section bg-cream">
+    <div class="container sustain">
+      <div>
+        <div class="eyebrow eyebrow--cream">Doing it right</div>
+        <h2 class="display section-h2--sm" style="font-size:clamp(28px,3.8vw,46px);">A proud participant in sustainable local initiatives.</h2>
+        <p class="prose-cream" style="margin-top:20px;line-height:1.7;max-width:54ch;">Choosing certified free-range is part of a bigger commitment — to animal welfare, to local suppliers, and to food that's worth gathering around. It's the reason we were proud to be featured on SBS.</p>
+      </div>
+      <div class="sustain__card">
+        <div class="eyebrow" style="font-size:11px;letter-spacing:0.18em;">As featured on</div>
+        <div class="sustain__badge">SBS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-terracotta" style="padding:72px var(--pad-x);">
+    <div class="container cta-band">
+      <h2 class="display cta-band__h2" style="max-width:18ch;">Taste the difference for yourself.</h2>
+      <div class="cta-actions">
+        <a href={link('/contact')} class="btn btn--dark">Get a quote →</a>
+        <a href={link('/feasts')} class="btn btn--ghost-cream">See the feasts</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stat-strip { background: var(--terracotta); color: var(--charcoal); border-top: 2px solid var(--charcoal); border-bottom: 2px solid var(--charcoal); }
+  .stat-strip__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 30px; padding-bottom: 30px; }
+  .stat-strip__item { display: flex; align-items: baseline; gap: 14px; }
+  .stat-strip__num { font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 4vw, 48px); line-height: 0.9; }
+  .stat-strip__label { font-size: 14px; line-height: 1.4; color: #3a1c12; font-weight: 600; }
+
+  .story__grad { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(24,18,16,0.55) 100%); }
+  .story__pill { position: absolute; left: 22px; bottom: 22px; background: var(--amber); color: var(--charcoal); font-family: var(--font-display); font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 999px; }
+
+  .sustain { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+  .sustain__card { background: var(--charcoal); border-radius: 20px; padding: 44px 36px; text-align: center; }
+  .sustain__badge { font-family: var(--font-display); font-weight: 800; font-size: 64px; letter-spacing: 0.04em; color: var(--cream); border: 3px solid rgba(242,231,213,0.35); border-radius: 12px; padding: 12px 22px; display: inline-block; margin-top: 18px; }
+
+  @media (max-width: 760px) {
+    .stat-strip__grid { grid-template-columns: 1fr; gap: 16px; }
+    .sustain { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>

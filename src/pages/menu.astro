@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import { ROASTS, SAUCES, POTATOES, BREAD, SALADS, TARTLETS } from '../data/menu';
+import { link } from '../lib/url';
+---
+
+<Base
+  title="Spit Roast Menu and Packages Sydney | The Pig Baron"
+  description="See our spit roast catering menu: whole pig and lamb, 16 fresh salads, homemade sauces, sides and canapés. Tailor your own spread for events across Sydney."
+  active="menu"
+  footerTagline="All prices subject to GST."
+  ogImageName="lerishes"
+>
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="banner__bg" aria-hidden="true">
+      <Img name="lerishes" alt="Spread of homemade salads and relishes" class="banner__img" style="opacity:0.30;" loading="eager" fetchpriority="high" />
+      <div class="banner__grad"></div>
+    </div>
+    <div class="container banner__inner">
+      <div class="eyebrow">The menu</div>
+      <h1 class="display banner__h1" style="line-height:0.96;">On the spit &amp; on the table.</h1>
+      <p class="banner__lead">Pig and lamb on a spit is our specialty — stuffed with garlic, herbs and seasonings, slow-roasted until the pork is tender and the crackling golden. Salads made fresh with <strong style="color:var(--cream);font-weight:600;">real</strong> ingredients; sauces, relishes and chutneys all homemade. Tailor your own spread from the selection below.</p>
+    </div>
+  </section>
+
+  <!-- ROASTS / SAUCES / SIDES -->
+  <section class="bg-charcoal" style="padding:72px var(--pad-x) 0;">
+    <div class="container grid cols-3" style="--gap:22px;">
+      <div class="m-card">
+        <h2 class="m-card__head m-card__head--terra">Off the spit</h2>
+        <div class="m-list">
+          {ROASTS.map((r) => (<div class="m-list__roast"><span class="m-dot"></span>{r}</div>))}
+        </div>
+      </div>
+
+      <div class="m-card">
+        <h2 class="m-card__head m-card__head--amber">Homemade sauces</h2>
+        <div class="m-list">
+          {SAUCES.map((s) => (<div class="m-sauce">{s.name} {s.note && <span class="m-note">{s.note}</span>}</div>))}
+        </div>
+      </div>
+
+      <div class="m-side-stack">
+        <div class="m-card">
+          <h2 class="m-card__head m-card__head--terra" style="font-size:20px;">Potatoes</h2>
+          <p class="m-platter">Per platter — each serves approx. 20 guests</p>
+          <div class="m-list">
+            {POTATOES.map((p) => (<div class="m-priced"><span>{p.name}</span><span class="m-priced__price">{p.price}</span></div>))}
+          </div>
+        </div>
+        <div class="m-card">
+          <h2 class="m-card__head m-card__head--terra" style="font-size:20px;">Bread</h2>
+          <div class="m-list">
+            {BREAD.map((b) => (
+              <div class="m-priced">
+                <span>{b.name} {b.note && <span class="m-note">{b.note}</span>}</span>
+                <span class="m-priced__price" style="flex:none;">{b.price}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALADS -->
+  <section class="bg-cream" style="padding:84px var(--pad-x);margin-top:72px;">
+    <div class="container">
+      <div class="salads-head">
+        <div>
+          <div class="eyebrow eyebrow--cream">Signature salads</div>
+          <h2 class="display section-h2--sm" style="font-size:clamp(32px,4.4vw,52px);">Classic &amp; exquisite.</h2>
+        </div>
+        <p class="salads-head__note">Priced per platter · serves approx. 20 · GST applies</p>
+      </div>
+      <div class="salads-grid">
+        {SALADS.map((s) => (
+          <div class="salad">
+            <div class="salad__main">
+              <span class="salad__name">{s.name}</span>
+              <p class="salad__desc">{s.desc}</p>
+            </div>
+            <span class="salad__price">{s.price}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CANAPÉS -->
+  <section class="bg-deepred" style="padding:84px var(--pad-x);">
+    <div class="container canapes">
+      <div>
+        <div class="eyebrow">Canapés &amp; starters</div>
+        <h2 class="display" style="font-size:clamp(30px,4vw,48px);margin:12px 0 6px;line-height:0.98;">Tartlets, by the dozen.</h2>
+        <p class="canapes__price">$48 per dozen · minimum order 3 dozen per tartlet</p>
+        <div class="tartlets">
+          {TARTLETS.map((t) => (<div class="tartlet">{t}</div>))}
+        </div>
+      </div>
+      <div class="finger">
+        <h3 class="finger__title">Finger food</h3>
+        <p class="finger__item">Arancini balls with garlic aioli</p>
+        <p class="finger__price">$42 per dozen · min 3 dozen</p>
+        <div class="finger__rule"></div>
+        <p class="finger__veg">Vegetarian friends? Our tartlets, finger food, breads, potatoes and salads keep them more than satisfied — and we'll happily design dedicated veg options for your event.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-terracotta" style="padding:72px var(--pad-x);">
+    <div class="container cta-band">
+      <div>
+        <h2 class="display cta-band__h2" style="max-width:18ch;">Build a menu that's entirely yours.</h2>
+        <p style="font-size:16px;line-height:1.55;color:#2a140c;margin-top:14px;max-width:48ch;">Mix and match roasts, salads, sides, sauces and canapés — or start from one of our worldly feasts. We'll guide you on quantities so no one leaves hungry.</p>
+      </div>
+      <div class="cta-actions" style="flex-direction:column;">
+        <a href={link('/contact')} class="btn btn--dark" style="text-align:center;">Request a quote →</a>
+        <a href={link('/feasts')} class="btn btn--ghost-cream" style="text-align:center;">See the feasts</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .m-card { background: var(--card-dark); border: 1px solid var(--hairline-dark); border-radius: 18px; padding: 30px 28px; }
+  .m-side-stack { display: flex; flex-direction: column; gap: 22px; }
+  .m-side-stack .m-card { padding: 28px; }
+  .m-card__head { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; padding-bottom: 14px; margin-bottom: 18px; }
+  .m-card__head--terra { border-bottom: 2px solid var(--terracotta); }
+  .m-card__head--amber { border-bottom: 2px solid var(--amber); }
+  .m-list { display: flex; flex-direction: column; gap: 13px; }
+  .m-list__roast { font-size: 16.5px; font-weight: 600; color: var(--cream); display: flex; align-items: center; gap: 10px; }
+  .m-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex: none; }
+  .m-sauce { font-size: 15.5px; color: var(--cream); line-height: 1.35; }
+  .m-note { color: var(--muted-3); font-size: 12.5px; font-style: italic; }
+  .m-platter { font-size: 11.5px; color: var(--muted-3); font-family: var(--font-mono); line-height: 1.5; margin-bottom: 12px; }
+  .m-priced { display: flex; justify-content: space-between; gap: 12px; font-size: 15.5px; color: var(--cream); }
+  .m-priced__price { color: var(--amber); font-weight: 700; }
+
+  .salads-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .salads-head__note { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+  .salads-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 44px; }
+  .salad { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--hairline-cream); }
+  .salad__main { flex: 1; }
+  .salad__name { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--ink-1); }
+  .salad__desc { font-size: 13.5px; line-height: 1.5; color: var(--ink-3); margin-top: 3px; }
+  .salad__price { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--terracotta); flex: none; }
+
+  .canapes { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; }
+  .canapes__price { font-size: 14px; color: #e8d6bd; font-family: var(--font-mono); margin-bottom: 26px; }
+  .tartlets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tartlet { background: rgba(242,231,213,0.06); border: 1px solid rgba(242,231,213,0.12); border-radius: 12px; padding: 16px 18px; font-size: 14.5px; line-height: 1.45; color: #ebdac2; }
+  .finger { background: rgba(242,231,213,0.06); border: 1px solid rgba(242,231,213,0.12); border-radius: 18px; padding: 30px 28px; }
+  .finger__title { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .finger__item { font-size: 16px; line-height: 1.55; color: #ebdac2; margin-top: 14px; }
+  .finger__price { font-family: var(--font-mono); font-size: 13px; color: var(--amber); margin-top: 8px; }
+  .finger__rule { height: 1px; background: rgba(242,231,213,0.14); margin: 24px 0; }
+  .finger__veg { font-size: 14.5px; line-height: 1.6; color: #dcc8ae; }
+
+  @media (max-width: 860px) {
+    .canapes { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .salads-grid { grid-template-columns: 1fr; }
+    .tartlets { grid-template-columns: 1fr; }
+  }
+</style>

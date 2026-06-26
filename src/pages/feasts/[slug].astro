@@ -1,0 +1,196 @@
+---
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import { FEASTS, FEAST_ORDER } from '../../data/feasts';
+import { link } from '../../lib/url';
+
+export function getStaticPaths() {
+  return FEAST_ORDER.map((slug) => ({ params: { slug }, props: { slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const feast = FEASTS[slug];
+
+const includes = (feast.includes ?? []).map((it, i) => ({
+  n: String(i + 1).padStart(2, '0'),
+  name: it.name,
+  desc: it.desc,
+}));
+const hasPrices = !!(feast.prices && feast.prices.length);
+const others = FEAST_ORDER.filter((s) => s !== slug).map((s) => FEASTS[s]);
+
+const UNIVERSAL =
+  'Every catering package includes complimentary bread rolls, biodegradable plates, cutlery, napkins, foil leftover trays and a selection of our homemade sauces.';
+---
+
+<Base
+  title={`${feast.name} — Spit Roast Catering Sydney | The Pig Baron`}
+  description={feast.tagline}
+  active="feasts"
+  footerTagline="Minimum 25 guests per package."
+  ogImageName={feast.img}
+>
+  <!-- BANNER -->
+  <section class="banner banner--hero feast-banner">
+    <div class="banner__bg" aria-hidden="true">
+      <Img name={feast.img} alt={feast.name} class="banner__img" style="opacity:0.36;" loading="eager" fetchpriority="high" />
+      <div class="banner__grad"></div>
+      <div class="banner__glow"></div>
+    </div>
+    <div class="container banner__inner" style="padding-top:28px;">
+      <a href={link('/feasts')} class="back-link">← All feasts</a>
+      <div class="feast-banner__tag">{feast.tag}</div>
+      <h1 class="display display--hero banner__h1" style="max-width:15ch;">{feast.name}</h1>
+      <p class="banner__lead" style="max-width:56ch;">{feast.tagline}</p>
+      <div class="cta-actions" style="margin-top:34px;">
+        <a href={link('/contact')} class="btn btn--primary">Get a quote →</a>
+        <a href={link('/menu')} class="btn btn--ghost">See full menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY -->
+  <section class="bg-charcoal" style="padding:76px var(--pad-x);">
+    <div class="container feast-body">
+      <!-- LEFT -->
+      <div>
+        {includes.length > 0 && (
+          <div>
+            <div class="eyebrow">What's on the table</div>
+            <h2 class="display feast-h2">{feast.includesHeading ?? "What's included."}</h2>
+            <div class="includes">
+              {includes.map((it) => (
+                <div class="include">
+                  <span class="include__n">{it.n}</span>
+                  <div>
+                    <h3 class="include__name">{it.name}</h3>
+                    {it.desc && <p class="include__desc">{it.desc}</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {feast.styles && feast.styles.length > 0 && (
+          <div>
+            <div class="eyebrow">How it's served</div>
+            <h2 class="display feast-h2">Three ways to feast.</h2>
+            <div class="styles">
+              {feast.styles.map((s) => (
+                <div class="style-card">
+                  <h3 class="style-card__name">{s.name}</h3>
+                  <p class="style-card__desc">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- RIGHT -->
+      <aside class="feast-aside">
+        {hasPrices ? (
+          <div class="price-card">
+            <div class="price-card__label">Price guide</div>
+            <div class="price-card__rows">
+              {feast.prices!.map((p) => (
+                <div class="price-row">
+                  <span class="price-row__guests">{p.guests}</span>
+                  <span class="price-row__price">{p.price}</span>
+                </div>
+              ))}
+            </div>
+            <p class="price-card__fine">A guide only — contact us for a tailored quote. Prices subject to GST.</p>
+          </div>
+        ) : (
+          <div class="price-card price-card--quote">
+            <div class="price-card__label">Pricing</div>
+            <p class="price-card__quote">Priced to your event.</p>
+            <p class="price-card__quotetext">Tell us your date, suburb and guest numbers and we'll send a tailored quote.</p>
+            <a href={link('/contact')} class="btn btn--dark btn--compact" style="margin-top:16px;">Request a quote →</a>
+          </div>
+        )}
+
+        <div class="know-card">
+          <div class="know-card__label">Good to know</div>
+          {feast.note && <p class="know-card__text">{feast.note}</p>}
+          {feast.universal && <p class="know-card__text">{UNIVERSAL}</p>}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- OTHER FEASTS -->
+  <section class="section bg-cream" style="padding:76px var(--pad-x);">
+    <div class="container">
+      <div class="eyebrow eyebrow--cream">Explore the other feasts</div>
+      <h2 class="display section-h2" style="font-size:clamp(28px,3.6vw,46px);margin:12px 0 36px;">Still deciding? Take your pick.</h2>
+      <div class="grid cols-3" style="--gap:18px;">
+        {others.map((o) => (
+          <a href={link(`/feasts/${o.slug}`)} class="feast-scrim feast-scrim--sm lift">
+            <Img name={o.img} alt={o.name} class="feast-scrim__img" widths={[300, 600]} sizes="(max-width:980px) 50vw, 380px" />
+            <div class="feast-scrim__overlay"></div>
+            <div class="feast-scrim__body">
+              <div class="feast-scrim__tag">{o.tag}</div>
+              <div class="feast-scrim__name">{o.name}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-deepred cta-center" style="padding:80px var(--pad-x);">
+    <div class="container">
+      <h2 class="display" style="font-size:clamp(32px,4.6vw,56px);line-height:1;">Ready to feast?</h2>
+      <p style="font-size:16.5px;line-height:1.6;color:#e8d6bd;max-width:48ch;margin:16px auto 0;">Tell us your date, suburb and rough numbers — we'll tailor {feast.name} to your event and send a quote.</p>
+      <div class="cta-actions" style="margin-top:30px;">
+        <a href={link('/contact')} class="btn btn--primary">Get a quote →</a>
+        <a href={link('/feasts')} class="btn btn--ghost">Back to all feasts</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .back-link { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted-2); text-decoration: none; }
+  .feast-banner__tag { margin-top: 30px; display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--amber); text-transform: uppercase; border: 1px solid rgba(226,163,60,0.4); padding: 7px 13px; border-radius: 999px; }
+
+  .feast-body { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+  .feast-h2 { font-size: clamp(28px, 3.6vw, 44px); margin: 12px 0 28px; }
+
+  .includes { display: flex; flex-direction: column; gap: 12px; }
+  .include { display: flex; gap: 18px; align-items: baseline; background: var(--card-dark); border: 1px solid var(--hairline-dark); border-radius: 14px; padding: 20px 22px; }
+  .include__n { font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--terracotta); flex: none; min-width: 26px; }
+  .include__name { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; color: var(--cream); }
+  .include__desc { font-size: 14.5px; line-height: 1.55; color: var(--muted-2); margin-top: 4px; }
+
+  .styles { display: flex; flex-direction: column; gap: 14px; }
+  .style-card { background: var(--card-dark); border: 1px solid var(--hairline-dark); border-radius: 16px; padding: 24px 26px; }
+  .style-card__name { font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.01em; color: var(--cream); }
+  .style-card__desc { font-size: 15px; line-height: 1.6; color: var(--footer-link); margin-top: 8px; }
+
+  .feast-aside { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 96px; }
+  .price-card { background: var(--terracotta); color: var(--charcoal); border-radius: 20px; padding: 28px 28px 30px; }
+  .price-card__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #3a1c12; }
+  .price-card__rows { display: flex; flex-direction: column; margin-top: 16px; }
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(24,18,16,0.18); }
+  .price-row__guests { font-size: 15px; font-weight: 600; }
+  .price-row__price { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+  .price-card__fine { font-size: 12px; line-height: 1.5; color: #3a1c12; margin-top: 14px; }
+  .price-card--quote { padding: 28px; }
+  .price-card__quote { font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.01em; margin-top: 12px; line-height: 1.1; }
+  .price-card__quotetext { font-size: 14px; line-height: 1.6; color: #3a1c12; margin-top: 10px; }
+
+  .know-card { background: var(--card-dark); border: 1px solid var(--hairline-dark); border-radius: 20px; padding: 26px 28px; }
+  .know-card__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 12px; }
+  .know-card__text { font-size: 14.5px; line-height: 1.65; color: var(--footer-link); }
+  .know-card__text + .know-card__text { margin-top: 14px; }
+
+  @media (max-width: 880px) {
+    .feast-body { grid-template-columns: 1fr; gap: 32px; }
+    .feast-aside { position: static; }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { SITE } from '../data/site';
+import { link } from '../lib/url';
+---
+
+<Base
+  title="Contact The Pig Baron | Spit Roast Catering Sydney"
+  description="Get a quote for spit roast catering or spit hire in Sydney. Email us, or send your event date, suburb and guest numbers and we'll tailor a quote."
+  active={null}
+  footerTagline="Sydney · NSW · Australia"
+  ogImageName="pbbrekky"
+>
+  <!-- BANNER + FORM -->
+  <section class="contact" style="position:relative;padding:64px var(--pad-x) 90px;">
+    <div class="contact__bg" aria-hidden="true">
+      <Img name="pbbrekky" alt="The Pig Baron on-site" class="contact__img" loading="eager" />
+      <div class="contact__grad"></div>
+    </div>
+    <div class="container" style="position:relative;">
+      <div class="eyebrow">Get in touch</div>
+      <h1 class="display display--hero banner__h1" style="max-width:16ch;font-size:clamp(42px,6.4vw,84px);line-height:0.94;">Hungry yet? Let's talk.</h1>
+      <p class="banner__lead" style="max-width:56ch;">Tell us about your event and we'll send a tailored quote. It helps to know your date, location (suburb), type of event and rough guest numbers — but a quick hello is just fine too.</p>
+
+      <div class="contact-grid">
+        <QuoteForm variant="contact" />
+
+        <div class="contact-details">
+          <div class="cd-card cd-card--terra">
+            <div class="cd-label cd-label--dark">Email us directly</div>
+            <a href={`mailto:${SITE.recipient}`} class="cd-email">{SITE.recipient}</a>
+            <div class="cd-social">
+              <a href={SITE.social.facebook} rel="noopener" target="_blank">Facebook</a>
+              <a href={SITE.social.instagram} rel="noopener" target="_blank">Instagram</a>
+            </div>
+          </div>
+
+          <div class="cd-card cd-card--dark">
+            <div class="cd-label">Find us at the markets</div>
+            <h3 class="cd-title">Kirribilli Markets</h3>
+            <div class="cd-rows">
+              <div class="cd-row"><span class="cd-row__key">When</span><span>1st &amp; 2nd Sunday and 4th Saturday each month · 8am–3pm</span></div>
+              <div class="cd-row"><span class="cd-row__key">Where</span><span>Burton St, Kirribilli — next to Milsons Point station</span></div>
+              <div class="cd-row"><span class="cd-row__key">Tip</span><span>Arrive before 1pm — the brekky rolls regularly sell out.</span></div>
+            </div>
+          </div>
+
+          <div class="cd-note">
+            <h4 class="cd-note__title">DIY spit hire area</h4>
+            <p class="cd-note__text">DIY spit hire is available within roughly a 20km radius of Drummoyne. Full catering travels further across Sydney — ask us about your suburb.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI FAQ LINK -->
+  <section class="bg-deepred" style="padding:64px var(--pad-x);">
+    <div class="container cta-band">
+      <div>
+        <h2 class="display" style="font-size:clamp(26px,3.4vw,40px);line-height:1;">Got a question first?</h2>
+        <p style="font-size:15.5px;color:#e8d6bd;margin-top:10px;max-width:50ch;">Guest numbers, payment, what we need on the day — it's probably answered already.</p>
+      </div>
+      <a href={link('/faq')} class="btn btn--amber" style="flex:none;">Read the FAQ →</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { background: var(--charcoal); }
+  .contact__bg { position: absolute; inset: 0; overflow: hidden; height: 360px; }
+  .contact__img { width: 100%; height: 100%; object-fit: cover; opacity: 0.22; }
+  .contact__grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,18,16,0.7) 0%, var(--charcoal) 100%); }
+
+  .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; margin-top: 48px; align-items: start; }
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+
+  .cd-card { border-radius: 22px; padding: 30px; }
+  .cd-card--terra { background: var(--terracotta); color: var(--charcoal); }
+  .cd-card--dark { background: var(--card-dark); border: 1px solid var(--hairline-dark); }
+  .cd-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+  .cd-label--dark { color: #3a1c12; }
+  .cd-email { display: block; font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--charcoal); text-decoration: none; margin-top: 8px; letter-spacing: -0.01em; }
+  .cd-social { display: flex; gap: 10px; margin-top: 18px; }
+  .cd-social a { background: var(--charcoal); color: var(--cream); text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 999px; }
+  .cd-title { font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.01em; margin: 8px 0 14px; }
+  .cd-rows { display: flex; flex-direction: column; gap: 12px; }
+  .cd-row { display: flex; gap: 12px; font-size: 14.5px; line-height: 1.45; color: var(--muted-1); }
+  .cd-row__key { color: var(--terracotta); font-weight: 700; flex: none; min-width: 44px; }
+  .cd-note { background: var(--card-dark); border: 1px solid var(--hairline-dark); border-left: 4px solid var(--amber); border-radius: 14px; padding: 22px 24px; }
+  .cd-note__title { font-family: var(--font-display); font-weight: 700; font-size: 17px; margin-bottom: 6px; }
+  .cd-note__text { font-size: 14px; line-height: 1.6; color: var(--muted-2); }
+
+  @media (max-width: 920px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { FAQS } from '../data/faqs';
+import { link } from '../lib/url';
+
+// FAQPage structured data — eligible for rich results in search.
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Base
+  title="Spit Roast Catering FAQ: Prices and Guests | The Pig Baron"
+  description="Common questions about spit roast catering and spit hire in Sydney: pricing, guest numbers, vegetarian options, what's included and how it works."
+  active="faq"
+  footerTagline="A proud participant in sustainable local initiatives."
+  ogImageName="pbroast3"
+  jsonLd={[faqSchema]}
+>
+  <!-- FAQ -->
+  <section class="bg-charcoal" style="padding:72px var(--pad-x) 96px;">
+    <div class="faq-wrap">
+      <div class="eyebrow">Good to know</div>
+      <h1 class="display banner__h1" style="line-height:0.96;">Questions, answered.</h1>
+      <p class="banner__lead" style="max-width:56ch;">Everything from guest numbers to deposits and what we need on the day. Still stuck? <a href={link('/contact')} class="inline-link">Just ask us</a>.</p>
+      <div style="margin-top:46px;">
+        <FaqAccordion />
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-deepred cta-center" style="padding:80px var(--pad-x);">
+    <div class="faq-wrap">
+      <h2 class="display" style="font-size:clamp(30px,4.4vw,50px);line-height:1;">Didn't find your answer?</h2>
+      <p style="font-size:16.5px;line-height:1.6;color:#e8d6bd;max-width:50ch;margin:18px auto 0;">Tell us about your event — date, suburb, rough guest numbers — and we'll take it from there.</p>
+      <div class="cta-actions" style="margin-top:30px;">
+        <a href={link('/contact')} class="btn btn--primary">Get a quote →</a>
+        <a href={link('/menu')} class="btn btn--ghost">Browse the menu</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq-wrap { max-width: 1000px; margin: 0 auto; }
+  .inline-link { color: var(--amber); text-decoration: underline; }
+</style>

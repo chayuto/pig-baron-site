@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import { link } from '../../lib/url';
+
+const packages = [
+  { tag: 'Italian', name: 'Roman Feast', slug: 'roman-feast', img: 'pbroast3', body: 'A grand spread fit for an emperor — slow-roasted pork crowned with golden crackling, abundant antipasti and generous share platters down the length of the table.' },
+  { tag: 'Greek', name: 'The Onassis', slug: 'onassis', img: 'lamb-roll', body: 'Whole spit lamb rubbed with sea salt, nutmeg and oregano, with lemon potatoes, Greek and watermelon salads, a mezze platter and pita bread.' },
+  { tag: 'Aussie', name: 'Southern Cross', slug: 'southern-cross', img: 'pbclassic', body: 'The classic crowd-pleaser — crackling pork, a trio of fresh salads and our homemade sauces. Honest, abundant and unmistakably Australian.' },
+  { tag: 'Street', name: 'Market Experience', slug: 'market-experience', img: 'pbmarketstall', body: 'Our famous rolls in your backyard — a trio of slow-cooked meats (pork, Texas brisket and lamb) with named rolls like the Saigon, Texas and Hercules.' },
+  { tag: 'Celebration', name: 'The Wedding', slug: 'wedding', img: 'market1complr_09', body: 'An elegant, abundant feast for the big day — refined plating, generous portions and zero fuss, so you can be a guest at your own celebration.' },
+  { tag: 'Build your own', name: 'Tailor Your Own', slug: 'tailor-your-own', img: 'lerishes', body: 'Start from a whole pig or lamb and mix in any salads, sides, sauces and canapés from the menu. A spread shaped entirely around your event.' },
+];
+const included = [
+  { num: '01', title: 'Bread rolls', body: 'Complimentary fresh dinner rolls with every whole pig or lamb.' },
+  { num: '02', title: 'Place settings', body: 'Biodegradable plates, cutlery and napkins — quality, not flimsy.' },
+  { num: '03', title: 'Leftover trays', body: 'Foil trays so your guests can take the feast home with them.' },
+  { num: '04', title: 'Homemade sauces', body: 'A selection of our chutneys, relishes and sauces, made by us.' },
+];
+---
+
+<Base
+  title="Spit Roast Feasts & Packages Sydney | The Pig Baron"
+  description="Seven spit roast catering packages — Roman, Greek, Aussie, street-market, wedding and DIY spit hire. Cooked on-site and carved at your table across Sydney."
+  active="feasts"
+  footerTagline="Minimum 25 guests per package."
+  ogImageName="pbclassic"
+>
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="banner__bg" aria-hidden="true">
+      <Img name="pbclassic" alt="Whole roast spread" class="banner__img" loading="eager" fetchpriority="high" />
+      <div class="banner__grad"></div>
+    </div>
+    <div class="container banner__inner">
+      <div class="eyebrow">Worldly packages</div>
+      <h1 class="display banner__h1">Choose your feast.</h1>
+      <p class="banner__lead" style="max-width:58ch;">Pick a ready-made spread from around the world or build your own from the menu. Every package includes complimentary bread rolls, biodegradable plates, cutlery, napkins, foil trays for leftovers and a selection of our homemade sauces.</p>
+    </div>
+  </section>
+
+  <!-- CATERING vs DIY -->
+  <section class="section bg-charcoal" style="padding:72px var(--pad-x);">
+    <div class="container grid cols-2" style="--gap:22px;">
+      <div class="way card">
+        <div class="way__img"><Img name="pbroast3" alt="Chef carving on-site" widths={[500, 900]} sizes="(max-width:680px) 100vw, 600px" /></div>
+        <div class="way__body">
+          <div class="way__label">Option A — Full catering</div>
+          <h2 class="way__title">We cook &amp; carve for you.</h2>
+          <p class="way__text">Our chefs arrive, cook on-site, monitor the whole roast, carve the meat and help serve your guests. Cooking a whole animal in front of the room brings a bit of theatre — often hypnotising guests into reaching for their cameras. Gas spits are fully enclosed, so we're at home indoors or out.</p>
+        </div>
+      </div>
+      <div class="way card">
+        <div class="way__img"><Img name="pbroast2" alt="Spit set up for DIY hire" widths={[500, 900]} sizes="(max-width:680px) 100vw, 600px" /></div>
+        <div class="way__body">
+          <div class="way__label">Option B — DIY spit hire</div>
+          <h2 class="way__title">You play pitmaster.</h2>
+          <p class="way__text">Want to do it yourself? We deliver the spit with a whole pig or lamb hours ahead, set it up and start the cook, then collect everything once you're done. You take all the credit. Available within roughly a 20km radius of Drummoyne.</p>
+          <a href={link('/feasts/diy')} class="way__cta">View DIY spit hire →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES GRID -->
+  <section class="section bg-cream" style="padding:84px var(--pad-x);">
+    <div class="container">
+      <div class="eyebrow eyebrow--cream">Seven ways to feast</div>
+      <h2 class="display section-h2" style="max-width:20ch;font-size:clamp(32px,4.4vw,54px);">From a Roman banquet to your own creation.</h2>
+      <div class="grid cols-3" style="margin-top:48px;">
+        {packages.map((p) => (
+          <a href={link(`/feasts/${p.slug}`)} class="pkg-card card--cream lift">
+            <div class="pkg-card__img">
+              <Img name={p.img} alt={p.name} widths={[400, 700]} sizes="(max-width:980px) 50vw, 380px" />
+              <span class="pkg-card__tag">{p.tag}</span>
+            </div>
+            <div class="pkg-card__body">
+              <h3 class="pkg-card__name">{p.name}</h3>
+              <p class="pkg-card__text">{p.body}</p>
+              <span class="pkg-card__cta">View this feast →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="pkg-actions">
+        <a href={link('/contact')} class="btn btn--primary btn--compact">Request a tailored quote →</a>
+        <a href={link('/menu')} class="pkg-actions__link">or browse the full menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INCLUDED -->
+  <section class="section bg-deepred" style="padding:80px var(--pad-x);">
+    <div class="container">
+      <div class="eyebrow">Every package includes</div>
+      <h2 class="display" style="font-size:clamp(28px,3.6vw,44px);margin:12px 0 36px;line-height:1;">No hidden extras. Just feast.</h2>
+      <div class="grid cols-4" style="--gap:16px;">
+        {included.map((i) => (
+          <div class="step-card">
+            <div class="step-card__num">{i.num}</div>
+            <h4 class="step-card__title" style="font-size:17px;">{i.title}</h4>
+            <p class="step-card__text" style="font-size:13.5px;">{i.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .way { overflow: hidden; border-radius: 20px; }
+  .way__img { height: 220px; overflow: hidden; }
+  .way__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .way__body { padding: 30px 30px 34px; }
+  .way__label { font-family: var(--font-mono); font-size: 12px; color: var(--amber); font-weight: 700; }
+  .way__title { font-family: var(--font-display); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; margin: 8px 0 12px; }
+  .way__text { font-size: 15.5px; line-height: 1.65; color: var(--muted-1); }
+  .way__cta { display: inline-block; margin-top: 16px; color: var(--amber); text-decoration: none; font-weight: 700; font-size: 14px; font-family: var(--font-mono); }
+
+  .pkg-card { overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 18px; }
+  .pkg-card__img { height: 180px; overflow: hidden; position: relative; }
+  .pkg-card__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pkg-card__tag { position: absolute; top: 14px; left: 14px; background: var(--charcoal); color: var(--cream); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; }
+  .pkg-card__body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+  .pkg-card__name { font-family: var(--font-display); font-weight: 800; font-size: 23px; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .pkg-card__text { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); flex: 1; }
+  .pkg-card__cta { margin-top: 18px; align-self: flex-start; color: var(--terracotta); font-weight: 700; font-size: 14px; font-family: var(--font-mono); }
+
+  .pkg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 40px; }
+  .pkg-actions__link { color: var(--charcoal); text-decoration: none; font-weight: 700; font-size: 15px; font-family: var(--font-mono); }
+</style>
