@@ -1,6 +1,8 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Img from '../../components/Img.astro';
+import { img } from '../../lib/images';
 import { POSTS, POST_ORDER } from '../../data/posts';
 import { link } from '../../lib/url';
 
@@ -12,6 +14,21 @@ const { slug } = Astro.props as { slug: string };
 const post = POSTS[slug];
 const points = post.points.map((pt, i) => ({ n: String(i + 1).padStart(2, '0'), ...pt }));
 const others = POST_ORDER.filter((s) => s !== slug).slice(0, 3).map((s) => POSTS[s]);
+
+// BlogPosting schema — helps AI engines + search attribute and cite the article.
+const heroImg = await getImage({ src: img(post.thumb), width: 1200, format: 'jpg' });
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.lede,
+  image: new URL(heroImg.src, Astro.site).href,
+  articleSection: post.cat,
+  inLanguage: 'en-AU',
+  author: { '@type': 'Organization', name: 'The Pig Baron' },
+  publisher: { '@type': 'Organization', name: 'The Pig Baron' },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
 ---
 
 <Base
@@ -20,6 +37,7 @@ const others = POST_ORDER.filter((s) => s !== slug).slice(0, 3).map((s) => POSTS
   active="blog"
   footerTagline="Slow-roasted thoughts."
   ogImageName={post.thumb}
+  jsonLd={[articleSchema]}
 >
   <article>
     <!-- HERO -->

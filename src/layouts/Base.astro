@@ -31,14 +31,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImg = await getImage({ src: img(ogImageName), width: 1200, height: 630, format: 'jpg', fit: 'cover' });
 const ogImageUrl = new URL(ogImg.src, Astro.site).href;
 
-// Sitewide LocalBusiness / Caterer structured data (from the SEO action plan).
+// Sitewide structured data — a small entity graph generative engines and rich
+// results lean on: a LocalBusiness/Caterer + a WebSite, linked by @id.
+const siteOrigin = (Astro.site?.href ?? 'https://thepigbaron.com.au/').replace(/\/$/, '');
+const homeUrl = new URL(import.meta.env.BASE_URL, Astro.site ?? 'https://thepigbaron.com.au/').href;
+const bizId = `${siteOrigin}/#business`;
+
+const service = (name: string, desc: string) => ({
+  '@type': 'Offer',
+  itemOffered: { '@type': 'Service', name, description: desc, areaServed: { '@type': 'City', name: 'Sydney' } },
+});
+
 const localBusiness = {
   '@context': 'https://schema.org',
   '@type': ['Caterer', 'LocalBusiness'],
+  '@id': bizId,
   name: 'The Pig Baron',
-  url: Astro.site?.href ?? canonical,
+  url: homeUrl,
   description:
     'Spit roast catering and DIY spit hire in Sydney. Free-range whole pig and lamb, slow-roasted on-site by our chefs.',
+  slogan: 'The whole hog, over open flame.',
   email: SITE.recipient,
   image: ogImageUrl,
   priceRange: '$$',
@@ -53,9 +65,35 @@ const localBusiness = {
     { '@type': 'AdministrativeArea', name: 'North Shore, Sydney' },
     { '@type': 'AdministrativeArea', name: 'Greater Sydney' },
   ],
+  knowsAbout: [
+    'spit roast catering',
+    'DIY spit hire',
+    'whole pig roast',
+    'whole lamb roast',
+    'wedding catering',
+    'corporate catering',
+    'Kirribilli Markets',
+  ],
+  makesOffer: [
+    service('Spit roast catering', 'Free-range whole pig and lamb cooked on-site and carved at your table.'),
+    service('DIY spit hire', 'Hire a spit with a whole pig or lamb, delivered, set up and started for you.'),
+    service('Market & event catering', 'Slow-roasted rolls and brekky rolls for markets, festivals and functions.'),
+    service('Wedding catering', 'Banquet buffet, market-style or table service for weddings.'),
+  ],
   sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.twitter],
 };
-const structured = [localBusiness, ...jsonLd];
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteOrigin}/#website`,
+  url: homeUrl,
+  name: 'The Pig Baron',
+  description: 'Sydney spit-roast catering, DIY spit hire and Kirribilli Markets food stall.',
+  inLanguage: 'en-AU',
+  publisher: { '@id': bizId },
+};
+const structured = [localBusiness, website, ...jsonLd];
 ---
 
 <!doctype html>
