@@ -34,9 +34,9 @@
   --hairline-cream: rgba(24, 18, 16, 0.1);
 
   /* Fonts */
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-body: "Hanken Grotesk", system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
 
   /* Layout */
   --container: 1240px;
@@ -568,7 +568,7 @@ textarea.field {
   border: 1px solid rgba(242, 231, 213, 0.22);
   font-family: var(--font-body);
 }
-.service-chip[aria-pressed="true"] {
+.service-chip[aria-pressed='true'] {
   background: var(--terracotta);
   color: var(--charcoal);
   border-color: var(--terracotta);
@@ -761,7 +761,12 @@ textarea.field {
 .feast-scrim__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(24, 18, 16, 0.1) 0%, rgba(24, 18, 16, 0.55) 55%, rgba(24, 18, 16, 0.93) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(24, 18, 16, 0.1) 0%,
+    rgba(24, 18, 16, 0.55) 55%,
+    rgba(24, 18, 16, 0.93) 100%
+  );
 }
 .feast-scrim__body {
   position: relative;

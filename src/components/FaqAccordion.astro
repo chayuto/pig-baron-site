@@ -6,9 +6,16 @@ import { FAQS } from '../data/faqs';
   {
     FAQS.map((f, i) => (
       <div class={`faq-item${i === 0 ? ' is-open' : ''}`} data-faq>
-        <button type="button" class="faq-q" aria-expanded={i === 0 ? 'true' : 'false'} data-faq-toggle>
+        <button
+          type="button"
+          class="faq-q"
+          aria-expanded={i === 0 ? 'true' : 'false'}
+          data-faq-toggle
+        >
           <span class="faq-q__text">{f.q}</span>
-          <span class="faq-q__icon" aria-hidden="true">+</span>
+          <span class="faq-q__icon" aria-hidden="true">
+            +
+          </span>
         </button>
         <div class="faq-a">
           <p>{f.a}</p>

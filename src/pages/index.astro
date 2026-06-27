@@ -8,35 +8,122 @@ import { SITE } from '../data/site';
 import { link } from '../lib/url';
 
 const troughs = [
-  { num: '01 — Catering', title: 'Functions & Corporate', img: 'pbclassic', body: 'Whole pigs and lambs on the spit, cooked on-site by our chefs and carved at your table. Complimentary rolls, plates, cutlery, napkins, sauces and leftover trays — all included.' },
-  { num: '02 — DIY', title: 'Spit Hire', img: 'pbroast3', body: "Want to play pitmaster? We deliver the spit and the beast hours ahead, set up, start the cook, then collect everything when you're done. You take the credit." },
-  { num: '03 — Markets', title: 'Markets & Festivals', img: 'pbbrekky', body: 'Slow-roasted food served fast. Our brekky rolls have a cult following — find us at Kirribilli Markets and festivals around Sydney.' },
+  {
+    num: '01 — Catering',
+    title: 'Functions & Corporate',
+    img: 'pbclassic',
+    body: 'Whole pigs and lambs on the spit, cooked on-site by our chefs and carved at your table. Complimentary rolls, plates, cutlery, napkins, sauces and leftover trays — all included.',
+  },
+  {
+    num: '02 — DIY',
+    title: 'Spit Hire',
+    img: 'pbroast3',
+    body: "Want to play pitmaster? We deliver the spit and the beast hours ahead, set up, start the cook, then collect everything when you're done. You take the credit.",
+  },
+  {
+    num: '03 — Markets',
+    title: 'Markets & Festivals',
+    img: 'pbbrekky',
+    body: 'Slow-roasted food served fast. Our brekky rolls have a cult following — find us at Kirribilli Markets and festivals around Sydney.',
+  },
 ];
 
 const steps = [
-  { num: '1', title: 'Stuff & season', body: 'Garlic, onions and herbs for the pigs; oregano, seasoning and lemon for the lambs.' },
-  { num: '2', title: 'Turn low & slow', body: 'Mounted on a custom stainless-steel spit and rotated gently over enclosed gas heat.' },
-  { num: '3', title: 'Self-baste', body: 'The rotation bastes the meat in its own juices — tender flesh, golden crackling.' },
-  { num: '4', title: 'Carve on-site', body: "Our chef carves and serves in front of your guests. That's the theatre part." },
+  {
+    num: '1',
+    title: 'Stuff & season',
+    body: 'Garlic, onions and herbs for the pigs; oregano, seasoning and lemon for the lambs.',
+  },
+  {
+    num: '2',
+    title: 'Turn low & slow',
+    body: 'Mounted on a custom stainless-steel spit and rotated gently over enclosed gas heat.',
+  },
+  {
+    num: '3',
+    title: 'Self-baste',
+    body: 'The rotation bastes the meat in its own juices — tender flesh, golden crackling.',
+  },
+  {
+    num: '4',
+    title: 'Carve on-site',
+    body: "Our chef carves and serves in front of your guests. That's the theatre part.",
+  },
 ];
 
 const packages = [
-  { tag: 'Italian', name: 'Roman Feast', slug: 'roman-feast', img: 'pbroast3', body: 'A grand spread fit for an emperor — slow-roasted pork, antipasti and abundant share platters.' },
-  { tag: 'Greek', name: 'The Onassis', slug: 'onassis', img: 'lamb-roll', body: 'Whole lamb rubbed with oregano and lemon, Greek salad, tzatziki and warm flat bread.' },
-  { tag: 'Aussie', name: 'Southern Cross', slug: 'southern-cross', img: 'pbclassic', body: 'The classic crowd-pleaser — crackling pork, fresh salads and our homemade sauces.' },
-  { tag: 'Street', name: 'Market Experience', slug: 'market-experience', img: 'pbmarketstall', body: 'Bring the market stall to you — pulled-pork rolls and that famous crackling, served fast.' },
-  { tag: 'Celebration', name: 'The Wedding', slug: 'wedding', img: 'market1complr_09', body: 'An elegant, abundant feast for your big day — refined plating, generous portions, zero fuss.' },
-  { tag: 'Build your own', name: 'Tailor Your Own', slug: 'tailor-your-own', img: 'lerishes', body: "Mix and match roasts, salads, sides and sauces into a menu that's entirely yours." },
+  {
+    tag: 'Italian',
+    name: 'Roman Feast',
+    slug: 'roman-feast',
+    img: 'pbroast3',
+    body: 'A grand spread fit for an emperor — slow-roasted pork, antipasti and abundant share platters.',
+  },
+  {
+    tag: 'Greek',
+    name: 'The Onassis',
+    slug: 'onassis',
+    img: 'lamb-roll',
+    body: 'Whole lamb rubbed with oregano and lemon, Greek salad, tzatziki and warm flat bread.',
+  },
+  {
+    tag: 'Aussie',
+    name: 'Southern Cross',
+    slug: 'southern-cross',
+    img: 'pbclassic',
+    body: 'The classic crowd-pleaser — crackling pork, fresh salads and our homemade sauces.',
+  },
+  {
+    tag: 'Street',
+    name: 'Market Experience',
+    slug: 'market-experience',
+    img: 'pbmarketstall',
+    body: 'Bring the market stall to you — pulled-pork rolls and that famous crackling, served fast.',
+  },
+  {
+    tag: 'Celebration',
+    name: 'The Wedding',
+    slug: 'wedding',
+    img: 'market1complr_09',
+    body: 'An elegant, abundant feast for your big day — refined plating, generous portions, zero fuss.',
+  },
+  {
+    tag: 'Build your own',
+    name: 'Tailor Your Own',
+    slug: 'tailor-your-own',
+    img: 'lerishes',
+    body: "Mix and match roasts, salads, sides and sauces into a menu that's entirely yours.",
+  },
 ];
 
-const roasts = ['Whole pig', 'Whole lamb', 'Smokey beef brisket', 'Rolled pork roast', 'Pulled pork', 'Pair of whole lamb leg'];
-const salads = [
-  { name: 'Caesar', price: '$135' }, { name: 'Greek', price: '$135' }, { name: 'Waldorf', price: '$135' },
-  { name: 'Caprese', price: '$142' }, { name: 'Pumpkin Feta', price: '$130' }, { name: 'Green Slaw', price: '$120' },
-  { name: 'Watermelon', price: '$123' }, { name: "Sultan's Chickpea", price: '$135' },
-  { name: 'Moroccan Cauliflower', price: '$128' }, { name: 'Burrito Rice', price: '$128' },
+const roasts = [
+  'Whole pig',
+  'Whole lamb',
+  'Smokey beef brisket',
+  'Rolled pork roast',
+  'Pulled pork',
+  'Pair of whole lamb leg',
 ];
-const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', 'Mint sauce / jelly', 'Pig Baron BBQ', 'Tzatziki'];
+const salads = [
+  { name: 'Caesar', price: '$135' },
+  { name: 'Greek', price: '$135' },
+  { name: 'Waldorf', price: '$135' },
+  { name: 'Caprese', price: '$142' },
+  { name: 'Pumpkin Feta', price: '$130' },
+  { name: 'Green Slaw', price: '$120' },
+  { name: 'Watermelon', price: '$123' },
+  { name: "Sultan's Chickpea", price: '$135' },
+  { name: 'Moroccan Cauliflower', price: '$128' },
+  { name: 'Burrito Rice', price: '$128' },
+];
+const sauces = [
+  'Spiced apple sauce',
+  'Apple & pear chutney',
+  'Tomato relish',
+  'Mint sauce / jelly',
+  'Pig Baron BBQ',
+  'Tzatziki',
+];
 ---
 
 <Base
@@ -49,26 +136,42 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
   <!-- HERO -->
   <section class="hero">
     <div class="hero__bg" aria-hidden="true">
-      <Img name="pbroast2" alt="Whole pig roasting on the spit" class="hero__img" loading="eager" fetchpriority="high" />
+      <Img
+        name="pbroast2"
+        alt="Whole pig roasting on the spit"
+        class="hero__img"
+        loading="eager"
+        fetchpriority="high"
+      />
       <div class="hero__grad"></div>
       <div class="hero__glow"></div>
     </div>
     <div class="container hero__inner">
       <div class="pill-eyebrow"><span class="pill-dot"></span>Spit-Roast Catering — Sydney</div>
-      <h1 class="display display--hero hero__h1">The whole hog, over <span class="italic-accent">open flame.</span></h1>
+      <h1 class="display display--hero hero__h1">
+        The whole hog, over <span class="italic-accent">open flame.</span>
+      </h1>
       <p class="hero__sub">
-        Whole pigs and lambs turned low and slow on custom stainless-steel spits — stuffed with garlic, herbs and
-        seasonings until the flesh is tender and the crackling golden. Cooked on-site, carved at your table, with a
-        generous side of theatre.
+        Whole pigs and lambs turned low and slow on custom stainless-steel spits — stuffed with
+        garlic, herbs and seasonings until the flesh is tender and the crackling golden. Cooked
+        on-site, carved at your table, with a generous side of theatre.
       </p>
       <div class="hero__cta">
         <a href={link('/contact')} class="btn btn--primary">Get a quote →</a>
         <a href={link('/menu')} class="btn btn--ghost">See the menu</a>
       </div>
       <div class="stat-row">
-        <div><div class="stat-row__num">100%</div><div class="stat-row__label">free-range pork</div></div>
-        <div><div class="stat-row__num">On-site</div><div class="stat-row__label">cooked &amp; carved</div></div>
-        <div><div class="stat-row__num">SBS</div><div class="stat-row__label">as featured on</div></div>
+        <div>
+          <div class="stat-row__num">100%</div><div class="stat-row__label">free-range pork</div>
+        </div>
+        <div>
+          <div class="stat-row__num">On-site</div><div class="stat-row__label">
+            cooked &amp; carved
+          </div>
+        </div>
+        <div>
+          <div class="stat-row__num">SBS</div><div class="stat-row__label">as featured on</div>
+        </div>
       </div>
     </div>
   </section>
@@ -79,18 +182,29 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
   <section class="section bg-cream">
     <div class="container">
       <div class="eyebrow eyebrow--cream">What we do</div>
-      <h2 class="display section-h2" style="max-width:18ch;">The Baron has his snout in a few troughs.</h2>
+      <h2 class="display section-h2" style="max-width:18ch;">
+        The Baron has his snout in a few troughs.
+      </h2>
       <div class="grid cols-3 mt-52" style="--gap:22px;">
-        {troughs.map((t) => (
-          <a href={link('/feasts')} class="trough-card card--cream lift">
-            <div class="trough-card__img"><Img name={t.img} alt={t.title} widths={[400, 700]} sizes="(max-width:980px) 50vw, 380px" /></div>
-            <div class="trough-card__body">
-              <div class="trough-card__num">{t.num}</div>
-              <h3 class="trough-card__title">{t.title}</h3>
-              <p class="trough-card__text">{t.body}</p>
-            </div>
-          </a>
-        ))}
+        {
+          troughs.map((t) => (
+            <a href={link('/feasts')} class="trough-card card--cream lift">
+              <div class="trough-card__img">
+                <Img
+                  name={t.img}
+                  alt={t.title}
+                  widths={[400, 700]}
+                  sizes="(max-width:980px) 50vw, 380px"
+                />
+              </div>
+              <div class="trough-card__body">
+                <div class="trough-card__num">{t.num}</div>
+                <h3 class="trough-card__title">{t.title}</h3>
+                <p class="trough-card__text">{t.body}</p>
+              </div>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -101,19 +215,29 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
     <div class="container ritual__grid">
       <div>
         <div class="eyebrow">Why the spit</div>
-        <p class="ritual__quote">"Spit roasting is one of the earliest forms of cooking. The rotation cooks the meat evenly in its own juices — a continuous self-baste that leaves it tender and juicy."</p>
-        <p class="ritual__body">Our gas spits are fully enclosed, so they're at home indoors or out. A chef stays with the fire from start to finish — monitoring the cook, carving the meat, and serving your guests. Watching a whole animal turn has a way of hypnotising a room into reaching for their cameras.</p>
+        <p class="ritual__quote">
+          "Spit roasting is one of the earliest forms of cooking. The rotation cooks the meat evenly
+          in its own juices — a continuous self-baste that leaves it tender and juicy."
+        </p>
+        <p class="ritual__body">
+          Our gas spits are fully enclosed, so they're at home indoors or out. A chef stays with the
+          fire from start to finish — monitoring the cook, carving the meat, and serving your
+          guests. Watching a whole animal turn has a way of hypnotising a room into reaching for
+          their cameras.
+        </p>
       </div>
       <div class="ritual__steps">
-        {steps.map((s) => (
-          <div class="step-card">
-            <div class="step-card__num">{s.num}</div>
-            <div>
-              <h4 class="step-card__title">{s.title}</h4>
-              <p class="step-card__text">{s.body}</p>
+        {
+          steps.map((s) => (
+            <div class="step-card">
+              <div class="step-card__num">{s.num}</div>
+              <div>
+                <h4 class="step-card__title">{s.title}</h4>
+                <p class="step-card__text">{s.body}</p>
+              </div>
             </div>
-          </div>
-        ))}
+          ))
+        }
       </div>
     </div>
   </section>
@@ -126,20 +250,31 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
           <div class="eyebrow">Worldly packages</div>
           <h2 class="display section-h2">Choose your feast.</h2>
         </div>
-        <p class="feasts-head__lead">Pick a ready-made spread from around the world, or build your own from the menu — entirely up to you.</p>
+        <p class="feasts-head__lead">
+          Pick a ready-made spread from around the world, or build your own from the menu — entirely
+          up to you.
+        </p>
       </div>
       <div class="grid cols-3 mt-50">
-        {packages.map((p) => (
-          <a href={link(`/feasts/${p.slug}`)} class="feast-scrim lift">
-            <Img name={p.img} alt={p.name} class="feast-scrim__img" widths={[400, 760]} sizes="(max-width:980px) 50vw, 380px" />
-            <div class="feast-scrim__overlay"></div>
-            <div class="feast-scrim__body">
-              <div class="feast-scrim__tag">{p.tag}</div>
-              <h3 class="feast-scrim__name">{p.name}</h3>
-              <p class="feast-scrim__text">{p.body}</p>
-            </div>
-          </a>
-        ))}
+        {
+          packages.map((p) => (
+            <a href={link(`/feasts/${p.slug}`)} class="feast-scrim lift">
+              <Img
+                name={p.img}
+                alt={p.name}
+                class="feast-scrim__img"
+                widths={[400, 760]}
+                sizes="(max-width:980px) 50vw, 380px"
+              />
+              <div class="feast-scrim__overlay" />
+              <div class="feast-scrim__body">
+                <div class="feast-scrim__tag">{p.tag}</div>
+                <h3 class="feast-scrim__name">{p.name}</h3>
+                <p class="feast-scrim__text">{p.body}</p>
+              </div>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -149,7 +284,10 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
     <div class="container">
       <div class="eyebrow eyebrow--cream">The menu</div>
       <h2 class="display section-h2" style="max-width:16ch;">On the spit &amp; on the table.</h2>
-      <p class="menu-lead">Classic and exquisite salads made fresh with real ingredients. Sauces, relishes and chutneys all homemade. Here's a taste — the full list is yours to tailor.</p>
+      <p class="menu-lead">
+        Classic and exquisite salads made fresh with real ingredients. Sauces, relishes and chutneys
+        all homemade. Here's a taste — the full list is yours to tailor.
+      </p>
       <div class="menu-cols">
         <div class="menu-card card--cream">
           <h3 class="menu-card__head menu-card__head--terra">Off the spit</h3>
@@ -158,7 +296,14 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
         <div class="menu-card menu-card--dark">
           <h3 class="menu-card__head menu-card__head--amber">Signature salads</h3>
           <div class="menu-salads">
-            {salads.map((s) => (<div class="menu-salad"><span class="menu-salad__name">{s.name}</span> <span class="menu-salad__price">{s.price}</span></div>))}
+            {
+              salads.map((s) => (
+                <div class="menu-salad">
+                  <span class="menu-salad__name">{s.name}</span>{' '}
+                  <span class="menu-salad__price">{s.price}</span>
+                </div>
+              ))
+            }
           </div>
         </div>
         <div class="menu-card card--cream">
@@ -177,15 +322,30 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
   <section class="section bg-charcoal">
     <div class="container split">
       <div class="split__media pigs-media">
-        <Img name="melandaparkpig" alt="Free-range pigs at the farm" class="split__img" widths={[400, 760]} sizes="(max-width:860px) 100vw, 600px" />
+        <Img
+          name="melandaparkpig"
+          alt="Free-range pigs at the farm"
+          class="split__img"
+          widths={[400, 760]}
+          sizes="(max-width:860px) 100vw, 600px"
+        />
         <div class="pigs-media__grad"></div>
         <div class="pigs-media__pill">Only 5% of Aussie farms are free-range</div>
       </div>
       <div>
         <div class="eyebrow">Why our meat tastes better</div>
         <h2 class="display section-h2 section-h2--sm">Free-range just tastes better.</h2>
-        <p class="prose-dark">We source our whole pigs only from sustainably managed, certified free-range farms. They're born, raised and live their entire lives outdoors — rooting, wallowing, expressing the full range of instinctive pig behaviour.</p>
-        <p class="prose-dark">Fed a natural diet of pastures, grains and vegetables — <strong>no antibiotics, no added hormones</strong> — they grow at a natural pace, so the meat achieves a full, rich flavour and stays moist on the spit.</p>
+        <p class="prose-dark">
+          We source our whole pigs only from sustainably managed, certified free-range farms.
+          They're born, raised and live their entire lives outdoors — rooting, wallowing, expressing
+          the full range of instinctive pig behaviour.
+        </p>
+        <p class="prose-dark">
+          Fed a natural diet of pastures, grains and vegetables — <strong
+            >no antibiotics, no added hormones</strong
+          > — they grow at a natural pace, so the meat achieves a full, rich flavour and stays moist on
+          the spit.
+        </p>
         <div class="chips">
           <span class="chip">Certified free-range</span>
           <span class="chip">BFA certified</span>
@@ -201,17 +361,31 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
       <div>
         <div class="eyebrow eyebrow--cream">Markets &amp; festivals</div>
         <h2 class="display section-h2 section-h2--sm">Catch us at the markets.</h2>
-        <p class="prose-cream">Slow-roasted food, served <em>fast</em>. We're best known for our legendary <strong>Brekky Roll</strong> — pulled pork, bacon, egg, homemade onion jam, tomato relish and crackling, all in one glorious bun.</p>
+        <p class="prose-cream">
+          Slow-roasted food, served <em>fast</em>. We're best known for our legendary <strong
+            >Brekky Roll</strong
+          > — pulled pork, bacon, egg, homemade onion jam, tomato relish and crackling, all in one glorious
+          bun.
+        </p>
         <div class="market-box">
           <h4 class="market-box__title">Kirribilli Markets</h4>
-          <p class="market-box__text">1st &amp; 2nd Sunday and 4th Saturday of each month · 8am–3pm<br />Burton St, Kirribilli (next to Milsons Point station)</p>
+          <p class="market-box__text">
+            1st &amp; 2nd Sunday and 4th Saturday of each month · 8am–3pm<br />Burton St, Kirribilli
+            (next to Milsons Point station)
+          </p>
           <p class="market-box__warn">⚠ Arrive before 1pm — rolls regularly sell out.</p>
         </div>
       </div>
       <div class="collage">
-        <div class="collage__tall"><Img name="brekky-roll" alt="The famous brekky roll" widths={[400, 700]} sizes="50vw" /></div>
-        <div class="collage__cell"><Img name="pbmarketstall" alt="Pig Baron market stall" widths={[300, 500]} sizes="25vw" /></div>
-        <div class="collage__cell"><Img name="vietroll" alt="Spit-roast roll" widths={[300, 500]} sizes="25vw" /></div>
+        <div class="collage__tall">
+          <Img name="brekky-roll" alt="The famous brekky roll" widths={[400, 700]} sizes="50vw" />
+        </div>
+        <div class="collage__cell">
+          <Img name="pbmarketstall" alt="Pig Baron market stall" widths={[300, 500]} sizes="25vw" />
+        </div>
+        <div class="collage__cell">
+          <Img name="vietroll" alt="Spit-roast roll" widths={[300, 500]} sizes="25vw" />
+        </div>
       </div>
     </div>
   </section>
@@ -224,13 +398,17 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
         <h2 class="display section-h2">They raved about the crackling.</h2>
       </div>
       <div class="grid cols-3 mt-50">
-        {HOME_TESTIMONIALS.map((q) => (
-          <div class="tm-card">
-            <div class="tm-card__mark" aria-hidden="true">"</div>
-            <p class="tm-card__text">{q.text}</p>
-            <div class="tm-card__name">— {q.name}</div>
-          </div>
-        ))}
+        {
+          HOME_TESTIMONIALS.map((q) => (
+            <div class="tm-card">
+              <div class="tm-card__mark" aria-hidden="true">
+                "
+              </div>
+              <p class="tm-card__text">{q.text}</p>
+              <div class="tm-card__name">— {q.name}</div>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -240,7 +418,10 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
     <div class="quote-cta">
       <div>
         <h2 class="display quote-cta__h2">Hungry yet?<br />Let's talk.</h2>
-        <p class="quote-cta__lead">Tell us about your event and we'll send a tailored quote. Whole pig, whole lamb, market brekky or full corporate spread — we make the booking part easy.</p>
+        <p class="quote-cta__lead">
+          Tell us about your event and we'll send a tailored quote. Whole pig, whole lamb, market
+          brekky or full corporate spread — we make the booking part easy.
+        </p>
         <div class="quote-cta__contact">
           <a href={`mailto:${SITE.recipient}`} class="quote-cta__email">{SITE.recipient}</a>
           <div class="quote-cta__place">Sydney · NSW · Australia</div>
@@ -253,135 +434,627 @@ const sauces = ['Spiced apple sauce', 'Apple & pear chutney', 'Tomato relish', '
 
 <style>
   /* ---- section bg helpers ---- */
-  .section { padding: 100px var(--pad-x); }
-  .bg-charcoal { background: var(--charcoal); color: var(--cream); }
-  .bg-cream { background: var(--cream); color: var(--charcoal); }
-  .bg-deepred { background: var(--deep-red); color: var(--cream); position: relative; overflow: hidden; }
-  .bg-terracotta { background: var(--terracotta); color: var(--charcoal); }
-  .section-h2 { font-size: clamp(34px, 5vw, 60px); margin-top: 14px; }
-  .section-h2--sm { font-size: clamp(32px, 4.4vw, 52px); line-height: 1; margin-top: 16px; }
-  .mt-50 { margin-top: 50px; }
-  .mt-52 { margin-top: 52px; }
+  .section {
+    padding: 100px var(--pad-x);
+  }
+  .bg-charcoal {
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+  .bg-cream {
+    background: var(--cream);
+    color: var(--charcoal);
+  }
+  .bg-deepred {
+    background: var(--deep-red);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .bg-terracotta {
+    background: var(--terracotta);
+    color: var(--charcoal);
+  }
+  .section-h2 {
+    font-size: clamp(34px, 5vw, 60px);
+    margin-top: 14px;
+  }
+  .section-h2--sm {
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1;
+    margin-top: 16px;
+  }
+  .mt-50 {
+    margin-top: 50px;
+  }
+  .mt-52 {
+    margin-top: 52px;
+  }
 
   /* ---- HERO ---- */
-  .hero { position: relative; background: var(--charcoal); }
-  .hero__bg { position: absolute; inset: 0; overflow: hidden; }
-  .hero__img { width: 100%; height: 100%; object-fit: cover; opacity: 0.46; }
-  .hero__grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,18,16,0.55) 0%, rgba(24,18,16,0.35) 38%, rgba(24,18,16,0.92) 100%); }
-  .hero__glow { position: absolute; inset: 0; background: radial-gradient(120% 80% at 80% 10%, rgba(203,90,46,0.30) 0%, transparent 55%); }
-  .hero__inner { position: relative; padding-top: 96px; padding-bottom: 110px; }
-  .pill-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.18em; color: var(--amber); text-transform: uppercase; border: 1px solid rgba(226,163,60,0.4); padding: 8px 14px; border-radius: 999px; }
-  .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); display: inline-block; }
-  .hero__h1 { font-size: clamp(48px, 8vw, 116px); margin: 28px 0 0; max-width: 14ch; color: var(--cream); line-height: 0.92; }
-  .hero__sub { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; max-width: 56ch; margin: 30px 0 0; color: var(--muted-1); }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
-  .stat-row { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 56px; padding-top: 30px; border-top: 1px solid rgba(242,231,213,0.12); }
-  .stat-row__num { font-family: var(--font-display); font-weight: 800; font-size: 28px; color: var(--amber); }
-  .stat-row__label { font-size: 13px; color: var(--muted-2); font-family: var(--font-mono); letter-spacing: 0.04em; }
+  .hero {
+    position: relative;
+    background: var(--charcoal);
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.46;
+  }
+  .hero__grad {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(24, 18, 16, 0.55) 0%,
+      rgba(24, 18, 16, 0.35) 38%,
+      rgba(24, 18, 16, 0.92) 100%
+    );
+  }
+  .hero__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 80% at 80% 10%, rgba(203, 90, 46, 0.3) 0%, transparent 55%);
+  }
+  .hero__inner {
+    position: relative;
+    padding-top: 96px;
+    padding-bottom: 110px;
+  }
+  .pill-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--amber);
+    text-transform: uppercase;
+    border: 1px solid rgba(226, 163, 60, 0.4);
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+  .pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    display: inline-block;
+  }
+  .hero__h1 {
+    font-size: clamp(48px, 8vw, 116px);
+    margin: 28px 0 0;
+    max-width: 14ch;
+    color: var(--cream);
+    line-height: 0.92;
+  }
+  .hero__sub {
+    font-size: clamp(17px, 1.5vw, 21px);
+    line-height: 1.55;
+    max-width: 56ch;
+    margin: 30px 0 0;
+    color: var(--muted-1);
+  }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 38px;
+  }
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 56px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(242, 231, 213, 0.12);
+  }
+  .stat-row__num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--amber);
+  }
+  .stat-row__label {
+    font-size: 13px;
+    color: var(--muted-2);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+  }
 
   /* ---- trough cards ---- */
-  .trough-card { border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid var(--hairline-cream); }
-  .trough-card__img { height: 188px; background: var(--img-placeholder); overflow: hidden; }
-  .trough-card__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .trough-card__body { padding: 26px 24px 30px; }
-  .trough-card__num { font-family: var(--font-mono); font-size: 13px; color: var(--terracotta); font-weight: 700; }
-  .trough-card__title { font-family: var(--font-display); font-weight: 700; font-size: 23px; letter-spacing: -0.02em; margin: 8px 0 10px; }
-  .trough-card__text { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  .trough-card {
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--hairline-cream);
+  }
+  .trough-card__img {
+    height: 188px;
+    background: var(--img-placeholder);
+    overflow: hidden;
+  }
+  .trough-card__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .trough-card__body {
+    padding: 26px 24px 30px;
+  }
+  .trough-card__num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--terracotta);
+    font-weight: 700;
+  }
+  .trough-card__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 23px;
+    letter-spacing: -0.02em;
+    margin: 8px 0 10px;
+  }
+  .trough-card__text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
 
   /* ---- ritual ---- */
-  .ritual { padding: 104px var(--pad-x); }
-  .ritual__glow { position: absolute; top: -120px; right: -120px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(226,163,60,0.22), transparent 70%); }
-  .ritual__grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
-  .ritual__quote { font-family: var(--font-display); font-weight: 700; font-style: italic; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(28px, 3.6vw, 44px); margin: 20px 0 0; }
-  .ritual__body { font-size: 16px; line-height: 1.65; color: #e8d6bd; margin: 28px 0 0; max-width: 48ch; }
-  .ritual__steps { display: grid; gap: 14px; }
-  .step-card { display: flex; align-items: flex-start; gap: 18px; background: rgba(242,231,213,0.06); border: 1px solid rgba(242,231,213,0.12); border-radius: 14px; padding: 20px 22px; }
-  .step-card__num { font-family: var(--font-display); font-weight: 800; font-size: 30px; color: var(--amber); line-height: 1; min-width: 44px; }
-  .step-card__title { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; margin-bottom: 4px; }
-  .step-card__text { font-size: 14.5px; line-height: 1.55; color: #dcc8ae; }
+  .ritual {
+    padding: 104px var(--pad-x);
+  }
+  .ritual__glow {
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(226, 163, 60, 0.22), transparent 70%);
+  }
+  .ritual__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .ritual__quote {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    font-size: clamp(28px, 3.6vw, 44px);
+    margin: 20px 0 0;
+  }
+  .ritual__body {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #e8d6bd;
+    margin: 28px 0 0;
+    max-width: 48ch;
+  }
+  .ritual__steps {
+    display: grid;
+    gap: 14px;
+  }
+  .step-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: rgba(242, 231, 213, 0.06);
+    border: 1px solid rgba(242, 231, 213, 0.12);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .step-card__num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    color: var(--amber);
+    line-height: 1;
+    min-width: 44px;
+  }
+  .step-card__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .step-card__text {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #dcc8ae;
+  }
 
   /* ---- feasts ---- */
-  .feasts-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
-  .feasts-head__lead { font-size: 15px; color: var(--muted-2); max-width: 32ch; line-height: 1.6; }
-  .feast-scrim { position: relative; border-radius: 18px; overflow: hidden; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid var(--hairline-dark); text-decoration: none; color: inherit; }
-  .feast-scrim__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .feast-scrim__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,18,16,0.10) 0%, rgba(24,18,16,0.55) 55%, rgba(24,18,16,0.93) 100%); }
-  .feast-scrim__body { position: relative; padding: 24px; }
-  .feast-scrim__tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
-  .feast-scrim__name { font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; margin: 6px 0 8px; color: var(--cream); }
-  .feast-scrim__text { font-size: 14px; line-height: 1.55; color: #dcc8ae; }
+  .feasts-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .feasts-head__lead {
+    font-size: 15px;
+    color: var(--muted-2);
+    max-width: 32ch;
+    line-height: 1.6;
+  }
+  .feast-scrim {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border: 1px solid var(--hairline-dark);
+    text-decoration: none;
+    color: inherit;
+  }
+  .feast-scrim__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .feast-scrim__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(24, 18, 16, 0.1) 0%,
+      rgba(24, 18, 16, 0.55) 55%,
+      rgba(24, 18, 16, 0.93) 100%
+    );
+  }
+  .feast-scrim__body {
+    position: relative;
+    padding: 24px;
+  }
+  .feast-scrim__tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .feast-scrim__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    margin: 6px 0 8px;
+    color: var(--cream);
+  }
+  .feast-scrim__text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #dcc8ae;
+  }
 
   /* ---- menu ---- */
-  .menu-lead { font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 52ch; margin: 22px 0 0; }
-  .menu-cols { display: grid; grid-template-columns: 0.8fr 1.2fr 0.8fr; gap: 28px; margin-top: 54px; align-items: start; }
-  .menu-card { border-radius: 18px; padding: 30px 26px; }
-  .menu-card--dark { background: var(--charcoal); color: var(--cream); }
-  .menu-card__head { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; margin-bottom: 18px; padding-bottom: 14px; }
-  .menu-card__head--terra { border-bottom: 2px solid var(--terracotta); }
-  .menu-card__head--amber { border-bottom: 2px solid var(--amber); }
-  .menu-list { display: flex; flex-direction: column; gap: 13px; }
-  .menu-list__item { font-size: 16px; font-weight: 500; color: var(--ink-1); }
-  .menu-salads { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 24px; }
-  .menu-salad { font-size: 14.5px; color: #dcc8ae; line-height: 1.35; }
-  .menu-salad__name { color: var(--cream); font-weight: 600; }
-  .menu-salad__price { color: var(--muted-2); }
-  .menu-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 36px; }
-  .btn--compact { padding: 14px 26px; font-size: 15px; }
-  .menu-cta__note { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+  .menu-lead {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 52ch;
+    margin: 22px 0 0;
+  }
+  .menu-cols {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr 0.8fr;
+    gap: 28px;
+    margin-top: 54px;
+    align-items: start;
+  }
+  .menu-card {
+    border-radius: 18px;
+    padding: 30px 26px;
+  }
+  .menu-card--dark {
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+  .menu-card__head {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+  }
+  .menu-card__head--terra {
+    border-bottom: 2px solid var(--terracotta);
+  }
+  .menu-card__head--amber {
+    border-bottom: 2px solid var(--amber);
+  }
+  .menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .menu-list__item {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink-1);
+  }
+  .menu-salads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 24px;
+  }
+  .menu-salad {
+    font-size: 14.5px;
+    color: #dcc8ae;
+    line-height: 1.35;
+  }
+  .menu-salad__name {
+    color: var(--cream);
+    font-weight: 600;
+  }
+  .menu-salad__price {
+    color: var(--muted-2);
+  }
+  .menu-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .btn--compact {
+    padding: 14px 26px;
+    font-size: 15px;
+  }
+  .menu-cta__note {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
 
   /* ---- split (pigs / markets) ---- */
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-  .split__media { position: relative; border-radius: 20px; overflow: hidden; min-height: 420px; border: 1px solid var(--hairline-dark); }
-  .split__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .pigs-media__grad { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(24,18,16,0.6) 100%); }
-  .pigs-media__pill { position: absolute; left: 22px; bottom: 22px; background: var(--amber); color: var(--charcoal); font-family: var(--font-display); font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 999px; }
-  .prose-dark { font-size: 16px; line-height: 1.66; color: var(--muted-1); margin-top: 18px; }
-  .prose-dark strong { color: var(--cream); font-weight: 600; }
-  .prose-cream { font-size: 16px; line-height: 1.66; color: var(--ink-2); margin-top: 22px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .split__media {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 420px;
+    border: 1px solid var(--hairline-dark);
+  }
+  .split__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pigs-media__grad {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(24, 18, 16, 0.6) 100%);
+  }
+  .pigs-media__pill {
+    position: absolute;
+    left: 22px;
+    bottom: 22px;
+    background: var(--amber);
+    color: var(--charcoal);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 999px;
+  }
+  .prose-dark {
+    font-size: 16px;
+    line-height: 1.66;
+    color: var(--muted-1);
+    margin-top: 18px;
+  }
+  .prose-dark strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+  .prose-cream {
+    font-size: 16px;
+    line-height: 1.66;
+    color: var(--ink-2);
+    margin-top: 22px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
 
   /* ---- markets ---- */
-  .market-box { background: var(--card-cream); border: 1px solid var(--hairline-cream); border-left: 4px solid var(--terracotta); border-radius: 12px; padding: 22px 24px; margin-top: 26px; }
-  .market-box__title { font-family: var(--font-display); font-weight: 700; font-size: 19px; margin-bottom: 8px; }
-  .market-box__text { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
-  .market-box__warn { font-size: 13px; color: #8a6a2e; margin-top: 8px; font-weight: 600; }
-  .collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 440px; }
-  .collage__tall { grid-row: span 2; border-radius: 16px; overflow: hidden; background: var(--img-placeholder); }
-  .collage__cell { border-radius: 16px; overflow: hidden; background: var(--img-placeholder); }
-  .collage :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .market-box {
+    background: var(--card-cream);
+    border: 1px solid var(--hairline-cream);
+    border-left: 4px solid var(--terracotta);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-top: 26px;
+  }
+  .market-box__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .market-box__text {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .market-box__warn {
+    font-size: 13px;
+    color: #8a6a2e;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+  .collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    min-height: 440px;
+  }
+  .collage__tall {
+    grid-row: span 2;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--img-placeholder);
+  }
+  .collage__cell {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--img-placeholder);
+  }
+  .collage :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
   /* ---- testimonials ---- */
-  .tm-head { text-align: center; }
-  .tm-head .section-h2 { margin-left: auto; margin-right: auto; }
-  .tm-card { background: rgba(242,231,213,0.06); border: 1px solid rgba(242,231,213,0.12); border-radius: 16px; padding: 28px 26px; display: flex; flex-direction: column; gap: 16px; }
-  .tm-card__mark { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 0.4; color: var(--amber); height: 22px; }
-  .tm-card__text { font-size: 15.5px; line-height: 1.6; color: #ebdac2; flex: 1; }
-  .tm-card__name { font-family: var(--font-mono); font-size: 13px; color: var(--amber); letter-spacing: 0.02em; }
+  .tm-head {
+    text-align: center;
+  }
+  .tm-head .section-h2 {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .tm-card {
+    background: rgba(242, 231, 213, 0.06);
+    border: 1px solid rgba(242, 231, 213, 0.12);
+    border-radius: 16px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .tm-card__mark {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 0.4;
+    color: var(--amber);
+    height: 22px;
+  }
+  .tm-card__text {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #ebdac2;
+    flex: 1;
+  }
+  .tm-card__name {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.02em;
+  }
 
   /* ---- quote cta ---- */
-  .quote-cta { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .quote-cta__h2 { font-size: clamp(38px, 5.4vw, 64px); line-height: 0.96; }
-  .quote-cta__lead { font-size: 17px; line-height: 1.6; margin: 22px 0 0; max-width: 40ch; color: #2a140c; }
-  .quote-cta__contact { margin-top: 28px; display: flex; flex-direction: column; gap: 8px; }
-  .quote-cta__email { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--charcoal); text-decoration: none; }
-  .quote-cta__place { font-family: var(--font-mono); font-size: 13px; color: #3a1c12; }
+  .quote-cta {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .quote-cta__h2 {
+    font-size: clamp(38px, 5.4vw, 64px);
+    line-height: 0.96;
+  }
+  .quote-cta__lead {
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 22px 0 0;
+    max-width: 40ch;
+    color: #2a140c;
+  }
+  .quote-cta__contact {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quote-cta__email {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 24px;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .quote-cta__place {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #3a1c12;
+  }
 
   /* ---- responsive ---- */
   @media (max-width: 980px) {
-    .ritual__grid { grid-template-columns: 1fr; gap: 40px; }
-    .menu-cols { grid-template-columns: 1fr; }
-    .quote-cta { grid-template-columns: 1fr; gap: 36px; }
+    .ritual__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .menu-cols {
+      grid-template-columns: 1fr;
+    }
+    .quote-cta {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
   }
   @media (max-width: 860px) {
-    .split { grid-template-columns: 1fr; gap: 36px; }
-    .feasts-head { align-items: flex-start; }
+    .split {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .feasts-head {
+      align-items: flex-start;
+    }
   }
   @media (max-width: 760px) {
-    .section { padding: 72px var(--pad-x); }
-    .hero__inner { padding-top: 72px; padding-bottom: 80px; }
+    .section {
+      padding: 72px var(--pad-x);
+    }
+    .hero__inner {
+      padding-top: 72px;
+      padding-bottom: 80px;
+    }
   }
   @media (max-width: 560px) {
-    .menu-salads { grid-template-columns: 1fr; }
-    .collage { grid-template-columns: 1fr 1fr; }
+    .menu-salads {
+      grid-template-columns: 1fr;
+    }
+    .collage {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

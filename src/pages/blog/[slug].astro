@@ -13,7 +13,9 @@ export function getStaticPaths() {
 const { slug } = Astro.props as { slug: string };
 const post = POSTS[slug];
 const points = post.points.map((pt, i) => ({ n: String(i + 1).padStart(2, '0'), ...pt }));
-const others = POST_ORDER.filter((s) => s !== slug).slice(0, 3).map((s) => POSTS[s]);
+const others = POST_ORDER.filter((s) => s !== slug)
+  .slice(0, 3)
+  .map((s) => POSTS[s]);
 
 // BlogPosting schema — helps AI engines + search attribute and cite the article.
 const heroImg = await getImage({ src: img(post.thumb), width: 1200, format: 'jpg' });
@@ -43,7 +45,14 @@ const articleSchema = {
     <!-- HERO -->
     <section class="banner post-hero">
       <div class="banner__bg" aria-hidden="true">
-        <Img name={post.thumb} alt={post.title} class="banner__img" style="opacity:0.30;" loading="eager" fetchpriority="high" />
+        <Img
+          name={post.thumb}
+          alt={post.title}
+          class="banner__img"
+          style="opacity:0.30;"
+          loading="eager"
+          fetchpriority="high"
+        />
         <div class="post-hero__grad"></div>
       </div>
       <div class="post-hero__inner">
@@ -63,19 +72,21 @@ const articleSchema = {
 
         {post.intro.map((p) => <p class="post-para">{p}</p>)}
 
-        {points.length > 0 && (
-          <div class="points">
-            {points.map((pt) => (
-              <div class="point">
-                <span class="point__n">{pt.n}</span>
-                <div>
-                  <h3 class="point__h">{pt.h}</h3>
-                  <p class="point__text">{pt.text}</p>
+        {
+          points.length > 0 && (
+            <div class="points">
+              {points.map((pt) => (
+                <div class="point">
+                  <span class="point__n">{pt.n}</span>
+                  <div>
+                    <h3 class="point__h">{pt.h}</h3>
+                    <p class="point__text">{pt.text}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
+              ))}
+            </div>
+          )
+        }
 
         {post.outro.map((p) => <p class="post-para">{p}</p>)}
 
@@ -94,17 +105,28 @@ const articleSchema = {
   <section class="section bg-cream" style="padding:72px var(--pad-x);">
     <div class="container">
       <div class="eyebrow eyebrow--cream">Keep reading</div>
-      <h2 class="display section-h2" style="font-size:clamp(28px,3.6vw,44px);margin:12px 0 32px;">More from the Baron.</h2>
+      <h2 class="display section-h2" style="font-size:clamp(28px,3.6vw,44px);margin:12px 0 32px;">
+        More from the Baron.
+      </h2>
       <div class="grid cols-3" style="--gap:18px;">
-        {others.map((o) => (
-          <a href={link(`/blog/${o.slug}`)} class="related card--cream lift">
-            <div class="related__img"><Img name={o.thumb} alt={o.title} widths={[300, 500]} sizes="(max-width:980px) 50vw, 380px" /></div>
-            <div class="related__body">
-              <div class="related__cat">{o.cat}</div>
-              <h3 class="related__title">{o.title}</h3>
-            </div>
-          </a>
-        ))}
+        {
+          others.map((o) => (
+            <a href={link(`/blog/${o.slug}`)} class="related card--cream lift">
+              <div class="related__img">
+                <Img
+                  name={o.thumb}
+                  alt={o.title}
+                  widths={[300, 500]}
+                  sizes="(max-width:980px) 50vw, 380px"
+                />
+              </div>
+              <div class="related__body">
+                <div class="related__cat">{o.cat}</div>
+                <h3 class="related__title">{o.title}</h3>
+              </div>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -112,40 +134,177 @@ const articleSchema = {
   <!-- CTA -->
   <section class="bg-terracotta" style="padding:72px var(--pad-x);">
     <div class="container cta-band">
-      <h2 class="display" style="font-size:clamp(28px,3.8vw,46px);letter-spacing:-0.03em;line-height:0.98;max-width:18ch;">Reading about feasts is hungry work.</h2>
+      <h2
+        class="display"
+        style="font-size:clamp(28px,3.8vw,46px);letter-spacing:-0.03em;line-height:0.98;max-width:18ch;"
+      >
+        Reading about feasts is hungry work.
+      </h2>
       <a href={link('/contact')} class="btn btn--dark" style="flex:none;">Get a quote →</a>
     </div>
   </section>
 </Base>
 
 <style>
-  .post-hero { border-bottom: 1px solid rgba(242,231,213,0.08); }
-  .post-hero__grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,18,16,0.66) 0%, rgba(24,18,16,0.95) 100%); }
-  .post-hero__inner { position: relative; max-width: 820px; margin: 0 auto; padding: 28px var(--pad-x) 52px; }
-  .post-hero__h1 { font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-size: clamp(32px, 5vw, 60px); margin-top: 16px; }
-  .cat-pill { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--charcoal); background: var(--amber); padding: 5px 11px; border-radius: 999px; }
-  .post-date { font-family: var(--font-mono); font-size: 12px; color: var(--muted-3); }
-  .post-meta { display: flex; align-items: center; gap: 12px; }
+  .post-hero {
+    border-bottom: 1px solid rgba(242, 231, 213, 0.08);
+  }
+  .post-hero__grad {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(24, 18, 16, 0.66) 0%, rgba(24, 18, 16, 0.95) 100%);
+  }
+  .post-hero__inner {
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 28px var(--pad-x) 52px;
+  }
+  .post-hero__h1 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-size: clamp(32px, 5vw, 60px);
+    margin-top: 16px;
+  }
+  .cat-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: var(--amber);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .post-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-3);
+  }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
-  .post-body { max-width: 720px; margin: 0 auto; }
-  .post-lede { font-size: clamp(19px, 2vw, 23px); line-height: 1.5; color: var(--cream); font-weight: 500; }
-  .post-para { font-size: 17px; line-height: 1.72; color: var(--muted-1); margin-top: 22px; }
+  .post-body {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .post-lede {
+    font-size: clamp(19px, 2vw, 23px);
+    line-height: 1.5;
+    color: var(--cream);
+    font-weight: 500;
+  }
+  .post-para {
+    font-size: 17px;
+    line-height: 1.72;
+    color: var(--muted-1);
+    margin-top: 22px;
+  }
 
-  .points { margin-top: 38px; display: flex; flex-direction: column; gap: 20px; }
-  .point { display: flex; gap: 20px; align-items: flex-start; }
-  .point__n { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--terracotta); line-height: 1.1; min-width: 38px; border-right: 2px solid rgba(203,90,46,0.4); padding-right: 14px; }
-  .point__h { font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.015em; color: var(--cream); margin-bottom: 6px; }
-  .point__text { font-size: 16px; line-height: 1.65; color: var(--footer-link); }
+  .points {
+    margin-top: 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .point {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .point__n {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--terracotta);
+    line-height: 1.1;
+    min-width: 38px;
+    border-right: 2px solid rgba(203, 90, 46, 0.4);
+    padding-right: 14px;
+  }
+  .point__h {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: -0.015em;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .point__text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--footer-link);
+  }
 
-  .byline { display: flex; align-items: center; gap: 14px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--hairline-dark); }
-  .byline__avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--terracotta); color: var(--charcoal); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 19px; }
-  .byline__name { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--cream); }
-  .byline__role { font-family: var(--font-mono); font-size: 12px; color: var(--muted-3); }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline-dark);
+  }
+  .byline__avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: var(--charcoal);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 19px;
+  }
+  .byline__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--cream);
+  }
+  .byline__role {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-3);
+  }
 
-  .related { overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 16px; }
-  .related__img { height: 150px; overflow: hidden; }
-  .related__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .related__body { padding: 20px 22px 24px; }
-  .related__cat { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); }
-  .related__title { font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: -0.015em; line-height: 1.12; margin-top: 8px; }
+  .related {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 16px;
+  }
+  .related__img {
+    height: 150px;
+    overflow: hidden;
+  }
+  .related__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .related__body {
+    padding: 20px 22px 24px;
+  }
+  .related__cat {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+  .related__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    margin-top: 8px;
+  }
 </style>

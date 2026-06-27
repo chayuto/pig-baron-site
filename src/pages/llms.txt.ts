@@ -15,9 +15,10 @@ export const GET: APIRoute = ({ site }) => {
 
   const feastLines = FEAST_ORDER.map((slug) => {
     const f = FEASTS[slug];
-    const price = f.prices && f.prices.length
-      ? f.prices.map((p) => `${p.guests} ${p.price}`).join(', ')
-      : 'priced to your event';
+    const price =
+      f.prices && f.prices.length
+        ? f.prices.map((p) => `${p.guests} ${p.price}`).join(', ')
+        : 'priced to your event';
     return `- ${f.name} (${f.tag}): ${price} — ${u(`feasts/${slug}/`)}`;
   });
 

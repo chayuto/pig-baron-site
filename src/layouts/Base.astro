@@ -28,7 +28,13 @@ const {
 
 // Absolute URLs for canonical + social (Astro.site comes from astro.config).
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImg = await getImage({ src: img(ogImageName), width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+const ogImg = await getImage({
+  src: img(ogImageName),
+  width: 1200,
+  height: 630,
+  format: 'jpg',
+  fit: 'cover',
+});
 const ogImageUrl = new URL(ogImg.src, Astro.site).href;
 
 // Sitewide structured data — a small entity graph generative engines and rich
@@ -39,7 +45,12 @@ const bizId = `${siteOrigin}/#business`;
 
 const service = (name: string, desc: string) => ({
   '@type': 'Offer',
-  itemOffered: { '@type': 'Service', name, description: desc, areaServed: { '@type': 'City', name: 'Sydney' } },
+  itemOffered: {
+    '@type': 'Service',
+    name,
+    description: desc,
+    areaServed: { '@type': 'City', name: 'Sydney' },
+  },
 });
 
 const localBusiness = {
@@ -75,9 +86,18 @@ const localBusiness = {
     'Kirribilli Markets',
   ],
   makesOffer: [
-    service('Spit roast catering', 'Free-range whole pig and lamb cooked on-site and carved at your table.'),
-    service('DIY spit hire', 'Hire a spit with a whole pig or lamb, delivered, set up and started for you.'),
-    service('Market & event catering', 'Slow-roasted rolls and brekky rolls for markets, festivals and functions.'),
+    service(
+      'Spit roast catering',
+      'Free-range whole pig and lamb cooked on-site and carved at your table.',
+    ),
+    service(
+      'DIY spit hire',
+      'Hire a spit with a whole pig or lamb, delivered, set up and started for you.',
+    ),
+    service(
+      'Market & event catering',
+      'Slow-roasted rolls and brekky rolls for markets, festivals and functions.',
+    ),
     service('Wedding catering', 'Banquet buffet, market-style or table service for weddings.'),
   ],
   sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.twitter],

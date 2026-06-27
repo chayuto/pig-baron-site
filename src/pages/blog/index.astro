@@ -17,7 +17,9 @@ import { link } from '../../lib/url';
     <div class="container">
       <div class="eyebrow">From the Baron</div>
       <h1 class="display banner__h1" style="line-height:0.96;">The blog.</h1>
-      <p class="banner__lead" style="max-width:56ch;margin-top:20px;">Catering know-how, hosting tips and the odd tale from the spit. Pull up a chair.</p>
+      <p class="banner__lead" style="max-width:56ch;margin-top:20px;">
+        Catering know-how, hosting tips and the odd tale from the spit. Pull up a chair.
+      </p>
     </div>
   </section>
 
@@ -26,7 +28,12 @@ import { link } from '../../lib/url';
     <div class="container">
       <a href={link(`/blog/${BLOG_FEATURED.slug}`)} class="feature">
         <div class="feature__media">
-          <Img name={BLOG_FEATURED.thumb} alt={BLOG_FEATURED.title} widths={[500, 900]} sizes="(max-width:880px) 100vw, 600px" />
+          <Img
+            name={BLOG_FEATURED.thumb}
+            alt={BLOG_FEATURED.title}
+            widths={[500, 900]}
+            sizes="(max-width:880px) 100vw, 600px"
+          />
         </div>
         <div class="feature__body">
           <div class="post-meta">
@@ -45,22 +52,24 @@ import { link } from '../../lib/url';
   <section class="bg-charcoal" style="padding:28px var(--pad-x) 76px;">
     <div class="container">
       <div class="grid cols-2" style="--gap:20px;">
-        {BLOG_CARDS.map((p) => (
-          <a href={link(`/blog/${p.slug}`)} class="post-card lift">
-            <div class="post-card__thumb">
-              <Img name={p.thumb} alt={p.title} widths={[200, 320]} sizes="132px" />
-            </div>
-            <div class="post-card__body">
-              <div class="post-meta">
-                <span class="post-meta__cat">{p.cat}</span>
-                <span class="post-meta__date">{p.date}</span>
+        {
+          BLOG_CARDS.map((p) => (
+            <a href={link(`/blog/${p.slug}`)} class="post-card lift">
+              <div class="post-card__thumb">
+                <Img name={p.thumb} alt={p.title} widths={[200, 320]} sizes="132px" />
               </div>
-              <h3 class="post-card__title">{p.title}</h3>
-              <p class="post-card__teaser">{p.teaser}</p>
-              <span class="read-link read-link--sm">Read →</span>
-            </div>
-          </a>
-        ))}
+              <div class="post-card__body">
+                <div class="post-meta">
+                  <span class="post-meta__cat">{p.cat}</span>
+                  <span class="post-meta__date">{p.date}</span>
+                </div>
+                <h3 class="post-card__title">{p.title}</h3>
+                <p class="post-card__teaser">{p.teaser}</p>
+                <span class="read-link read-link--sm">Read →</span>
+              </div>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -69,8 +78,12 @@ import { link } from '../../lib/url';
   <section class="bg-terracotta" style="padding:72px var(--pad-x);">
     <div class="container cta-band">
       <div>
-        <h2 class="display cta-band__h2" style="font-size:clamp(28px,3.6vw,44px);max-width:20ch;">Planning a do? Let's talk it through.</h2>
-        <p style="font-size:15.5px;color:#2a140c;margin-top:12px;max-width:46ch;">Tips are handy — but a quick chat is better. Tell us about your event.</p>
+        <h2 class="display cta-band__h2" style="font-size:clamp(28px,3.6vw,44px);max-width:20ch;">
+          Planning a do? Let's talk it through.
+        </h2>
+        <p style="font-size:15.5px;color:#2a140c;margin-top:12px;max-width:46ch;">
+          Tips are handy — but a quick chat is better. Tell us about your event.
+        </p>
       </div>
       <a href={link('/contact')} class="btn btn--dark" style="flex:none;">Get a quote →</a>
     </div>
@@ -78,34 +91,150 @@ import { link } from '../../lib/url';
 </Base>
 
 <style>
-  .feature { display: grid; grid-template-columns: 1.2fr 1fr; border-radius: 20px; overflow: hidden; border: 1px solid var(--hairline-dark); background: var(--card-dark); text-decoration: none; color: inherit; }
-  .feature__media { position: relative; min-height: 340px; background: #2c211b; }
-  .feature__media :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .feature__body { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
-  .feature__title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; font-size: clamp(26px, 3vw, 40px); margin: 16px 0 12px; }
-  .feature__teaser { font-size: 16px; line-height: 1.6; color: var(--footer-link); }
+  .feature {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--hairline-dark);
+    background: var(--card-dark);
+    text-decoration: none;
+    color: inherit;
+  }
+  .feature__media {
+    position: relative;
+    min-height: 340px;
+    background: #2c211b;
+  }
+  .feature__media :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .feature__body {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .feature__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    font-size: clamp(26px, 3vw, 40px);
+    margin: 16px 0 12px;
+  }
+  .feature__teaser {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--footer-link);
+  }
 
-  .post-meta { display: flex; align-items: center; gap: 12px; }
-  .cat-pill { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--charcoal); background: var(--amber); padding: 5px 11px; border-radius: 999px; }
-  .post-date { font-family: var(--font-mono); font-size: 12px; color: var(--muted-3); }
-  .read-link { margin-top: 22px; color: var(--terracotta); font-weight: 700; font-size: 14px; font-family: var(--font-mono); }
-  .read-link--sm { margin-top: 12px; font-size: 13px; }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cat-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: var(--amber);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .post-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-3);
+  }
+  .read-link {
+    margin-top: 22px;
+    color: var(--terracotta);
+    font-weight: 700;
+    font-size: 14px;
+    font-family: var(--font-mono);
+  }
+  .read-link--sm {
+    margin-top: 12px;
+    font-size: 13px;
+  }
 
-  .post-card { display: flex; gap: 22px; background: var(--card-dark); border: 1px solid var(--hairline-dark); border-radius: 18px; overflow: hidden; padding: 18px; text-decoration: none; color: inherit; }
-  .post-card__thumb { width: 132px; flex: none; border-radius: 12px; overflow: hidden; background: #2c211b; }
-  .post-card__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; min-height: 132px; }
-  .post-card__body { display: flex; flex-direction: column; }
-  .post-meta__cat { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
-  .post-meta__date { font-family: var(--font-mono); font-size: 11px; color: #8a7c68; }
-  .post-card__title { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.015em; line-height: 1.1; margin: 8px 0; }
-  .post-card__teaser { font-size: 14px; line-height: 1.55; color: var(--muted-2); flex: 1; }
+  .post-card {
+    display: flex;
+    gap: 22px;
+    background: var(--card-dark);
+    border: 1px solid var(--hairline-dark);
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 18px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .post-card__thumb {
+    width: 132px;
+    flex: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #2c211b;
+  }
+  .post-card__thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 132px;
+  }
+  .post-card__body {
+    display: flex;
+    flex-direction: column;
+  }
+  .post-meta__cat {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .post-meta__date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #8a7c68;
+  }
+  .post-card__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+  .post-card__teaser {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted-2);
+    flex: 1;
+  }
 
   @media (max-width: 880px) {
-    .feature { grid-template-columns: 1fr; }
-    .feature__media { min-height: 240px; }
+    .feature {
+      grid-template-columns: 1fr;
+    }
+    .feature__media {
+      min-height: 240px;
+    }
   }
   @media (max-width: 520px) {
-    .post-card { flex-direction: column; }
-    .post-card__thumb { width: 100%; height: 180px; }
+    .post-card {
+      flex-direction: column;
+    }
+    .post-card__thumb {
+      width: 100%;
+      height: 180px;
+    }
   }
 </style>

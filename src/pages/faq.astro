@@ -29,7 +29,12 @@ const faqSchema = {
     <div class="faq-wrap">
       <div class="eyebrow">Good to know</div>
       <h1 class="display banner__h1" style="line-height:0.96;">Questions, answered.</h1>
-      <p class="banner__lead" style="max-width:56ch;">Everything from guest numbers to deposits and what we need on the day. Still stuck? <a href={link('/contact')} class="inline-link">Just ask us</a>.</p>
+      <p class="banner__lead" style="max-width:56ch;">
+        Everything from guest numbers to deposits and what we need on the day. Still stuck? <a
+          href={link('/contact')}
+          class="inline-link">Just ask us</a
+        >.
+      </p>
       <div style="margin-top:46px;">
         <FaqAccordion />
       </div>
@@ -39,8 +44,12 @@ const faqSchema = {
   <!-- CTA -->
   <section class="bg-deepred cta-center" style="padding:80px var(--pad-x);">
     <div class="faq-wrap">
-      <h2 class="display" style="font-size:clamp(30px,4.4vw,50px);line-height:1;">Didn't find your answer?</h2>
-      <p style="font-size:16.5px;line-height:1.6;color:#e8d6bd;max-width:50ch;margin:18px auto 0;">Tell us about your event — date, suburb, rough guest numbers — and we'll take it from there.</p>
+      <h2 class="display" style="font-size:clamp(30px,4.4vw,50px);line-height:1;">
+        Didn't find your answer?
+      </h2>
+      <p style="font-size:16.5px;line-height:1.6;color:#e8d6bd;max-width:50ch;margin:18px auto 0;">
+        Tell us about your event — date, suburb, rough guest numbers — and we'll take it from there.
+      </p>
       <div class="cta-actions" style="margin-top:30px;">
         <a href={link('/contact')} class="btn btn--primary">Get a quote →</a>
         <a href={link('/menu')} class="btn btn--ghost">Browse the menu</a>
@@ -50,6 +59,12 @@ const faqSchema = {
 </Base>
 
 <style>
-  .faq-wrap { max-width: 1000px; margin: 0 auto; }
-  .inline-link { color: var(--amber); text-decoration: underline; }
+  .faq-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .inline-link {
+    color: var(--amber);
+    text-decoration: underline;
+  }
 </style>

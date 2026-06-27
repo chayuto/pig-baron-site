@@ -18,8 +18,15 @@ const reviews = TESTIMONIALS.map((r) => ({ ...r, initial: r.name.trim()[0] }));
     <div class="tm-glow" aria-hidden="true"></div>
     <div class="container" style="position:relative;">
       <div class="eyebrow">What our clients say</div>
-      <h1 class="display display--hero banner__h1" style="max-width:15ch;font-size:clamp(44px,7vw,96px);">They raved about the <span style="color:var(--amber);font-style:italic;">crackling.</span></h1>
-      <p class="banner__lead" style="max-width:54ch;color:#ebdac2;">Faultless, abundant, delicious — a buffet extravaganza. We'll let our guests do the talking.</p>
+      <h1
+        class="display display--hero banner__h1"
+        style="max-width:15ch;font-size:clamp(44px,7vw,96px);"
+      >
+        They raved about the <span style="color:var(--amber);font-style:italic;">crackling.</span>
+      </h1>
+      <p class="banner__lead" style="max-width:54ch;color:#ebdac2;">
+        Faultless, abundant, delicious — a buffet extravaganza. We'll let our guests do the talking.
+      </p>
     </div>
   </section>
 
@@ -27,16 +34,20 @@ const reviews = TESTIMONIALS.map((r) => ({ ...r, initial: r.name.trim()[0] }));
   <section class="bg-charcoal" style="padding:72px var(--pad-x);">
     <div class="container">
       <div class="reviews">
-        {reviews.map((q) => (
-          <div class="review">
-            <div class="review__mark" aria-hidden="true">&ldquo;</div>
-            <p class="review__text">{q.text}</p>
-            <div class="review__person">
-              <span class="review__chip">{q.initial}</span>
-              <span class="review__name">{q.name}</span>
+        {
+          reviews.map((q) => (
+            <div class="review">
+              <div class="review__mark" aria-hidden="true">
+                &ldquo;
+              </div>
+              <p class="review__text">{q.text}</p>
+              <div class="review__person">
+                <span class="review__chip">{q.initial}</span>
+                <span class="review__name">{q.name}</span>
+              </div>
             </div>
-          </div>
-        ))}
+          ))
+        }
       </div>
     </div>
   </section>
@@ -44,7 +55,9 @@ const reviews = TESTIMONIALS.map((r) => ({ ...r, initial: r.name.trim()[0] }));
   <!-- CTA -->
   <section class="bg-terracotta" style="padding:72px var(--pad-x);">
     <div class="container cta-band">
-      <h2 class="display cta-band__h2" style="max-width:18ch;">Your guests could be next to rave.</h2>
+      <h2 class="display cta-band__h2" style="max-width:18ch;">
+        Your guests could be next to rave.
+      </h2>
       <div class="cta-actions">
         <a href={link('/contact')} class="btn btn--dark">Get a quote →</a>
         <a href={link('/feasts')} class="btn btn--ghost-cream">Browse the feasts</a>
@@ -54,20 +67,80 @@ const reviews = TESTIMONIALS.map((r) => ({ ...r, initial: r.name.trim()[0] }));
 </Base>
 
 <style>
-  .tm-glow { position: absolute; top: -140px; right: -120px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(226,163,60,0.2), transparent 70%); }
+  .tm-glow {
+    position: absolute;
+    top: -140px;
+    right: -120px;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(226, 163, 60, 0.2), transparent 70%);
+  }
 
-  .reviews { column-count: 3; column-gap: 20px; }
-  .review { break-inside: avoid; margin-bottom: 20px; display: inline-block; width: 100%; background: var(--card-dark); border: 1px solid var(--hairline-dark); border-radius: 18px; padding: 28px 26px; }
-  .review__mark { font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 0.5; color: var(--terracotta); height: 26px; }
-  .review__text { font-size: 16px; line-height: 1.62; color: #ebdac2; margin-top: 10px; }
-  .review__person { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--hairline-dark); }
-  .review__chip { width: 36px; height: 36px; border-radius: 50%; background: var(--terracotta); color: var(--charcoal); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 16px; flex: none; }
-  .review__name { font-family: var(--font-mono); font-size: 13px; color: var(--amber); letter-spacing: 0.02em; }
+  .reviews {
+    column-count: 3;
+    column-gap: 20px;
+  }
+  .review {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    display: inline-block;
+    width: 100%;
+    background: var(--card-dark);
+    border: 1px solid var(--hairline-dark);
+    border-radius: 18px;
+    padding: 28px 26px;
+  }
+  .review__mark {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 44px;
+    line-height: 0.5;
+    color: var(--terracotta);
+    height: 26px;
+  }
+  .review__text {
+    font-size: 16px;
+    line-height: 1.62;
+    color: #ebdac2;
+    margin-top: 10px;
+  }
+  .review__person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline-dark);
+  }
+  .review__chip {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: var(--charcoal);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 16px;
+    flex: none;
+  }
+  .review__name {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.02em;
+  }
 
   @media (max-width: 1024px) {
-    .reviews { column-count: 2; }
+    .reviews {
+      column-count: 2;
+    }
   }
   @media (max-width: 640px) {
-    .reviews { column-count: 1; }
+    .reviews {
+      column-count: 1;
+    }
   }
 </style>

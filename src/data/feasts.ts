@@ -39,10 +39,19 @@ export const FEASTS: Record<string, Feast> = {
     includesHeading: "An emperor's spread.",
     universal: true,
     includes: [
-      { name: 'Whole pig on the spit', desc: 'Stuffed with garlic, rosemary & fennel; sea-salt crackling.' },
+      {
+        name: 'Whole pig on the spit',
+        desc: 'Stuffed with garlic, rosemary & fennel; sea-salt crackling.',
+      },
       { name: 'Rustic potato', desc: 'Roasted with rosemary and garlic.' },
-      { name: 'Caprese salad', desc: 'Diced tomato, mozzarella and fresh basil, extra virgin olive oil.' },
-      { name: 'Penne pomodoro salad', desc: 'Oven-dried tomato, basil and cracked pepper, through ricotta.' },
+      {
+        name: 'Caprese salad',
+        desc: 'Diced tomato, mozzarella and fresh basil, extra virgin olive oil.',
+      },
+      {
+        name: 'Penne pomodoro salad',
+        desc: 'Oven-dried tomato, basil and cracked pepper, through ricotta.',
+      },
       { name: 'Grissini wrapped in Parma ham', desc: '' },
       { name: 'Focaccia', desc: '' },
     ],
@@ -91,8 +100,14 @@ export const FEASTS: Record<string, Feast> = {
     includesHeading: 'Three roasts, one spit.',
     universal: true,
     includes: [
-      { name: 'Beef, lamb & pork on the spit', desc: 'The full Sunday-roast trio, carved on-site.' },
-      { name: 'Classic coleslaw', desc: 'Shredded red and green cabbage, grated carrot, mayonnaise.' },
+      {
+        name: 'Beef, lamb & pork on the spit',
+        desc: 'The full Sunday-roast trio, carved on-site.',
+      },
+      {
+        name: 'Classic coleslaw',
+        desc: 'Shredded red and green cabbage, grated carrot, mayonnaise.',
+      },
       { name: 'Caesar salad', desc: 'Crispy bacon, parmesan, egg and croutons through cos.' },
       { name: 'Gravy, apple sauce & mint jelly', desc: 'One for each roast.' },
       { name: 'Bread rolls & butter', desc: '' },
@@ -167,12 +182,18 @@ export const FEASTS: Record<string, Feast> = {
         name: 'Tell us your numbers',
         desc: 'We supply the right size animal — a 15kg pig feeds ~25, 20kg ~35, 25kg ~45; an 18–20kg lamb feeds ~35.',
       },
-      { name: 'We prepare & deliver', desc: 'Preparation of the animal, delivery and set-up are all included.' },
+      {
+        name: 'We prepare & deliver',
+        desc: 'Preparation of the animal, delivery and set-up are all included.',
+      },
       {
         name: 'We start the cook',
         desc: 'We bring the spit up to temperature and get it turning before we leave you to it.',
       },
-      { name: 'Pick-up the next day', desc: 'We collect the spit the following day — no clean-up stress.' },
+      {
+        name: 'Pick-up the next day',
+        desc: 'We collect the spit the following day — no clean-up stress.',
+      },
       {
         name: 'Gas, not charcoal',
         desc: 'Fully enclosed stainless-steel gas spits: easy to use and clean, usable in any weather — even during a total fire ban. Roasting trays catch the juices; carve into them for full flavour.',
@@ -196,9 +217,18 @@ export const FEASTS: Record<string, Feast> = {
     includesHeading: 'Your menu, your way.',
     universal: true,
     includes: [
-      { name: 'Start with the spit', desc: 'A whole pig, whole lamb, brisket or rolled pork to anchor the table.' },
-      { name: 'Add signature salads', desc: 'Any from our sixteen, made fresh with real ingredients.' },
-      { name: 'Choose your sides', desc: 'Rosemary or lemon potato, focaccia, flat bread and more.' },
+      {
+        name: 'Start with the spit',
+        desc: 'A whole pig, whole lamb, brisket or rolled pork to anchor the table.',
+      },
+      {
+        name: 'Add signature salads',
+        desc: 'Any from our sixteen, made fresh with real ingredients.',
+      },
+      {
+        name: 'Choose your sides',
+        desc: 'Rosemary or lemon potato, focaccia, flat bread and more.',
+      },
       {
         name: 'Finish with canapés & sauces',
         desc: 'Tartlets, arancini and our homemade chutneys and relishes.',

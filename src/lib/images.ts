@@ -12,10 +12,9 @@
  */
 import type { ImageMetadata } from 'astro';
 
-const files = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/images/**/*.{jpg,jpeg,png}',
-  { eager: true },
-);
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/images/**/*.{jpg,jpeg,png}', {
+  eager: true,
+});
 
 const map: Record<string, ImageMetadata> = {};
 for (const path in files) {

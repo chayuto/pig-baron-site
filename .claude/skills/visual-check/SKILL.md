@@ -20,8 +20,8 @@ description: >-
 # Visual check — pig-baron-site
 
 This project is a static Astro marketing site (warm, smoky, editorial; charcoal /
-cream / terracotta). A green `astro build` proves the templates *compile* — it
-does **not** prove they *look right*. Layout regressions (a collapsed grid, an
+cream / terracotta). A green `astro build` proves the templates _compile_ — it
+does **not** prove they _look right_. Layout regressions (a collapsed grid, an
 overflowing section, a hero image that 404s, a client-side JS error that breaks
 the lightbox) all pass the build and only show up in a real browser. This skill
 is how you look, headlessly, so you can verify fidelity without asking the user
@@ -49,17 +49,21 @@ projects, so the install is usually instant.)
 ## Workflow
 
 1. **Start a server** (build output is the source of truth for a final check):
+
    ```bash
    npm run build && npm run preview     # serves dist/ at http://localhost:4321
    # — or, mid-development —
    npm run dev                          # http://localhost:4321
    ```
+
    Start it in the background and wait for the "ready"/Local line before capturing.
 
 2. **Capture + validate** with the bundled script:
+
    ```bash
    node .claude/skills/visual-check/scripts/visual-check.mjs
    ```
+
    It screenshots every route (see `scripts/routes.json`) at desktop (1280) and
    mobile (390), collects console/page errors, writes PNGs + `report.json` to
    `/tmp/pb-visual/`, prints a per-capture summary, and exits non-zero if any
@@ -74,9 +78,11 @@ projects, so the install is usually instant.)
 3. **Test the interactions** — screenshots only prove pages render; this proves
    the JS works (it catches bugs a static build and a screenshot both miss, like
    a form that sets `hidden` but stays visible under a CSS `display` rule):
+
    ```bash
    node .claude/skills/visual-check/scripts/interaction-check.mjs
    ```
+
    It exercises the FAQ accordion, gallery lightbox, the quote form's
    submit→success swap, and the mobile nav toggle, asserting on real DOM/computed
    state. Run it whenever a change touched a component's behaviour.
@@ -93,17 +99,19 @@ projects, so the install is usually instant.)
 ## What to validate
 
 **Hard fails (the script flags these):**
+
 - Any route not returning `200`.
 - Any browser console error or uncaught page error (a real JS bug — e.g. the
   gallery/lightbox or form script throwing). `report.json` has the messages.
 
 **Look for (visual judgement on the PNGs):**
+
 - **Responsive:** at mobile width every multi-column grid collapses to one
   column and nothing overflows horizontally; the header shows the hamburger.
 - **Section rhythm:** backgrounds alternate charcoal → cream → deep-red →
   terracotta down the page; never two deep-red bands adjacent.
 - **Images render** (real food photography, not empty placeholder boxes) and
-  hero/banner images sit *behind* a legible gradient, not washing out the text.
+  hero/banner images sit _behind_ a legible gradient, not washing out the text.
 - **Type + palette:** display headings in Bricolage Grotesque (tight, heavy),
   Space Mono eyebrows, the terracotta/amber accents — not fallback fonts.
 - **No overlap / clipping:** sticky header doesn't cover content; the sticky

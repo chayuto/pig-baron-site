@@ -12,7 +12,6 @@ const items = await Promise.all(
     return { file: g.file, caption: g.caption, full: full.src };
   }),
 );
-const total = items.length;
 ---
 
 <div class="gallery" data-gallery>
@@ -225,8 +224,14 @@ const total = items.length;
     };
 
     cells.forEach((cell, i) => cell.addEventListener('click', () => open(i)));
-    lb.querySelector('[data-lb-prev]')?.addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
-    lb.querySelector('[data-lb-next]')?.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
+    lb.querySelector('[data-lb-prev]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(current - 1);
+    });
+    lb.querySelector('[data-lb-next]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(current + 1);
+    });
     lb.querySelector('[data-lb-close]')?.addEventListener('click', close);
     lb.addEventListener('click', close);
     stage.addEventListener('click', (e) => e.stopPropagation());
