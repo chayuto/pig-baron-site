@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { img } from '../lib/images';
@@ -140,13 +141,7 @@ const structured = [localBusiness, website, ...jsonLd];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
+    {/* Fonts are self-hosted — see src/styles/fonts.css (no off-origin requests). */}
 
     {structured.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>

@@ -9,6 +9,7 @@ It is the modern, responsive rebuild recommended by the SEO engagement in the si
 - **[Astro](https://astro.build)** (static output) — one template per route, two data-driven route sets generated at build time.
 - **No framework runtime** — interactions (quote form, FAQ accordion, gallery lightbox, mobile nav, marquee) are small vanilla-JS islands.
 - **`astro:assets`** — every photo is converted to WebP, sized, and hashed at build.
+- **Self-hosted fonts** — Bricolage Grotesque / Hanken Grotesk / Space Mono as bundled woff2 with `font-display: swap` and `unicode-range` subsets; **no off-origin requests** (faster LCP, works offline / behind a firewall).
 - **`@astrojs/sitemap`** + a generated `robots.txt`.
 
 ## Project structure
@@ -17,8 +18,9 @@ It is the modern, responsive rebuild recommended by the SEO engagement in the si
 src/
   data/         content (site, feasts, posts, menu, testimonials, faqs, gallery)
   assets/images real photography (carousel/ + root) — optimised at build
+  assets/fonts  self-hosted woff2 (Bricolage Grotesque, Hanken Grotesk, Space Mono)
   lib/          link() (base-aware URLs) + images() (WebP map)
-  styles/       global.css — design tokens + shared primitives
+  styles/       global.css (tokens + primitives) + fonts.css (@font-face)
   components/   Header, Footer, QuoteForm, FaqAccordion, GalleryGrid, Marquee, Img
   layouts/      Base.astro — SEO head, fonts, header/footer
   pages/        13 routes (incl. /feasts/[slug] ×7 and /blog/[slug] ×5)
