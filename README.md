@@ -22,7 +22,7 @@ src/
   components/   Header, Footer, QuoteForm, FaqAccordion, GalleryGrid, Marquee, Img
   layouts/      Base.astro — SEO head, fonts, header/footer
   pages/        13 routes (incl. /feasts/[slug] ×7 and /blog/[slug] ×5)
-.github/workflows/deploy.yml   GitHub Pages CI
+.github/workflows/             ci.yml (quality + smoke test) · deploy.yml (Pages)
 docs/           original design handoff (reference only — not shipped)
 ```
 
@@ -30,12 +30,35 @@ docs/           original design handoff (reference only — not shipped)
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321
-npm run build    # static output -> dist/
-npm run preview  # serve the built dist/
+npm run dev          # http://localhost:4321
+npm run build        # static output -> dist/
+npm run preview      # serve the built dist/
+
+npm run check        # astro check — type-check .astro + .ts
+npm run lint         # eslint
+npm run format       # prettier --write (format:check verifies, doesn't write)
 ```
 
 Requires Node 18.20.8+/20.3+/22+ (CI uses Node 20).
+
+## Continuous integration
+
+Two workflows, kept separate so deploys stay fast:
+
+- **`ci.yml`** runs on every pull request and push to `main`:
+  - **quality** — `format:check` → `lint` → `check` (type-check) → `build`. A clean
+    build alone doesn't prove the code lints or type-checks, so all four gate a merge.
+  - **smoke** — builds, serves `dist/`, and drives headless Chromium over every route
+    (visual check) plus the interactions (FAQ, lightbox, quote-form submit, mobile nav).
+    Screenshots upload as a CI artifact. This is the same `visual-check` skill you can
+    run locally (`.claude/skills/visual-check/`).
+- **`deploy.yml`** builds and deploys to GitHub Pages on push to `main` only.
+
+Run the whole quality gate locally before pushing:
+
+```bash
+npm run format:check && npm run lint && npm run check && npm run build
+```
 
 ## Deploy to GitHub Pages
 

@@ -1,0 +1,96 @@
+name: CI
+
+# Quality gate for every change. Deploy lives in its own workflow (deploy.yml)
+# and only fires on main; this runs on PRs and main pushes so problems surface
+# before they ship — a clean build alone never proves the site lints, type-checks,
+# or actually renders.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same ref supersedes an in-flight run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint · format · type-check · build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          # The browser is only needed by the smoke job; skip the ~90MB download here.
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+  smoke:
+    name: Headless visual + interaction smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        run: npm run build
+
+      - name: Serve dist + run smoke tests
+        run: |
+          npm run preview &
+          PREVIEW_PID=$!
+          # Wait for the preview server before driving the browser at it.
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4321/ >/dev/null; then
+              echo "preview server up"; break
+            fi
+            sleep 1
+          done
+          set -e
+          node .claude/skills/visual-check/scripts/visual-check.mjs
+          node .claude/skills/visual-check/scripts/interaction-check.mjs
+          kill "$PREVIEW_PID" 2>/dev/null || true
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-check-screenshots
+          path: /tmp/pb-visual/
+          if-no-files-found: ignore
+          retention-days: 7
