@@ -1,18 +1,20 @@
 ---
 name: visual-check
 description: >-
-  Headless Playwright visual smoke-test and validation for the pig-baron-site
-  Astro project. Use this whenever you need to actually SEE that the site renders
-  correctly rather than just trusting a clean build — screenshot routes, verify
-  responsive layouts at mobile and desktop widths, catch browser console / page
-  errors, confirm every route returns 200 and its images render, and sanity-check
-  the interactions (FAQ accordion, gallery lightbox, quote form, mobile nav).
-  Trigger it on "visual check", "screenshot the site/page", "smoke test",
-  "verify the pages render", "does the build look right", "is it responsive",
-  "did I break the layout", "check it in a browser", or proactively after any
-  change to a page, component, or global.css — even if the user never says
-  "Playwright" or "screenshot". It drives Chromium headless against the local
-  dev/preview server; it never opens a visible browser window.
+  Use this skill to visually verify the pig-baron-site (Astro) in a REAL browser
+  — it drives Chromium headless to screenshot routes, check responsive layouts at
+  mobile and desktop widths, detect horizontal overflow, catch console/page
+  errors, confirm every route returns 200 and images load, and smoke-test the
+  interactions (FAQ accordion, gallery lightbox, quote-form submit→success swap,
+  mobile nav). ALWAYS reach for it — a clean `astro build` does NOT prove the
+  pages look right — whenever the user wants to screenshot, smoke-test, "check it
+  in a browser", verify pages render, or look at the site; whenever they ask if a
+  page is responsive, "looks right", "looks off", or "is squished on mobile";
+  whenever they worry an edit broke the layout or want to "check my work"; and
+  proactively after you touch any page, component, global.css, or styling, and
+  before pushing or deploying — even if they never say "Playwright",
+  "screenshot", or "visual". Prefer it over the generic local-visual-test skill
+  for this repo. It never opens a visible browser window.
 ---
 
 # Visual check — pig-baron-site
