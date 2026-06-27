@@ -70,6 +70,12 @@ img {
 a {
   color: inherit;
 }
+/* The [hidden] attribute must always win — components toggle it in JS to show/
+   hide (e.g. the quote form's success state). Plain `[hidden]{display:none}` has
+   lower specificity than a component's `display:flex`, so force it. */
+[hidden] {
+  display: none !important;
+}
 
 /* ---------- keyframes ---------- */
 @keyframes pbmarquee {
