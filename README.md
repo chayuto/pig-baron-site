@@ -4,6 +4,8 @@ Marketing site for **The Pig Baron**, a Sydney spit-roast catering business (cat
 
 It is the modern, responsive rebuild recommended by the SEO engagement in the sibling `pig-baron-seo` repo: mobile-first, real-text navigation, self-hosted WebP imagery, per-page titles/meta, and LocalBusiness + FAQ structured data.
 
+**Live:** https://chayuto.github.io/pig-baron-site/
+
 ## Stack
 
 - **[Astro](https://astro.build)** (static output) - one template per route, two data-driven route sets generated at build time.
@@ -75,7 +77,7 @@ The included workflow builds and deploys on every push to `main`.
 
 1. Push this repo to GitHub.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions** (one-time).
-3. Push to `main`. The site publishes at your Pages URL.
+3. Push to `main`. The site publishes at your Pages URL - this repo is live at <https://chayuto.github.io/pig-baron-site/>.
 
 **Base path is automatic.** `actions/configure-pages` passes the right `base_path`/`origin` to the build, so the site works whether it's a **project page** (`username.github.io/pig-baron-site/`) or a **user page** (`username.github.io/`). Every internal link and asset goes through `link()` / `astro:assets`, so nothing hardcodes the host.
 
