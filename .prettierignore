@@ -1,0 +1,13 @@
+# build output + generated
+dist/
+.astro/
+node_modules/
+
+# lockfile (npm owns its formatting)
+package-lock.json
+
+# binary assets
+src/assets/
+
+# vendored design handoff — leave as delivered
+docs/
