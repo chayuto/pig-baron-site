@@ -172,7 +172,7 @@ This repo (`pig-baron-site`) is the modern, responsive Astro rebuild that the ac
 
 ## References (sibling engagement — deeper evidence)
 
-This skill distils a full audit of `thepigbaron.com.au`. For the underlying evidence and worked examples, see the sibling repo at `/Users/chayut/repos/pig-baron-seo` (relative to this file: `../../../../pig-baron-seo/`):
+This skill distils a full audit of `thepigbaron.com.au`. The underlying evidence and worked examples live in a separate, private SEO-engagement repo (`pig-baron-seo`) that is **not** part of this public repository. If you have it checked out alongside this one, the relevant artefacts are:
 
 - `audits/2026-06-26-initial-seo-audit.md` — baseline methodology + ranking-decline diagnosis.
 - `audits/2026-06-26-deep-site-audit-findings.md` — forensic evidence by category (the 12 categories above).
