@@ -2,7 +2,7 @@ name: CI
 
 # Quality gate for every change. Deploy lives in its own workflow (deploy.yml)
 # and only fires on main; this runs on PRs and main pushes so problems surface
-# before they ship — a clean build alone never proves the site lints, type-checks,
+# before they ship - a clean build alone never proves the site lints, type-checks,
 # or actually renders.
 on:
   push:
@@ -41,6 +41,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Prose check (no em-dash slop)
+        run: npm run lint:prose
 
       - name: Type check
         run: npm run check

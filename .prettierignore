@@ -9,5 +9,5 @@ package-lock.json
 # binary assets
 src/assets/
 
-# vendored design handoff — leave as delivered
+# vendored design handoff - leave as delivered
 docs/

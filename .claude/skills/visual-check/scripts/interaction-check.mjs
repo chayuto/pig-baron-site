@@ -2,7 +2,7 @@
 /**
  * Headless interaction smoke-test for pig-baron-site.
  *
- * Screenshots prove pages *render*; this proves the client-side JS *works* —
+ * Screenshots prove pages *render*; this proves the client-side JS *works* -
  * the FAQ accordion, gallery lightbox, the quote form's submit→success swap,
  * and the mobile nav toggle. These are the bugs a static build and a screenshot
  * both miss (e.g. a form that sets `hidden` but stays visible because a CSS
@@ -184,7 +184,7 @@ await browser.close();
 await writeFile(join(OUT, 'report.json'), JSON.stringify(results, null, 2));
 
 const failed = results.filter((r) => !r.ok).length;
-console.log(`\nInteraction check — ${BASE}\n`);
+console.log(`\nInteraction check - ${BASE}\n`);
 for (const r of results) console.log(`  ${r.ok ? '✓' : '✗'} ${r.name}\n      ${r.detail}`);
 console.log(
   `\n${failed === 0 ? '✓ all interactions pass' : `✗ ${failed} interaction(s) failed`}\n`,

@@ -1,4 +1,4 @@
-/* Full catering menu — transcribed verbatim from Menu's logic class.
+/* Full catering menu - transcribed verbatim from Menu's logic class.
    Prices subject to GST. */
 
 export const ROASTS = [
@@ -35,7 +35,7 @@ export const POTATOES: PricedItem[] = [
   { name: 'Lemon potato', price: '$95' },
 ];
 export const BREAD: PricedItem[] = [
-  { name: 'Dinner roll', note: 'complimentary with whole lamb or pig', price: '—' },
+  { name: 'Dinner roll', note: 'complimentary with whole lamb or pig', price: '-' },
   { name: 'Focaccia', note: '', price: '$20/slab' },
   { name: 'White flat bread', note: '6 pcs', price: '$5' },
 ];

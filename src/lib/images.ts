@@ -3,7 +3,7 @@
  *
  * All photos are the client's own (downloaded from their WordPress media
  * library into src/assets/images). Astro + sharp convert them to WebP, size
- * them and hash them at build — nothing is fetched from a third party at
+ * them and hash them at build - nothing is fetched from a third party at
  * runtime, which is both the self-contained requirement and an SEO/perf win.
  *
  * Reference images by their bare filename (no extension), e.g. img('pbroast3').

@@ -48,7 +48,7 @@
     <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 80px 32px 72px;">
       <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #E2A33C; text-transform: uppercase;">About us</div>
       <h1 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.035em; line-height: 0.94; font-size: clamp(44px, 7vw, 92px); margin: 16px 0 0; max-width: 16ch;">Pig &amp; lamb on a spit is our <span style="color: #CB5A2E; font-style: italic;">specialty.</span></h1>
-      <p style="font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; color: #D8C9B2; max-width: 60ch; margin: 26px 0 0;">We roast whole pigs and lambs in custom-made, stainless-steel spits. Pigs are stuffed with garlic, herbs and seasonings and slow-roasted until the flesh is tender and the crackling golden; lambs are rubbed with oregano, slow-roasted and finished with a squeeze of lemon. Cooked on-site, carved at your table — with a generous side of theatre.</p>
+      <p style="font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; color: #D8C9B2; max-width: 60ch; margin: 26px 0 0;">We roast whole pigs and lambs in custom-made, stainless-steel spits. Pigs are stuffed with garlic, herbs and seasonings and slow-roasted until the flesh is tender and the crackling golden; lambs are rubbed with oregano, slow-roasted and finished with a squeeze of lemon. Cooked on-site, carved at your table - with a generous side of theatre.</p>
     </div>
   </section>
 
@@ -79,8 +79,8 @@
     <div style="max-width: 1240px; margin: 0 auto; position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center;">
       <div>
         <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #E2A33C; text-transform: uppercase;">Why the spit</div>
-        <p style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-style: italic; letter-spacing: -0.02em; line-height: 1.1; font-size: clamp(26px, 3.4vw, 42px); margin: 18px 0 0;">"Spit roasting is one of the earliest forms of cooking. The rotation cooks the meat evenly in its own juices — a continuous self-baste that leaves it tender and juicy."</p>
-        <p style="font-size: 16px; line-height: 1.66; color: #E8D6BD; margin: 26px 0 0; max-width: 50ch;">A chef stays with the fire from start to finish — monitoring the cook, carving the meat and serving your guests. Our gas spits are fully enclosed, so they're at home indoors or out. Watching a whole animal turn has a way of hypnotising a room into reaching for their cameras.</p>
+        <p style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-style: italic; letter-spacing: -0.02em; line-height: 1.1; font-size: clamp(26px, 3.4vw, 42px); margin: 18px 0 0;">"Spit roasting is one of the earliest forms of cooking. The rotation cooks the meat evenly in its own juices - a continuous self-baste that leaves it tender and juicy."</p>
+        <p style="font-size: 16px; line-height: 1.66; color: #E8D6BD; margin: 26px 0 0; max-width: 50ch;">A chef stays with the fire from start to finish - monitoring the cook, carving the meat and serving your guests. Our gas spits are fully enclosed, so they're at home indoors or out. Watching a whole animal turn has a way of hypnotising a room into reaching for their cameras.</p>
       </div>
       <div style="display: grid; gap: 14px;">
         <sc-for list="{{ values }}" as="v" hint-placeholder-count="3">
@@ -102,7 +102,7 @@
         <div style="position: relative; padding: 30px;">
           <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #E2A33C;">Our pigs</div>
           <h3 style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 28px; letter-spacing: -0.02em; margin: 8px 0 8px;">100% free-range.</h3>
-          <p style="font-size: 14.5px; line-height: 1.55; color: #DCC8AE; max-width: 38ch;">Sourced only from certified free-range farms — no added hormones, no antibiotics. Free-range just tastes better.</p>
+          <p style="font-size: 14.5px; line-height: 1.55; color: #DCC8AE; max-width: 38ch;">Sourced only from certified free-range farms - no added hormones, no antibiotics. Free-range just tastes better.</p>
           <span style="display: inline-block; margin-top: 14px; color: #E2A33C; font-weight: 700; font-size: 13px; font-family: 'Space Mono', monospace;">Meet our pigs →</span>
         </div>
       </a>
@@ -180,7 +180,7 @@
         </div>
       </div>
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; font-size: 13px; color: #7C6F5C; font-family: 'Space Mono', monospace;">
-        <div>© {{ year }} The Pig Baron — Spit Roast Catering</div>
+        <div>© {{ year }} The Pig Baron - Spit Roast Catering</div>
         <div>Cooked on-site, carved at your table.</div>
       </div>
     </div>
@@ -195,12 +195,12 @@ class Component extends DCLogic {
     return {
       year: new Date().getFullYear(),
       services: [
-        { num: "01 — Catering", title: "Functions & corporate", body: "Whole pigs and lambs on the spit, cooked on-site by our chefs and carved at your table. Rolls, plates, cutlery, napkins, sauces and leftover trays all included.", img: W + "pbclassic.jpg", href: "Feasts.dc.html", cta: "See the feasts" },
-        { num: "02 — DIY", title: "Spit hire", body: "Prefer to play pitmaster? We deliver the spit and the beast, set up and start the cook, then collect the next day. You take the credit.", img: W + "pbroast2.jpg", href: "Feast.dc.html?feast=diy", cta: "DIY spit hire" },
-        { num: "03 — Markets", title: "Markets & festivals", body: "Slow-roasted food served fast. Our brekky rolls have a cult following — find us at Kirribilli Markets and festivals around Sydney.", img: W + "pbmarketstall.jpg", href: "Contact.dc.html", cta: "Find us" }
+        { num: "01 - Catering", title: "Functions & corporate", body: "Whole pigs and lambs on the spit, cooked on-site by our chefs and carved at your table. Rolls, plates, cutlery, napkins, sauces and leftover trays all included.", img: W + "pbclassic.jpg", href: "Feasts.dc.html", cta: "See the feasts" },
+        { num: "02 - DIY", title: "Spit hire", body: "Prefer to play pitmaster? We deliver the spit and the beast, set up and start the cook, then collect the next day. You take the credit.", img: W + "pbroast2.jpg", href: "Feast.dc.html?feast=diy", cta: "DIY spit hire" },
+        { num: "03 - Markets", title: "Markets & festivals", body: "Slow-roasted food served fast. Our brekky rolls have a cult following - find us at Kirribilli Markets and festivals around Sydney.", img: W + "pbmarketstall.jpg", href: "Contact.dc.html", cta: "Find us" }
       ],
       values: [
-        { title: "Cooked on-site", body: "A chef stays with the fire start to finish — no reheated trays, ever." },
+        { title: "Cooked on-site", body: "A chef stays with the fire start to finish - no reheated trays, ever." },
         { title: "Indoors or out", body: "Fully enclosed gas spits work anywhere, in any weather." },
         { title: "Everything included", body: "Rolls, plates, cutlery, napkins, leftover trays and homemade sauces." }
       ]

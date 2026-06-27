@@ -1,5 +1,5 @@
 /* ============================================================
-   The Pig Baron — design system
+   The Pig Baron - design system
    Warm, smoky, editorial. Tokens + shared primitives.
    Page-specific layout lives in each page's scoped <style>.
    ============================================================ */
@@ -70,7 +70,7 @@ img {
 a {
   color: inherit;
 }
-/* The [hidden] attribute must always win — components toggle it in JS to show/
+/* The [hidden] attribute must always win - components toggle it in JS to show/
    hide (e.g. the quote form's success state). Plain `[hidden]{display:none}` has
    lower specificity than a component's `display:flex`, so force it. */
 [hidden] {

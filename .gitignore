@@ -18,5 +18,5 @@ pnpm-debug.log*
 .vscode/
 .idea/
 
-# Claude — keep team settings.json + skills, ignore personal local overrides
+# Claude - keep team settings.json + skills, ignore personal local overrides
 .claude/settings.local.json

@@ -9,7 +9,7 @@ export const SITE = {
     'Whole pig or lamb on a spit is our specialty. Slow-roasted, free-range, cooked on-site across Sydney.',
 
   /** Where quote requests go. With FORM_ENDPOINT empty, the form opens a
-   *  prefilled mailto: to this address — works with no backend. */
+   *  prefilled mailto: to this address - works with no backend. */
   recipient: 'hello@thepigbaron.com.au',
 
   /** Paste a form service URL (e.g. a Formspree endpoint) to POST JSON instead

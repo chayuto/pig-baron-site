@@ -3,7 +3,7 @@
  *
  * import.meta.env.BASE_URL is "/" for a user/org page or custom domain, and
  * "/<repo>/" for a GitHub project page. Joining through here means every
- * internal link + local asset works regardless of where the site is hosted —
+ * internal link + local asset works regardless of where the site is hosted -
  * change the `base` in astro.config.mjs and everything follows.
  */
 export function link(path = '/'): string {

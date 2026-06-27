@@ -142,7 +142,7 @@ const services = ['Full catering', 'DIY spit hire', 'Markets / event', 'Not sure
   <div class="qf-success" data-success hidden>
     <div class="qf-check" aria-hidden="true">✓</div>
     <h3 class="qf-success__title">
-      {isContact ? "Request sent — the Baron's on it." : "Sent — the Baron's on it."}
+      {isContact ? "Request sent - the Baron's on it." : "Sent - the Baron's on it."}
     </h3>
     <p class="qf-success__note" data-note></p>
     <div class="qf-success__actions">
@@ -329,30 +329,30 @@ const services = ['Full catering', 'DIY spit hire', 'Markets / event', 'Not sure
       const lines =
         variant === 'contact'
           ? [
-              'New quote request — The Pig Baron',
+              'New quote request - The Pig Baron',
               '',
               'Name:    ' + name,
               'Email:   ' + email,
               'Service: ' + service,
-              'Date:    ' + (date || '—'),
-              'Suburb:  ' + (suburb || '—'),
-              'Guests:  ' + (guests || '—'),
+              'Date:    ' + (date || '-'),
+              'Suburb:  ' + (suburb || '-'),
+              'Guests:  ' + (guests || '-'),
               '',
               'Details:',
-              message || '—',
+              message || '-',
             ]
           : [
-              'New quote request — The Pig Baron',
+              'New quote request - The Pig Baron',
               '',
               'Name:   ' + name,
               'Email:  ' + email,
-              'Date:   ' + (date || '—'),
-              'Guests: ' + (guests || '—'),
+              'Date:   ' + (date || '-'),
+              'Guests: ' + (guests || '-'),
               '',
               'Details:',
-              message || '—',
+              message || '-',
             ];
-      const subject = 'Quote request — ' + name + (date ? ' (' + date + ')' : '');
+      const subject = 'Quote request - ' + name + (date ? ' (' + date + ')' : '');
       const mailto =
         'mailto:' +
         SITE.recipient +
@@ -382,8 +382,8 @@ const services = ['Full catering', 'DIY spit hire', 'Markets / event', 'Not sure
       }
 
       const note = SITE.FORM_ENDPOINT
-        ? "We've got your details — we'll be in touch within a day or two."
-        : "We've opened an email to " + SITE.recipient + ' with your details — just hit send.';
+        ? "We've got your details - we'll be in touch within a day or two."
+        : "We've opened an email to " + SITE.recipient + ' with your details - just hit send.';
       success.querySelector('[data-note]')!.textContent = note;
       success.querySelector('[data-open-again]')!.setAttribute('href', mailto);
       form.hidden = true;

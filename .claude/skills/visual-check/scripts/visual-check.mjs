@@ -5,7 +5,7 @@
  * Drives Chromium headless against a running dev/preview server, captures a
  * full-page screenshot of each route at desktop + mobile widths, and records
  * any browser console errors / uncaught page errors. Writes the PNGs + a
- * report.json, prints a summary, and exits non-zero if anything errored — so
+ * report.json, prints a summary, and exits non-zero if anything errored - so
  * it works both as an agent's "go look at the pages" tool and as a CI gate.
  *
  * Usage:
@@ -15,7 +15,7 @@
  *   --base=http://localhost:4321   server origin (default)
  *   --out=/tmp/pb-visual           output dir for PNGs + report.json
  *   --routes=scripts/routes.json   route list (default: sibling routes.json)
- *   --only=/menu/,/faq/            comma list — limit to these paths
+ *   --only=/menu/,/faq/            comma list - limit to these paths
  *   --viewport=both|desktop|mobile (default both)
  *   --no-scroll                    skip the lazy-load scroll pass
  *   --wait=400                     extra ms after networkidle
@@ -127,7 +127,7 @@ for (const route of routes) {
       // stylesheet (e.g. the Google Fonts <link>) stalls the load event for ~30s
       // per route when the font CDN is slow or unreachable (offline, CI, firewall),
       // and networkidle may never settle at all. We return as soon as the DOM is
-      // parsed, then bound every readiness wait below — so the check stays quick
+      // parsed, then bound every readiness wait below - so the check stays quick
       // and reliable regardless of off-origin resources.
       const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
       status = resp ? resp.status() : 0;
@@ -148,10 +148,10 @@ for (const route of routes) {
           });
         });
       }
-      // Let lazy images decode before the final shot — otherwise below-the-fold
+      // Let lazy images decode before the final shot - otherwise below-the-fold
       // photos can screenshot blank and read as "missing image". Bounded poll
-      // (never awaits an image that will never load — that would hang).
-      // NOTE: options go in the THIRD arg — waitForFunction(fn, arg, options).
+      // (never awaits an image that will never load - that would hang).
+      // NOTE: options go in the THIRD arg - waitForFunction(fn, arg, options).
       // Passing {timeout} as the 2nd arg makes it the page-function argument and
       // silently falls back to the 30s default, so a single never-`complete`
       // lazy image below the fold stalls every capture for 30s. Bound it for real.
@@ -163,7 +163,7 @@ for (const route of routes) {
         );
       } catch {}
       // Give web fonts a bounded chance to swap in so headings aren't shot in a
-      // fallback face — but race a timeout so a slow/blocked font CDN can't hang us.
+      // fallback face - but race a timeout so a slow/blocked font CDN can't hang us.
       try {
         await Promise.race([
           page.evaluate(() => (document.fonts ? document.fonts.ready : null)),
@@ -176,7 +176,7 @@ for (const route of routes) {
       pageErrors.push(`navigation/screenshot failed: ${String(e)}`);
     }
 
-    // Horizontal-overflow detection — a common responsive bug that screenshots
+    // Horizontal-overflow detection - a common responsive bug that screenshots
     // HIDE when the page has `overflow-x: hidden` (the content still spills, the
     // scrollbar's just suppressed). Worth flagging, especially at mobile width.
     let overflow = 0;
@@ -209,7 +209,7 @@ await browser.close();
 await writeFile(join(OUT, 'report.json'), JSON.stringify(report, null, 2));
 
 // ---- summary ----
-console.log(`\nVisual check — ${BASE}  (${report.length} captures → ${OUT})\n`);
+console.log(`\nVisual check - ${BASE}  (${report.length} captures → ${OUT})\n`);
 for (const r of report) {
   const mark = r.ok ? '✓' : '✗';
   const errs = [...r.consoleErrors, ...r.pageErrors];
@@ -221,6 +221,6 @@ for (const r of report) {
     );
 }
 console.log(
-  `\n${failures === 0 ? '✓ all clear' : `✗ ${failures} capture(s) with errors`} — read report.json + the PNGs to assess fidelity.\n`,
+  `\n${failures === 0 ? '✓ all clear' : `✗ ${failures} capture(s) with errors`} - read report.json + the PNGs to assess fidelity.\n`,
 );
 process.exit(failures === 0 ? 0 : 1);

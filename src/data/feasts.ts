@@ -124,25 +124,25 @@ export const FEASTS: Record<string, Feast> = {
     tag: 'Street feast',
     img: 'pbmarketstall',
     tagline:
-      "Experience the Baron's famous rolls in your own backyard. A trio of slow-cooked meats, designed so your guests can enjoy multiple styles of our rolls — great for large functions and corporate events.",
+      "Experience the Baron's famous rolls in your own backyard. A trio of slow-cooked meats, designed so your guests can enjoy multiple styles of our rolls - great for large functions and corporate events.",
     includesHeading: 'Famous rolls, a trio of meats.',
     universal: false,
     includes: [
       {
         name: 'Whole pig or pulled pork & crackling rolls',
-        desc: 'The Classic — apple & pear chutney · The Saigon — pickled carrot, lettuce, cucumber, coriander & chilli sauce · The Baron — coleslaw & Pig Baron BBQ sauce.',
+        desc: 'The Classic - apple & pear chutney · The Saigon - pickled carrot, lettuce, cucumber, coriander & chilli sauce · The Baron - coleslaw & Pig Baron BBQ sauce.',
       },
       {
         name: 'Texas beef brisket rolls',
-        desc: 'Texas — coleslaw, cheddar & Pig Baron BBQ sauce · Cowboy — pickled onion rings, chipotle aioli, jalapeños & cheddar.',
+        desc: 'Texas - coleslaw, cheddar & Pig Baron BBQ sauce · Cowboy - pickled onion rings, chipotle aioli, jalapeños & cheddar.',
       },
       {
         name: 'Slow-cooked lamb rolls',
-        desc: 'Hercules — tzatziki, lettuce, tomato & onion · Lambo — rocket, red capsicum & harissa aioli.',
+        desc: 'Hercules - tzatziki, lettuce, tomato & onion · Lambo - rocket, red capsicum & harissa aioli.',
       },
     ],
     prices: null,
-    note: 'Gravy, mint sauce and mint jelly are available with this package. Minimum 40 guests. We also offer a whole-pig market experience with additional fillings — contact us for a quote.',
+    note: 'Gravy, mint sauce and mint jelly are available with this package. Minimum 40 guests. We also offer a whole-pig market experience with additional fillings - contact us for a quote.',
   },
   wedding: {
     slug: 'wedding',
@@ -150,7 +150,7 @@ export const FEASTS: Record<string, Feast> = {
     tag: 'Wedding catering',
     img: 'wedding',
     tagline:
-      'Casual or formal, the Baron is a wonderful way to feed your guests on the big day — perfect for parks, country venues, surf clubs and beyond.',
+      'Casual or formal, the Baron is a wonderful way to feed your guests on the big day - perfect for parks, country venues, surf clubs and beyond.',
     universal: true,
     styles: [
       {
@@ -159,7 +159,7 @@ export const FEASTS: Record<string, Feast> = {
       },
       {
         name: 'Market experience',
-        desc: 'A more casual affair — guests select a roll from our menu, prepared to order. Ideal for a standing event with a drink in hand.',
+        desc: 'A more casual affair - guests select a roll from our menu, prepared to order. Ideal for a standing event with a drink in hand.',
       },
       {
         name: 'Table service',
@@ -174,13 +174,13 @@ export const FEASTS: Record<string, Feast> = {
     tag: 'DIY spit hire',
     img: 'pbroast2',
     tagline:
-      'Hire our spits with a whole pig or lamb and be your own chef — no cooking skills required.',
+      'Hire our spits with a whole pig or lamb and be your own chef - no cooking skills required.',
     includesHeading: 'How it works.',
     universal: false,
     includes: [
       {
         name: 'Tell us your numbers',
-        desc: 'We supply the right size animal — a 15kg pig feeds ~25, 20kg ~35, 25kg ~45; an 18–20kg lamb feeds ~35.',
+        desc: 'We supply the right size animal - a 15kg pig feeds ~25, 20kg ~35, 25kg ~45; an 18–20kg lamb feeds ~35.',
       },
       {
         name: 'We prepare & deliver',
@@ -192,11 +192,11 @@ export const FEASTS: Record<string, Feast> = {
       },
       {
         name: 'Pick-up the next day',
-        desc: 'We collect the spit the following day — no clean-up stress.',
+        desc: 'We collect the spit the following day - no clean-up stress.',
       },
       {
         name: 'Gas, not charcoal',
-        desc: 'Fully enclosed stainless-steel gas spits: easy to use and clean, usable in any weather — even during a total fire ban. Roasting trays catch the juices; carve into them for full flavour.',
+        desc: 'Fully enclosed stainless-steel gas spits: easy to use and clean, usable in any weather - even during a total fire ban. Roasting trays catch the juices; carve into them for full flavour.',
       },
     ],
     prices: [
@@ -205,7 +205,7 @@ export const FEASTS: Record<string, Feast> = {
       { guests: '25kg pig', price: '$990' },
       { guests: '18–20kg lamb', price: '$800' },
     ],
-    note: 'Delivery within 20km of Drummoyne — free up to 5km, then $30 (to 10km), $50 (to 15km) or $70 (to 20km). A refundable $150 cleaning deposit applies per spit, returned when it comes back clean.',
+    note: 'Delivery within 20km of Drummoyne - free up to 5km, then $30 (to 10km), $50 (to 15km) or $70 (to 20km). A refundable $150 cleaning deposit applies per spit, returned when it comes back clean.',
   },
   'tailor-your-own': {
     slug: 'tailor-your-own',
@@ -213,7 +213,7 @@ export const FEASTS: Record<string, Feast> = {
     tag: 'Build your own',
     img: 'lerishes',
     tagline:
-      "Build a feast that's entirely yours — start with a whole pig or lamb and shape the rest around your event.",
+      "Build a feast that's entirely yours - start with a whole pig or lamb and shape the rest around your event.",
     includesHeading: 'Your menu, your way.',
     universal: true,
     includes: [
@@ -235,7 +235,7 @@ export const FEASTS: Record<string, Feast> = {
       },
     ],
     prices: null,
-    note: "Mix and match anything from the full menu — we'll happily guide you on quantities so no one leaves hungry, and no one pays for food they don't need.",
+    note: "Mix and match anything from the full menu - we'll happily guide you on quantities so no one leaves hungry, and no one pays for food they don't need.",
   },
 };
 

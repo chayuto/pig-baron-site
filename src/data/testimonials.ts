@@ -1,4 +1,4 @@
-/* 10 real guest testimonials — transcribed verbatim from the design. */
+/* 10 real guest testimonials - transcribed verbatim from the design. */
 
 export interface Testimonial {
   name: string;
@@ -13,7 +13,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     name: 'Louise Alves',
-    text: "The food was fantastic — we received lots of great comments from guests. I hope we get to work together again; in the meantime I'll be looking out for your market stalls.",
+    text: "The food was fantastic - we received lots of great comments from guests. I hope we get to work together again; in the meantime I'll be looking out for your market stalls.",
   },
   {
     name: 'Jas & Nick',
@@ -21,7 +21,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     name: 'Railea & Theo',
-    text: "The pig was cooked to perfection and the salads beautifully presented — particular mention to the apple & cucumber salad, the relishes, and the wonderful fig with the cheese platter (would love the recipe!). We've had the pleasure of the leftovers too.",
+    text: "The pig was cooked to perfection and the salads beautifully presented - particular mention to the apple & cucumber salad, the relishes, and the wonderful fig with the cheese platter (would love the recipe!). We've had the pleasure of the leftovers too.",
   },
   {
     name: 'Rick & Amanda',
@@ -37,11 +37,11 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     name: 'Sue Cooper',
-    text: "The pork was absolutely incredible. There were a lot of happy and well-fed party-goers! Thanks for making it all so easy too — we'll be recommending you to all our friends and clients.",
+    text: "The pork was absolutely incredible. There were a lot of happy and well-fed party-goers! Thanks for making it all so easy too - we'll be recommending you to all our friends and clients.",
   },
   {
     name: 'Julie',
-    text: 'My whole experience from start to finish was exceptional. The food was absolutely delicious and plentiful — so many positive comments from guests on how beautiful it was, and how brilliant you were at creating this buffet extravaganza.',
+    text: 'My whole experience from start to finish was exceptional. The food was absolutely delicious and plentiful - so many positive comments from guests on how beautiful it was, and how brilliant you were at creating this buffet extravaganza.',
   },
 ];
 
@@ -62,7 +62,7 @@ export const HOME_TESTIMONIALS: Testimonial[] = [
   },
   {
     name: 'Sue Cooper',
-    text: 'The pork was absolutely incredible. A lot of happy, well-fed party goers — and you made it all so easy.',
+    text: 'The pork was absolutely incredible. A lot of happy, well-fed party goers - and you made it all so easy.',
   },
   {
     name: 'Julie',

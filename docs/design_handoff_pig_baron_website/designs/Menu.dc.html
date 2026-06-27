@@ -46,7 +46,7 @@
     <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 64px 32px 56px;">
       <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: #E2A33C; text-transform: uppercase;">The menu</div>
       <h1 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.96; font-size: clamp(40px, 6vw, 76px); margin: 14px 0 0;">On the spit &amp; on the table.</h1>
-      <p style="font-size: 17px; line-height: 1.6; color: #D8C9B2; max-width: 60ch; margin: 22px 0 0;">Pig and lamb on a spit is our specialty — stuffed with garlic, herbs and seasonings, slow-roasted until the pork is tender and the crackling golden. Salads made fresh with <span style="color: #F2E7D5; font-weight: 600;">real</span> ingredients; sauces, relishes and chutneys all homemade. Tailor your own spread from the selection below.</p>
+      <p style="font-size: 17px; line-height: 1.6; color: #D8C9B2; max-width: 60ch; margin: 22px 0 0;">Pig and lamb on a spit is our specialty - stuffed with garlic, herbs and seasonings, slow-roasted until the pork is tender and the crackling golden. Salads made fresh with <span style="color: #F2E7D5; font-weight: 600;">real</span> ingredients; sauces, relishes and chutneys all homemade. Tailor your own spread from the selection below.</p>
     </div>
   </section>
 
@@ -74,7 +74,7 @@
       <div style="display: flex; flex-direction: column; gap: 22px;">
         <div style="background: #221A16; border: 1px solid rgba(242,231,213,0.10); border-radius: 18px; padding: 28px;">
           <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid #CB5A2E; margin-bottom: 14px;">Potatoes</h2>
-          <p style="font-size: 11.5px; color: #9C8E78; font-family: 'Space Mono', monospace; line-height: 1.5; margin-bottom: 12px;">Per platter — each serves approx. 20 guests</p>
+          <p style="font-size: 11.5px; color: #9C8E78; font-family: 'Space Mono', monospace; line-height: 1.5; margin-bottom: 12px;">Per platter - each serves approx. 20 guests</p>
           <div style="display: flex; flex-direction: column; gap: 11px;">
             <sc-for list="{{ potatoes }}" as="p" hint-placeholder-count="2">
               <div style="display: flex; justify-content: space-between; font-size: 15.5px; color: #F2E7D5;"><span>{{ p.name }}</span><span style="color: #E2A33C; font-weight: 700;">{{ p.price }}</span></div>
@@ -134,7 +134,7 @@
         <p style="font-size: 16px; line-height: 1.55; color: #EBDAC2; margin-top: 14px;">Arancini balls with garlic aioli</p>
         <p style="font-family: 'Space Mono', monospace; font-size: 13px; color: #E2A33C; margin-top: 8px;">$42 per dozen · min 3 dozen</p>
         <div style="height: 1px; background: rgba(242,231,213,0.14); margin: 24px 0;"></div>
-        <p style="font-size: 14.5px; line-height: 1.6; color: #DCC8AE;">Vegetarian friends? Our tartlets, finger food, breads, potatoes and salads keep them more than satisfied — and we'll happily design dedicated veg options for your event.</p>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #DCC8AE;">Vegetarian friends? Our tartlets, finger food, breads, potatoes and salads keep them more than satisfied - and we'll happily design dedicated veg options for your event.</p>
       </div>
     </div>
   </section>
@@ -143,7 +143,7 @@
     <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
       <div>
         <h2 style="font-family: 'Bricolage Grotesque'; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; font-size: clamp(30px, 4vw, 46px); max-width: 18ch;">Build a menu that's entirely yours.</h2>
-        <p style="font-size: 16px; line-height: 1.55; color: #2A140C; margin-top: 14px; max-width: 48ch;">Mix and match roasts, salads, sides, sauces and canapés — or start from one of our worldly feasts. We'll guide you on quantities so no one leaves hungry.</p>
+        <p style="font-size: 16px; line-height: 1.55; color: #2A140C; margin-top: 14px; max-width: 48ch;">Mix and match roasts, salads, sides, sauces and canapés - or start from one of our worldly feasts. We'll guide you on quantities so no one leaves hungry.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <a href="Contact.dc.html" style="background: #181210; color: #F2E7D5; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 999px; text-align: center;">Request a quote →</a>
@@ -191,7 +191,7 @@
         </div>
       </div>
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; font-size: 13px; color: #7C6F5C; font-family: 'Space Mono', monospace;">
-        <div>© {{ year }} The Pig Baron — Spit Roast Catering</div>
+        <div>© {{ year }} The Pig Baron - Spit Roast Catering</div>
         <div>All prices subject to GST.</div>
       </div>
     </div>
@@ -220,7 +220,7 @@ class Component extends DCLogic {
         { name: "Lemon potato", price: "$95" }
       ],
       bread: [
-        { name: "Dinner roll", note: "complimentary with whole lamb or pig", price: "—" },
+        { name: "Dinner roll", note: "complimentary with whole lamb or pig", price: "-" },
         { name: "Focaccia", note: "", price: "$20/slab" },
         { name: "White flat bread", note: "6 pcs", price: "$5" }
       ],

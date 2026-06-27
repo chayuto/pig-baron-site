@@ -17,7 +17,7 @@ const others = POST_ORDER.filter((s) => s !== slug)
   .slice(0, 3)
   .map((s) => POSTS[s]);
 
-// BlogPosting schema — helps AI engines + search attribute and cite the article.
+// BlogPosting schema - helps AI engines + search attribute and cite the article.
 const heroImg = await getImage({ src: img(post.thumb), width: 1200, format: 'jpg' });
 const articleSchema = {
   '@context': 'https://schema.org',

@@ -1,6 +1,6 @@
-# Pig Baron Website — Design System
+# Pig Baron Website - Design System
 
-Redesign of thepigbaron.com.au (Sydney spit-roast catering). Warm, smoky, editorial — confident not corporate. Keep this system consistent across every page.
+Redesign of thepigbaron.com.au (Sydney spit-roast catering). Warm, smoky, editorial - confident not corporate. Keep this system consistent across every page.
 
 ## Palette
 | Token | Hex | Use |
@@ -18,9 +18,9 @@ Redesign of thepigbaron.com.au (Sydney spit-roast catering). Warm, smoky, editor
 Background rhythm: alternate charcoal → cream → deep-red. Never two deep-reds adjacent. Max 1–2 bg colors per page section flow.
 
 ## Type (Google Fonts)
-- **Bricolage Grotesque** (600/700/800) — display & headings. Tight tracking `-0.03em`, line-height ~0.96. Italic for emphasis lines.
-- **Hanken Grotesk** (400–700) — body.
-- **Space Mono** (400/700) — eyebrow labels, prices, meta. UPPERCASE, letter-spacing `0.14–0.18em`.
+- **Bricolage Grotesque** (600/700/800) - display & headings. Tight tracking `-0.03em`, line-height ~0.96. Italic for emphasis lines.
+- **Hanken Grotesk** (400–700) - body.
+- **Space Mono** (400/700) - eyebrow labels, prices, meta. UPPERCASE, letter-spacing `0.14–0.18em`.
 
 Eyebrow pattern: Space Mono 12px, amber/terracotta, uppercase, above every section H2.
 
@@ -45,9 +45,9 @@ Cheeky, hearty, Aussie. "The Baron has his snout in a few troughs." Lead with th
 
 ## Build notes
 - Design Components only. Inline styles only (no CSS classes beyond resets/keyframes). Data lives in the logic class `renderVals()`.
-- Don't invent stats/menu items — content is sourced from the live site.
+- Don't invent stats/menu items - content is sourced from the live site.
 
 ## Quote forms (home + Contact)
 - Functional: uncontrolled inputs via `React.createRef()`, validation (name + valid email), inline error text, and a `submitted` success state with a reset.
-- Submission: builds a formatted email and opens `mailto:hello@thepigbaron.com.au` (works with no backend). To POST to a real service instead, set `FORM_ENDPOINT` in the logic class (e.g. a Formspree URL) — it switches to `fetch` automatically.
+- Submission: builds a formatted email and opens `mailto:hello@thepigbaron.com.au` (works with no backend). To POST to a real service instead, set `FORM_ENDPOINT` in the logic class (e.g. a Formspree URL) - it switches to `fetch` automatically.
 - Contact form also captures service type (chips) + suburb; home form is the short version.

@@ -1,5 +1,5 @@
 {
-  "_comment": "Canonical routes to smoke-test — one example per page template. Pass --only to narrow, or add the other /feasts/<slug> and /blog/<slug> routes for full coverage.",
+  "_comment": "Canonical routes to smoke-test - one example per page template. Pass --only to narrow, or add the other /feasts/<slug> and /blog/<slug> routes for full coverage.",
   "viewports": {
     "desktop": { "width": 1280, "height": 900 },
     "mobile": { "width": 390, "height": 844 }

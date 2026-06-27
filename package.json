@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "The Pig Baron — Sydney spit-roast catering. Static marketing site (Astro), deployable to GitHub Pages with no backend.",
+  "description": "The Pig Baron - Sydney spit-roast catering. Static marketing site (Astro), deployable to GitHub Pages with no backend.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -13,6 +13,8 @@
     "check": "astro check",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "lint:prose": "node scripts/check-no-em-dash.mjs",
+    "lint:prose:fix": "node scripts/check-no-em-dash.mjs --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

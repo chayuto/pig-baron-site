@@ -1,7 +1,7 @@
 /* Blog. POSTS = full article bodies (/blog/[slug]); BLOG_INDEX = the listing
    cards on /blog. Both transcribed verbatim from the design logic classes.
    Note: a couple of category labels differ between the index card and the
-   article header in the originals — preserved as-authored. */
+   article header in the originals - preserved as-authored. */
 
 export interface PostPoint {
   h: string;
@@ -26,14 +26,14 @@ export const POSTS: Record<string, Post> = {
     cat: 'Event planning',
     date: '9 March',
     thumb: 'pbroast3',
-    lede: "Good catering is part flavour, part trust. You're handing someone the centrepiece of your event — so before you book, run them past these ten golden rules.",
+    lede: "Good catering is part flavour, part trust. You're handing someone the centrepiece of your event - so before you book, run them past these ten golden rules.",
     intro: [
       "A great caterer makes the day feel effortless. A poor one becomes the thing everyone remembers for the wrong reasons. Here's how to tell them apart.",
     ],
     points: [
       {
         h: 'Taste it where you can',
-        text: "Markets, tasting nights, a sample on request — get the food in your mouth before it's on your guests' plates.",
+        text: "Markets, tasting nights, a sample on request - get the food in your mouth before it's on your guests' plates.",
       },
       {
         h: 'Insist on cooking on-site',
@@ -41,7 +41,7 @@ export const POSTS: Record<string, Post> = {
       },
       {
         h: "Get 'what's included' in writing",
-        text: "Rolls, plates, cutlery, napkins, sauces, leftover trays, staff — know exactly what's in the price so there are no surprises.",
+        text: "Rolls, plates, cutlery, napkins, sauces, leftover trays, staff - know exactly what's in the price so there are no surprises.",
       },
       {
         h: 'Ask about dietaries early',
@@ -49,7 +49,7 @@ export const POSTS: Record<string, Post> = {
       },
       {
         h: 'Read real reviews',
-        text: 'Look for words from real events like yours — not just star ratings. Repeat customers are the strongest signal of all.',
+        text: 'Look for words from real events like yours - not just star ratings. Repeat customers are the strongest signal of all.',
       },
       {
         h: 'Match quantities to your headcount',
@@ -65,7 +65,7 @@ export const POSTS: Record<string, Post> = {
       },
       {
         h: 'Check power, space & access',
-        text: 'Sort the practical stuff — electricity, room to set up, weather cover — well before the event, not on the morning of.',
+        text: 'Sort the practical stuff - electricity, room to set up, weather cover - well before the event, not on the morning of.',
       },
       {
         h: 'Trust the people, not just the menu',
@@ -91,7 +91,7 @@ export const POSTS: Record<string, Post> = {
       },
       {
         h: 'Doing all the cooking yourself',
-        text: "If you're chained to the kitchen, you're not hosting — you're catering. Outsource the centrepiece and be a guest at your own do.",
+        text: "If you're chained to the kitchen, you're not hosting - you're catering. Outsource the centrepiece and be a guest at your own do.",
       },
       {
         h: 'Forgetting dietary needs',
@@ -124,7 +124,7 @@ export const POSTS: Record<string, Post> = {
     cat: 'Lifestyle',
     date: '15 September',
     thumb: 'pbbrekky',
-    lede: "Be honest — when you visit someone's home, your eyes wander. So do your guests'. Here are the five spots that get a sneaky look (and how to keep them busy instead).",
+    lede: "Be honest - when you visit someone's home, your eyes wander. So do your guests'. Here are the five spots that get a sneaky look (and how to keep them busy instead).",
     intro: [],
     points: [
       {
@@ -137,7 +137,7 @@ export const POSTS: Record<string, Post> = {
       },
       {
         h: 'The bookshelf',
-        text: 'Guests read your shelves like a personality test. Lean in — a good cookbook or two never hurt anyone.',
+        text: 'Guests read your shelves like a personality test. Lean in - a good cookbook or two never hurt anyone.',
       },
       {
         h: 'Behind closed doors',
@@ -158,7 +158,7 @@ export const POSTS: Record<string, Post> = {
     cat: 'News',
     date: '1 October',
     thumb: 'brekky-roll',
-    lede: "Our market regulars are the heart of the stall. The Pig Baron loyalty card is our small way of saying thanks — here's why it's worth keeping in your wallet.",
+    lede: "Our market regulars are the heart of the stall. The Pig Baron loyalty card is our small way of saying thanks - here's why it's worth keeping in your wallet.",
     intro: [],
     points: [
       {
@@ -184,10 +184,10 @@ export const POSTS: Record<string, Post> = {
     cat: 'News',
     date: '13 May',
     thumb: 'pbclassic',
-    lede: "The Baron took the spit to the big smoke — we were thrilled to cater the celebrations in the lead-up to Australian television's night of nights, the 2016 Logie Awards.",
+    lede: "The Baron took the spit to the big smoke - we were thrilled to cater the celebrations in the lead-up to Australian television's night of nights, the 2016 Logie Awards.",
     intro: [
-      'Whole-roast catering, golden crackling and a stall buzzing with guests — it was exactly the kind of event we love: a crowd, a celebration, and food cooked and carved right there in front of everyone.',
-      "From the first plate to the last, our chefs kept the spit turning and the rolls coming. There's nothing quite like watching a room full of people light up over slow-roasted pork — VIPs included.",
+      'Whole-roast catering, golden crackling and a stall buzzing with guests - it was exactly the kind of event we love: a crowd, a celebration, and food cooked and carved right there in front of everyone.',
+      "From the first plate to the last, our chefs kept the spit turning and the rolls coming. There's nothing quite like watching a room full of people light up over slow-roasted pork - VIPs included.",
     ],
     points: [],
     outro: [
@@ -204,7 +204,7 @@ export const POST_ORDER = [
   'pre-logies',
 ];
 
-/* The /blog listing — featured hero + grid. Teasers/dates/categories here are
+/* The /blog listing - featured hero + grid. Teasers/dates/categories here are
    the index-card copy from the design (intentionally distinct from the article
    headers). Images use the carousel proxy at w=900. */
 export interface BlogCard {
@@ -222,7 +222,7 @@ export const BLOG_FEATURED: BlogCard = {
   date: 'May 13',
   title: "Pig Baron caters Australia's 2016 Pre-Logies!",
   teaser:
-    "The Baron fired up the spit for one of Australian television's biggest nights — whole-roast catering for the Pre-Logies celebrations.",
+    "The Baron fired up the spit for one of Australian television's biggest nights - whole-roast catering for the Pre-Logies celebrations.",
   thumb: 'pbclassic',
 };
 
@@ -232,7 +232,7 @@ export const BLOG_CARDS: BlogCard[] = [
     cat: 'Tips',
     date: 'Mar 9',
     title: '10 golden rules when choosing your catering company',
-    teaser: "What to look for — and what to avoid — when you're deciding who'll feed your guests.",
+    teaser: "What to look for - and what to avoid - when you're deciding who'll feed your guests.",
     thumb: 'pbroast3',
   },
   {
