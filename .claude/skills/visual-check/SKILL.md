@@ -63,15 +63,27 @@ projects, so the install is usually instant.)
    `/tmp/pb-visual/`, prints a per-capture summary, and exits non-zero if any
    route didn't return 200 or logged an error.
 
-   Useful flags: `--only=/menu/,/faq/` to narrow, `--viewport=mobile`,
-   `--out=/tmp/pb-after` (capture into distinct dirs to compare before/after a
-   fix), `--base=http://localhost:4321`.
+   Useful flags: `--all` (capture EVERY built route, enumerated from `dist/` —
+   use this for "smoke-test all the pages"; the default `routes.json` is a fast
+   12-route sample, one per template), `--only=/menu/,/faq/` to narrow,
+   `--viewport=mobile`, `--out=/tmp/pb-after` (distinct dirs to compare
+   before/after a fix), `--base=http://localhost:4321`.
 
-3. **Read the screenshots back into context** and assess them against the
+3. **Test the interactions** — screenshots only prove pages render; this proves
+   the JS works (it catches bugs a static build and a screenshot both miss, like
+   a form that sets `hidden` but stays visible under a CSS `display` rule):
+   ```bash
+   node .claude/skills/visual-check/scripts/interaction-check.mjs
+   ```
+   It exercises the FAQ accordion, gallery lightbox, the quote form's
+   submit→success swap, and the mobile nav toggle, asserting on real DOM/computed
+   state. Run it whenever a change touched a component's behaviour.
+
+4. **Read the screenshots back into context** and assess them against the
    checklist below. Reading the PNG paths is what lets you actually judge
    fidelity — don't stop at the text summary.
 
-4. **If something computes wrong**, the global `local-visual-test` skill bundles a
+5. **If something computes wrong**, the global `local-visual-test` skill bundles a
    `diagnose-css.mjs` (`node diagnose-css.mjs <url> <selector> --prop=...`) that
    lists matched CSS rules in cascade order — handy for "why is this margin/grid
    wrong" once a screenshot shows the symptom.
@@ -95,11 +107,12 @@ projects, so the install is usually instant.)
 - **No overlap / clipping:** sticky header doesn't cover content; the sticky
   feast price card behaves; cards don't bleed past their section.
 
-**Interactions** (verify by scripting Playwright clicks when a change touched
-them — extend the script or do a one-off): FAQ accordion opens one item at a time
-(first open on load), gallery lightbox opens/advances/closes, the quote form shows
-inline errors on empty submit and the success state after a valid one, mobile nav
-toggles.
+**Interactions** — run `interaction-check.mjs` (step 3). It asserts the FAQ
+accordion opens one item at a time (first open on load), the gallery lightbox
+opens/advances/closes, the quote form shows inline errors on empty submit and
+swaps to the success state (form actually hidden by computed `display`, not just
+the `hidden` attribute) on a valid one, and the mobile nav toggles. Extend it
+when you add a new interaction.
 
 ## Design intent (what "correct" means here)
 

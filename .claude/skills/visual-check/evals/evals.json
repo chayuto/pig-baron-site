@@ -1,0 +1,45 @@
+{
+  "skill_name": "visual-check",
+  "evals": [
+    {
+      "id": 0,
+      "name": "general-visual-check-after-css",
+      "prompt": "I just tweaked global.css and a couple of the page components on the pig-baron-site. Can you visually check the site still looks right and nothing's broken before I push?",
+      "expected_output": "Headless screenshots of multiple routes at desktop and mobile widths, a console/page-error check, and a short fidelity assessment.",
+      "files": [],
+      "assertions": [
+        "Produced at least one screenshot PNG of the site",
+        "Captured both a desktop and a mobile viewport",
+        "Checked more than one route/page",
+        "Reported whether any browser console or page errors occurred",
+        "Ran the bundled visual-check.mjs script rather than hand-rolling browser code"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "smoke-test-all-pages-errors",
+      "prompt": "Smoke-test all the pages on the site and tell me if any are broken or throwing console errors.",
+      "expected_output": "Every route loaded headlessly, per-route 200/error status and console-error report, with screenshots as evidence.",
+      "files": [],
+      "assertions": [
+        "Captured screenshots for most of the site's routes (8 or more of the 12 templates)",
+        "Explicitly reported per-page or overall console/page-error status",
+        "Confirmed each route loaded (HTTP 200 / no navigation failure)",
+        "Ran the bundled visual-check.mjs script rather than hand-rolling browser code"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "responsive-menu-mobile",
+      "prompt": "Is the menu page laid out correctly on mobile? Grab a screenshot so I can see it.",
+      "expected_output": "A mobile-width (~390px) screenshot of /menu/ plus a comment on whether the layout collapses correctly.",
+      "files": [],
+      "assertions": [
+        "Screenshotted the /menu/ route",
+        "Used a mobile-width viewport (around 390px)",
+        "Produced a viewable PNG of the menu page",
+        "Commented on whether the mobile layout is correct (single-column, no horizontal overflow)"
+      ]
+    }
+  ]
+}

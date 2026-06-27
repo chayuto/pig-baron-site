@@ -24,7 +24,7 @@
  */
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
-import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, readdir } from 'node:fs/promises';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -60,7 +60,38 @@ const VIEWPORTS = config.viewports || {
   mobile: { width: 390, height: 844 },
 };
 const vpNames = VIEWPORT === 'both' ? Object.keys(VIEWPORTS) : [VIEWPORT];
-let routes = config.routes || [];
+
+/** Enumerate every built route from dist/**\/index.html (for --all). */
+async function enumerateDist(distDir) {
+  const out = [];
+  async function walk(dir, rel) {
+    let entries;
+    try {
+      entries = await readdir(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const ent of entries) {
+      if (ent.isDirectory()) await walk(join(dir, ent.name), `${rel}${ent.name}/`);
+      else if (ent.name === 'index.html') {
+        out.push({ path: rel === '' ? '/' : `/${rel}`, name: rel === '' ? 'home' : rel.replace(/\/$/, '').replace(/\//g, '__') });
+      }
+    }
+  }
+  await walk(distDir, '');
+  return out.sort((a, b) => a.path.localeCompare(b.path));
+}
+
+let routes;
+if (args.all) {
+  routes = await enumerateDist(resolve(args.dist || 'dist'));
+  if (!routes.length) {
+    console.error('✗ --all found no routes. Run `npm run build` first, or pass --dist=<path>.');
+    process.exit(2);
+  }
+} else {
+  routes = config.routes || [];
+}
 if (ONLY) routes = routes.filter((r) => ONLY.includes(r.path));
 
 await mkdir(OUT, { recursive: true });
@@ -101,15 +132,33 @@ for (const route of routes) {
           });
         });
       }
+      // Let lazy images decode before the final shot — otherwise below-the-fold
+      // photos can screenshot blank and read as "missing image". Bounded poll
+      // (never awaits an image that will never load — that would hang).
+      try {
+        await page.waitForFunction(() => Array.from(document.images).every((i) => i.complete), {
+          timeout: 4000,
+        });
+      } catch {}
       if (WAIT) await page.waitForTimeout(WAIT);
       await page.screenshot({ path: file, fullPage: true });
     } catch (e) {
       pageErrors.push(`navigation/screenshot failed: ${String(e)}`);
     }
 
+    // Horizontal-overflow detection — a common responsive bug that screenshots
+    // HIDE when the page has `overflow-x: hidden` (the content still spills, the
+    // scrollbar's just suppressed). Worth flagging, especially at mobile width.
+    let overflow = 0;
+    try {
+      overflow = await page.evaluate(
+        () => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth,
+      );
+    } catch {}
+
     const ok = status === 200 && consoleErrors.length === 0 && pageErrors.length === 0;
     if (!ok) failures++;
-    report.push({ route: route.path, name: route.name, viewport: vp, status, file, consoleErrors, pageErrors, ok });
+    report.push({ route: route.path, name: route.name, viewport: vp, status, file, overflow, consoleErrors, pageErrors, ok });
     await ctx.close();
   }
 }
@@ -124,6 +173,7 @@ for (const r of report) {
   const errs = [...r.consoleErrors, ...r.pageErrors];
   console.log(`  ${mark} ${r.name.padEnd(14)} ${r.viewport.padEnd(8)} [${r.status}] ${r.file}`);
   for (const e of errs.slice(0, 5)) console.log(`      ! ${e}`);
+  if (r.overflow > 2) console.log(`      ⚠ horizontal overflow: +${r.overflow}px (hidden by overflow-x, but content spills)`);
 }
 console.log(
   `\n${failures === 0 ? '✓ all clear' : `✗ ${failures} capture(s) with errors`} — read report.json + the PNGs to assess fidelity.\n`,
