@@ -29,7 +29,9 @@ let chromium;
 try {
   ({ chromium } = await import('playwright'));
 } catch {
-  console.error('\n✗ Playwright not installed. Run: npm i -D playwright && npx playwright install chromium\n');
+  console.error(
+    '\n✗ Playwright not installed. Run: npm i -D playwright && npx playwright install chromium\n',
+  );
   process.exit(2);
 }
 
@@ -45,9 +47,9 @@ async function check(name, viewport, fn) {
   page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
   page.on('pageerror', (e) => consoleErrors.push(String(e)));
   let ok = false;
-  let detail = '';
+  let detail;
   try {
-    detail = await fn(page);
+    detail = (await fn(page)) ?? '';
     ok = true;
   } catch (e) {
     detail = String(e && e.message ? e.message : e);
@@ -65,66 +67,118 @@ const assert = (cond, msg) => {
 };
 
 // ---- FAQ accordion ----
-await check('FAQ accordion: one-at-a-time, first open on load', { width: 1280, height: 900 }, async (page) => {
-  await page.goto(`${BASE}/faq/`, { waitUntil: 'networkidle' });
-  const items = page.locator('[data-faq]');
-  assert((await items.count()) >= 3, 'expected >=3 FAQ items');
-  assert(await items.nth(0).evaluate((el) => el.classList.contains('is-open')), 'first item should be open on load');
-  await items.nth(1).locator('[data-faq-toggle]').click();
-  assert(await items.nth(1).evaluate((el) => el.classList.contains('is-open')), 'clicked item should open');
-  assert(!(await items.nth(0).evaluate((el) => el.classList.contains('is-open'))), 'previously-open item should close');
-  await items.nth(1).locator('[data-faq-toggle]').click();
-  assert(!(await items.nth(1).evaluate((el) => el.classList.contains('is-open'))), 'clicking open item should close it');
-  return 'open/switch/close all correct';
-});
+await check(
+  'FAQ accordion: one-at-a-time, first open on load',
+  { width: 1280, height: 900 },
+  async (page) => {
+    await page.goto(`${BASE}/faq/`, { waitUntil: 'domcontentloaded' });
+    const items = page.locator('[data-faq]');
+    assert((await items.count()) >= 3, 'expected >=3 FAQ items');
+    assert(
+      await items.nth(0).evaluate((el) => el.classList.contains('is-open')),
+      'first item should be open on load',
+    );
+    await items.nth(1).locator('[data-faq-toggle]').click();
+    assert(
+      await items.nth(1).evaluate((el) => el.classList.contains('is-open')),
+      'clicked item should open',
+    );
+    assert(
+      !(await items.nth(0).evaluate((el) => el.classList.contains('is-open'))),
+      'previously-open item should close',
+    );
+    await items.nth(1).locator('[data-faq-toggle]').click();
+    assert(
+      !(await items.nth(1).evaluate((el) => el.classList.contains('is-open'))),
+      'clicking open item should close it',
+    );
+    return 'open/switch/close all correct';
+  },
+);
 
 // ---- Gallery lightbox ----
-await check('Gallery lightbox: open / advance / close', { width: 1280, height: 900 }, async (page) => {
-  await page.goto(`${BASE}/gallery/`, { waitUntil: 'networkidle' });
-  const lb = page.locator('[data-lightbox]');
-  assert(await lb.evaluate((el) => el.hidden), 'lightbox should start hidden');
-  await page.locator('[data-gallery-item]').first().click();
-  assert(!(await lb.evaluate((el) => el.hidden)), 'lightbox should open on thumbnail click');
-  const c1 = await page.locator('[data-lb-counter]').textContent();
-  await page.locator('[data-lb-next]').click();
-  const c2 = await page.locator('[data-lb-counter]').textContent();
-  assert(c1 !== c2, `counter should advance (was "${c1}", now "${c2}")`);
-  await page.locator('[data-lb-close]').click();
-  assert(await lb.evaluate((el) => el.hidden), 'lightbox should close');
-  return `open, ${c1?.trim()} → ${c2?.trim()}, close`;
-});
+await check(
+  'Gallery lightbox: open / advance / close',
+  { width: 1280, height: 900 },
+  async (page) => {
+    await page.goto(`${BASE}/gallery/`, { waitUntil: 'domcontentloaded' });
+    const lb = page.locator('[data-lightbox]');
+    assert(await lb.evaluate((el) => el.hidden), 'lightbox should start hidden');
+    await page.locator('[data-gallery-item]').first().click();
+    assert(!(await lb.evaluate((el) => el.hidden)), 'lightbox should open on thumbnail click');
+    const c1 = await page.locator('[data-lb-counter]').textContent();
+    await page.locator('[data-lb-next]').click();
+    const c2 = await page.locator('[data-lb-counter]').textContent();
+    assert(c1 !== c2, `counter should advance (was "${c1}", now "${c2}")`);
+    await page.locator('[data-lb-close]').click();
+    assert(await lb.evaluate((el) => el.hidden), 'lightbox should close');
+    return `open, ${c1?.trim()} → ${c2?.trim()}, close`;
+  },
+);
 
 // ---- Quote form submit → success swap (catches the hidden-but-visible bug) ----
-await check('Quote form: validation + submit hides form, shows success', { width: 1280, height: 900 }, async (page) => {
-  await page.goto(`${BASE}/contact/`, { waitUntil: 'networkidle' });
-  const form = page.locator('[data-form]').first();
-  const success = page.locator('[data-success]').first();
-  // empty submit → inline errors
-  await form.locator('button[type="submit"]').click();
-  assert(!(await page.locator('[data-error="name"]').first().evaluate((el) => el.hidden)), 'empty submit should show name error');
-  assert(!(await page.locator('[data-error="email"]').first().evaluate((el) => el.hidden)), 'empty submit should show email error');
-  // valid submit → form hidden (by COMPUTED display, not just the attribute), success shown
-  await form.locator('[name="name"]').fill('Test Guest');
-  await form.locator('[name="email"]').fill('test@example.com');
-  await form.locator('button[type="submit"]').click();
-  await page.waitForTimeout(150);
-  const formDisplay = await form.evaluate((el) => getComputedStyle(el).display);
-  assert(formDisplay === 'none', `form should be hidden after submit but computed display is "${formDisplay}"`);
-  assert(!(await success.evaluate((el) => el.hidden)), 'success panel should be visible after submit');
-  return 'errors on empty; form hidden + success shown on valid submit';
-});
+await check(
+  'Quote form: validation + submit hides form, shows success',
+  { width: 1280, height: 900 },
+  async (page) => {
+    await page.goto(`${BASE}/contact/`, { waitUntil: 'domcontentloaded' });
+    const form = page.locator('[data-form]').first();
+    const success = page.locator('[data-success]').first();
+    // empty submit → inline errors
+    await form.locator('button[type="submit"]').click();
+    assert(
+      !(await page
+        .locator('[data-error="name"]')
+        .first()
+        .evaluate((el) => el.hidden)),
+      'empty submit should show name error',
+    );
+    assert(
+      !(await page
+        .locator('[data-error="email"]')
+        .first()
+        .evaluate((el) => el.hidden)),
+      'empty submit should show email error',
+    );
+    // valid submit → form hidden (by COMPUTED display, not just the attribute), success shown
+    await form.locator('[name="name"]').fill('Test Guest');
+    await form.locator('[name="email"]').fill('test@example.com');
+    await form.locator('button[type="submit"]').click();
+    await page.waitForTimeout(150);
+    const formDisplay = await form.evaluate((el) => getComputedStyle(el).display);
+    assert(
+      formDisplay === 'none',
+      `form should be hidden after submit but computed display is "${formDisplay}"`,
+    );
+    assert(
+      !(await success.evaluate((el) => el.hidden)),
+      'success panel should be visible after submit',
+    );
+    return 'errors on empty; form hidden + success shown on valid submit';
+  },
+);
 
 // ---- Mobile nav toggle ----
-await check('Mobile nav: hamburger toggles the menu open', { width: 390, height: 844 }, async (page) => {
-  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  const header = page.locator('[data-header]');
-  const toggle = page.locator('[data-nav-toggle]');
-  assert(await toggle.isVisible(), 'hamburger should be visible at mobile width');
-  assert(!(await header.evaluate((el) => el.classList.contains('nav-open'))), 'nav should start closed');
-  await toggle.click();
-  assert(await header.evaluate((el) => el.classList.contains('nav-open')), 'nav should open on toggle click');
-  return 'hamburger visible; toggles nav-open';
-});
+await check(
+  'Mobile nav: hamburger toggles the menu open',
+  { width: 390, height: 844 },
+  async (page) => {
+    await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+    const header = page.locator('[data-header]');
+    const toggle = page.locator('[data-nav-toggle]');
+    assert(await toggle.isVisible(), 'hamburger should be visible at mobile width');
+    assert(
+      !(await header.evaluate((el) => el.classList.contains('nav-open'))),
+      'nav should start closed',
+    );
+    await toggle.click();
+    assert(
+      await header.evaluate((el) => el.classList.contains('nav-open')),
+      'nav should open on toggle click',
+    );
+    return 'hamburger visible; toggles nav-open';
+  },
+);
 
 await browser.close();
 await writeFile(join(OUT, 'report.json'), JSON.stringify(results, null, 2));
@@ -132,5 +186,7 @@ await writeFile(join(OUT, 'report.json'), JSON.stringify(results, null, 2));
 const failed = results.filter((r) => !r.ok).length;
 console.log(`\nInteraction check — ${BASE}\n`);
 for (const r of results) console.log(`  ${r.ok ? '✓' : '✗'} ${r.name}\n      ${r.detail}`);
-console.log(`\n${failed === 0 ? '✓ all interactions pass' : `✗ ${failed} interaction(s) failed`}\n`);
+console.log(
+  `\n${failed === 0 ? '✓ all interactions pass' : `✗ ${failed} interaction(s) failed`}\n`,
+);
 process.exit(failed === 0 ? 0 : 1);

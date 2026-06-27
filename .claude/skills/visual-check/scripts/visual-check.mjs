@@ -38,7 +38,11 @@ const args = Object.fromEntries(
 const BASE = (args.base || 'http://localhost:4321').replace(/\/$/, '');
 const OUT = resolve(args.out || '/tmp/pb-visual');
 const ROUTES_FILE = resolve(args.routes || join(__dirname, 'routes.json'));
-const ONLY = args.only ? String(args.only).split(',').map((s) => s.trim()) : null;
+const ONLY = args.only
+  ? String(args.only)
+      .split(',')
+      .map((s) => s.trim())
+  : null;
 const VIEWPORT = args.viewport || 'both';
 const SCROLL = args['no-scroll'] ? false : true;
 const WAIT = Number(args.wait || 400);
@@ -74,7 +78,10 @@ async function enumerateDist(distDir) {
     for (const ent of entries) {
       if (ent.isDirectory()) await walk(join(dir, ent.name), `${rel}${ent.name}/`);
       else if (ent.name === 'index.html') {
-        out.push({ path: rel === '' ? '/' : `/${rel}`, name: rel === '' ? 'home' : rel.replace(/\/$/, '').replace(/\//g, '__') });
+        out.push({
+          path: rel === '' ? '/' : `/${rel}`,
+          name: rel === '' ? 'home' : rel.replace(/\/$/, '').replace(/\//g, '__'),
+        });
       }
     }
   }
@@ -116,7 +123,13 @@ for (const route of routes) {
     const file = join(OUT, `${route.name}-${vp}.png`);
     let status = 0;
     try {
-      const resp = await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
+      // 'domcontentloaded', NOT 'load'/'networkidle'. A render-blocking external
+      // stylesheet (e.g. the Google Fonts <link>) stalls the load event for ~30s
+      // per route when the font CDN is slow or unreachable (offline, CI, firewall),
+      // and networkidle may never settle at all. We return as soon as the DOM is
+      // parsed, then bound every readiness wait below — so the check stays quick
+      // and reliable regardless of off-origin resources.
+      const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
       status = resp ? resp.status() : 0;
       if (SCROLL) {
         await page.evaluate(async () => {
@@ -126,7 +139,10 @@ for (const route of routes) {
               window.scrollBy(0, window.innerHeight);
               y += window.innerHeight;
               if (y < document.body.scrollHeight) setTimeout(step, 60);
-              else { window.scrollTo(0, 0); setTimeout(res, 120); }
+              else {
+                window.scrollTo(0, 0);
+                setTimeout(res, 120);
+              }
             };
             step();
           });
@@ -135,10 +151,24 @@ for (const route of routes) {
       // Let lazy images decode before the final shot — otherwise below-the-fold
       // photos can screenshot blank and read as "missing image". Bounded poll
       // (never awaits an image that will never load — that would hang).
+      // NOTE: options go in the THIRD arg — waitForFunction(fn, arg, options).
+      // Passing {timeout} as the 2nd arg makes it the page-function argument and
+      // silently falls back to the 30s default, so a single never-`complete`
+      // lazy image below the fold stalls every capture for 30s. Bound it for real.
       try {
-        await page.waitForFunction(() => Array.from(document.images).every((i) => i.complete), {
-          timeout: 4000,
-        });
+        await page.waitForFunction(
+          () => Array.from(document.images).every((i) => i.complete),
+          undefined,
+          { timeout: 4000 },
+        );
+      } catch {}
+      // Give web fonts a bounded chance to swap in so headings aren't shot in a
+      // fallback face — but race a timeout so a slow/blocked font CDN can't hang us.
+      try {
+        await Promise.race([
+          page.evaluate(() => (document.fonts ? document.fonts.ready : null)),
+          page.waitForTimeout(2000),
+        ]);
       } catch {}
       if (WAIT) await page.waitForTimeout(WAIT);
       await page.screenshot({ path: file, fullPage: true });
@@ -152,13 +182,25 @@ for (const route of routes) {
     let overflow = 0;
     try {
       overflow = await page.evaluate(
-        () => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth,
+        () =>
+          Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) -
+          window.innerWidth,
       );
     } catch {}
 
     const ok = status === 200 && consoleErrors.length === 0 && pageErrors.length === 0;
     if (!ok) failures++;
-    report.push({ route: route.path, name: route.name, viewport: vp, status, file, overflow, consoleErrors, pageErrors, ok });
+    report.push({
+      route: route.path,
+      name: route.name,
+      viewport: vp,
+      status,
+      file,
+      overflow,
+      consoleErrors,
+      pageErrors,
+      ok,
+    });
     await ctx.close();
   }
 }
@@ -173,7 +215,10 @@ for (const r of report) {
   const errs = [...r.consoleErrors, ...r.pageErrors];
   console.log(`  ${mark} ${r.name.padEnd(14)} ${r.viewport.padEnd(8)} [${r.status}] ${r.file}`);
   for (const e of errs.slice(0, 5)) console.log(`      ! ${e}`);
-  if (r.overflow > 2) console.log(`      ⚠ horizontal overflow: +${r.overflow}px (hidden by overflow-x, but content spills)`);
+  if (r.overflow > 2)
+    console.log(
+      `      ⚠ horizontal overflow: +${r.overflow}px (hidden by overflow-x, but content spills)`,
+    );
 }
 console.log(
   `\n${failures === 0 ? '✓ all clear' : `✗ ${failures} capture(s) with errors`} — read report.json + the PNGs to assess fidelity.\n`,
